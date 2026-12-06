@@ -9689,6 +9689,11 @@ private fun applyRoadEdges(style: StyleLayers, dark: Boolean) {
 
 /** The per-theme colors of Vela's own symbol and dot layers, on every look. */
 private fun applyVelaLayerColors(style: StyleLayers, dark: Boolean, amoled: Boolean) {
+    // E-ink look: one ink, not the per-theme category colors below.
+    if (app.vela.ui.MapLook.style.value == app.vela.core.data.tiles.MapStyle.EINK) {
+        applyEinkInk(style)
+        return
+    }
     // Ambient Google-POI labels match the ICON's category color, Google-style: saturated in light,
     // pastel tints in dark (see PoiIcons.labelColor). Search-result pins stay plain (Google does too).
     (style.getLayer(AMBIENT_LAYER) as? SymbolLayer)?.setProperties(
