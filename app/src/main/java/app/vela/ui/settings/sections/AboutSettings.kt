@@ -80,7 +80,7 @@ internal fun AboutSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
         Spacer(Modifier.height(8.dp))
         SettingsGroup(title = "Source and license") {
             Text(
-                "This is an E-ink fork of Vela, the de-googled maps client by PimpinPumpkin (github.com/PimpinPumpkin/Vela). Vela's code, map data sources and credits carry over unchanged. GNU General Public License v3.",
+                "This is an E-ink fork of Vela, the de-googled maps client by PimpinPumpkin (github.com/PimpinPumpkin/Vela). Vela's code, map data sources and credits carry over unchanged. GNU General Public License v3. The typeface and the E-ink look follow Mudita's MMD design system (Apache-2.0); Lato is under the SIL Open Font License.",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             )

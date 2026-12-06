@@ -144,7 +144,8 @@ fun VelaTheme(
         darkTheme -> DarkColors
         else -> LightColors
     }
-    val family = app.vela.ui.AppFont.family.value
+    // Lato, as in Mudita's own apps; the font choice was removed from Settings.
+    val family: androidx.compose.ui.text.font.FontFamily = LatoFamily
     val typography = androidx.compose.runtime.remember(family) { velaTypography(family) }
     // No ripple on E Ink: it is a fade of gray frames the panel cannot draw.
     @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
