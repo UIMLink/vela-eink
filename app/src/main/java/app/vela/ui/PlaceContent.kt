@@ -31,19 +31,18 @@ object ShowReviews {
  * request, so this is also the data-saver switch).
  */
 object LoadPhotos {
-    val on = mutableStateOf(true)
+    // E-ink build: no photos, ever. A photograph at sixteen grays costs a redraw and says less than the
+    // name under it, and each one is a download. Every place that gates on this stays text only.
+    val on = mutableStateOf(false)
 
     fun init(context: Context) {
-        on.value = prefs(context).getBoolean(KEY, true)
+        on.value = false
     }
 
     fun set(context: Context, value: Boolean) {
-        on.value = value
-        prefs(context).edit().putBoolean(KEY, value).apply()
+        // Not a choice in this build: the setting is gone and the value stays off.
+        on.value = false
     }
-
-    private fun prefs(c: Context) = c.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
-    private const val KEY = "load_photos"
 }
 
 /**
