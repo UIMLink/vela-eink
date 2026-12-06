@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name" translatable="false">Maps</string>
-    <string name="app_name_generic" translatable="false">Maps</string>
+    <string name="app_name" translatable="false">Vellum</string>
+    <string name="app_name_generic" translatable="false">Vellum</string>
 
     <!-- shared search-category chip labels (map + along-route); the search QUERY stays English in code -->
     <string name="cat_restaurants">Restaurants</string>
@@ -510,7 +510,7 @@
     <string name="settings_support_button">Support Vela</string>
     <string name="donate_no_browser">No browser installed to open the donate page</string>
     <string name="settings_version">Version</string>
-    <string name="settings_version_line">Maps %1$s  (build %2$d)</string> <!-- format -->
+    <string name="settings_version_line">Vellum %1$s  (build %2$d)</string> <!-- format -->
     <string name="settings_installer_play">Installed by %1$s. This install is set up for Android Auto; an in-app update would undo that, so update through the same installer.</string>
     <string name="settings_installer_started_by">The install was started by %1$s, which is what newer Android Auto versions check.</string>
     <string name="settings_installer_none">Sideloaded (no installer recorded). Android Auto will not list this install.</string>
@@ -799,7 +799,7 @@
     <string name="steps_continue">Continue</string>
 
     <!-- welcome: WelcomeScreen.kt -->
-    <string name="welcome_tagline">Maps &amp; navigation, degoogled.</string>
+    <string name="welcome_tagline">A de-googled map for e-ink.</string>
     <string name="welcome_feature_no_tracking_title">No tracking</string>
     <string name="welcome_feature_private_body">No account, no ads, no analytics, and no Vela server.</string>
     <string name="welcome_feature_places_title">Real places &amp; routes</string>

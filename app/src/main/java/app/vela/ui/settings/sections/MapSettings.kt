@@ -54,20 +54,6 @@ internal fun MapSettingsScreen(onBack: () -> Unit, homeSet: Boolean = false) {
         }
         GroupDivider()
         ToggleRow(
-            label = stringResource(R.string.settings_bike_share_layer),
-            checked = app.vela.ui.BikeShareLayer.on.value,
-            onCheckedChange = { app.vela.ui.BikeShareLayer.set(context, it) },
-            hint = stringResource(R.string.settings_bike_share_layer_hint),
-        )
-        GroupDivider()
-        ToggleRow(
-            label = stringResource(R.string.settings_topography),
-            checked = app.vela.ui.Topography.on.value,
-            onCheckedChange = { app.vela.ui.Topography.set(context, it) },
-            hint = stringResource(R.string.settings_topography_hint),
-        )
-        GroupDivider()
-        ToggleRow(
             label = stringResource(R.string.settings_layers_button),
             checked = app.vela.ui.LayersButton.on.value,
             onCheckedChange = { app.vela.ui.LayersButton.set(context, it) },
@@ -82,13 +68,6 @@ internal fun MapSettingsScreen(onBack: () -> Unit, homeSet: Boolean = false) {
         )
         GroupDivider()
         AutoParkingRows()
-        GroupDivider()
-        ToggleRow(
-            label = stringResource(R.string.settings_two_finger_tilt),
-            checked = app.vela.ui.MapTilt.on.value,
-            onCheckedChange = { app.vela.ui.MapTilt.set(context, it) },
-            hint = stringResource(R.string.settings_two_finger_tilt_hint),
-        )
         GroupDivider()
         ToggleRow(
             label = stringResource(R.string.settings_keep_north_up),

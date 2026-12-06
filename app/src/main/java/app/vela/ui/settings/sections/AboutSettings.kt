@@ -30,7 +30,9 @@ internal fun AboutSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     SettingsScaffold(stringResource(R.string.settings_about), onBack) { _ ->
         Spacer(Modifier.height(4.dp))
-        PageIntro("Maps is a minimal 2D map and turn-by-turn navigation app made for the Mudita Kompakt's 4.3 in E Ink screen. It is an E-ink fork of Vela, a de-googled alternative to Google Maps: search and turn-by-turn directions, drawn in black on white with no animations, no themes and no size options, so it stays sharp and calm on a slow-refresh panel.")
+        PageIntro("Vellum is an approach to a de-googled maps alternative for e-ink devices, and more specifically the Mudita Kompakt.")
+        Spacer(Modifier.height(4.dp))
+        Hint("A plain 2D map with search and turn-by-turn directions, drawn in black on white for a slow-refresh 4.3 inch panel. It asks for the network and your location, nothing else: no account, no analytics, no update check. Search, place details and routes still come from Google's public web pages, anonymously. The map comes from OpenStreetMap.")
         Spacer(Modifier.height(8.dp))
         SettingsGroup(title = stringResource(R.string.settings_version)) {
             val versionLine = stringResource(R.string.settings_version_line, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
@@ -49,11 +51,11 @@ internal fun AboutSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
             )
         }
         Spacer(Modifier.height(8.dp))
-        Hint("Updates come from the project's GitHub releases (github.com/UIMLink/vela-eink), for instance through Obtainium.")
+        Hint("Updates come from the project's GitHub releases (github.com/UIMLink/vellum), for instance through Obtainium.")
         Spacer(Modifier.height(8.dp))
         SettingsGroup(title = "Source and license") {
             Text(
-                "This is an E-ink fork of Vela, the de-googled maps client by PimpinPumpkin (github.com/PimpinPumpkin/Vela). Vela's code, map data sources and credits carry over unchanged. GNU General Public License v3. The typeface and the E-ink look follow Mudita's MMD design system (Apache-2.0); Lato is under the SIL Open Font License.",
+                "Vellum is a fork of Vela by PimpinPumpkin (github.com/PimpinPumpkin/Vela), released under the GNU General Public License v3. The typeface is Lato (SIL Open Font License), as used in Mudita's MMD design system.",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             )

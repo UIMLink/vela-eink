@@ -98,7 +98,7 @@ internal fun SettingsHub(
         )
         if (searchQuery.isNotBlank()) {
             val matches = SEARCH_INDEX.map { (res, section) -> stringResource(res) to section }
-                .filter { it.first.contains(searchQuery.trim(), ignoreCase = true) }
+                .filter { it.second !in HIDDEN_SECTIONS && it.first.contains(searchQuery.trim(), ignoreCase = true) }
                 .take(10)
             if (matches.isEmpty()) {
                 Text(
@@ -176,13 +176,6 @@ internal fun SettingsHub(
             onClick = { onOpen(SettingsSection.SEARCH, null) },
         )
         HubRow(
-            icon = SymOutlined.Star,
-            title = stringResource(R.string.settings_saved_places),
-            subtitle = stringResource(R.string.settings_hub_saved_sub),
-            modifier = rowModifier(SettingsSection.SAVED_PLACES, first = false),
-            onClick = { onOpen(SettingsSection.SAVED_PLACES, null) },
-        )
-        HubRow(
             icon = SymOutlined.CloudDownload,
             title = stringResource(R.string.settings_offline),
             subtitle = stringResource(R.string.settings_hub_offline_sub),
@@ -196,21 +189,7 @@ internal fun SettingsHub(
             modifier = rowModifier(SettingsSection.PRIVACY, first = false),
             onClick = { onOpen(SettingsSection.PRIVACY, null) },
         )
-        HubRow(
-            icon = SymOutlined.Speed,
-            title = stringResource(R.string.settings_performance),
-            subtitle = stringResource(R.string.settings_hub_performance_sub),
-            modifier = rowModifier(SettingsSection.PERFORMANCE, first = false),
-            onClick = { onOpen(SettingsSection.PERFORMANCE, null) },
-        )
         // Its own row (#972): someone moving to a new phone looks for it here, not under Diagnostics.
-        HubRow(
-            icon = SymOutlined.SwapVert,
-            title = stringResource(R.string.settings_backup_title),
-            subtitle = stringResource(R.string.settings_hub_backup_sub),
-            modifier = rowModifier(SettingsSection.BACKUP, first = false),
-            onClick = { onOpen(SettingsSection.BACKUP, null) },
-        )
         HubRow(
             icon = SymOutlined.Info,
             title = stringResource(R.string.settings_about),
@@ -267,6 +246,9 @@ private fun HubRow(
  * A match opens the spoke (the hub-and-spoke replacement for the old measured scroll-to-Y).
  * When a section gains a row, add its label here - the search only knows what's listed.
  */
+// Sections the simple settings no longer list (their defaults stay); search must not open them either.
+private val HIDDEN_SECTIONS = setOf(SettingsSection.SAVED_PLACES, SettingsSection.PERFORMANCE, SettingsSection.BACKUP)
+
 private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     // Appearance
     R.string.settings_page_transitions to SettingsSection.APPEARANCE,

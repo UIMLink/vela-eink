@@ -155,42 +155,7 @@ private fun LayersPanel(vm: MapViewModel, onClose: () -> Unit) {
                 ) { LookSwatch(s) }
             },
         )
-        GroupTitle(stringResource(R.string.map_layers_details))
-        TileRows(
-            listOf(
-                Tile(stringResource(R.string.map_layers_traffic), Traffic.on.value, { Traffic.set(ctx, !Traffic.on.value) }) {
-                    GlyphDisc(Sym.Traffic, it)
-                },
-                Tile(stringResource(R.string.map_layers_transit), TransitLayer.on.value, { TransitLayer.set(ctx, !TransitLayer.on.value) }) {
-                    GlyphDisc(Sym.Train, it)
-                },
-                Tile(stringResource(R.string.map_layers_bike_share), BikeShareLayer.on.value, { BikeShareLayer.set(ctx, !BikeShareLayer.on.value) }) {
-                    GlyphDisc(Sym.DirectionsBike, it)
-                },
-                Tile(stringResource(R.string.map_layers_terrain), Topography.on.value, { Topography.set(ctx, !Topography.on.value) }) {
-                    GlyphDisc(Sym.Terrain, it)
-                },
-                Tile(stringResource(R.string.settings_buildings_3d), Buildings3d.on.value, { Buildings3d.set(ctx, !Buildings3d.on.value) }) {
-                    GlyphDisc(Sym.Apartment, it)
-                },
-            ),
-        )
-        // Where the map's places come from, and the Google-free switch, one tap from the map
-        // (issue #626): the same holders Settings > Places and Privacy flip. The places choice only
-        // changes the map's pins; search still asks Google unless Google-free is on, which is why
-        // that switch sits here too.
-        GroupTitle(stringResource(R.string.map_layers_places_title))
-        TileRows(
-            listOf(
-                Triple(MapPoiPrefs.SOURCE_OPEN, R.string.settings_places_source_open, Sym.Storefront),
-                Triple(MapPoiPrefs.SOURCE_GOOGLE, R.string.settings_places_source_google, Sym.Language),
-                Triple(MapPoiPrefs.SOURCE_BOTH, R.string.settings_places_source_both, Sym.Merge),
-            ).map { (id, label, glyph) ->
-                Tile(stringResource(label), placesSource == id, { MapPoiPrefs.setPlacesSource(ctx, id) }) { GlyphDisc(glyph, it) }
-            },
-        )
         Spacer(Modifier.height(4.dp))
-        SwitchRow(stringResource(R.string.settings_google_free), GoogleFree.on.value) { GoogleFree.set(ctx, it) }
         // Driving mode (issue #727): the map alone in the drive's layout, from the map's own
         // panel. Its bar's X comes back to this button.
         ActionRow(stringResource(R.string.driving_mode), Sym.DirectionsCar) { onClose(); vm.enterDrivingMode() }
