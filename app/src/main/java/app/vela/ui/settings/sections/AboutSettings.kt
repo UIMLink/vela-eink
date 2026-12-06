@@ -48,6 +48,34 @@ internal fun AboutSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             )
         }
+        Spacer(Modifier.height(8.dp))
+        SettingsGroup(title = "This device") {
+            val dm = context.resources.displayMetrics
+            val mem = android.app.ActivityManager.MemoryInfo().also {
+                (context.getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager).getMemoryInfo(it)
+            }
+            val soc = if (android.os.Build.VERSION.SDK_INT >= 31) "${android.os.Build.SOC_MANUFACTURER} ${android.os.Build.SOC_MODEL}" else "n/a (below Android 12)"
+            val info = listOf(
+                "Device: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}",
+                "Android: ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT})",
+                "Chip: ${soc}, hardware ${android.os.Build.HARDWARE}",
+                "CPU ABIs: ${android.os.Build.SUPPORTED_ABIS.joinToString(", ")}",
+                "Cores: ${Runtime.getRuntime().availableProcessors()}, RAM: ${mem.totalMem / (1024 * 1024)} MB",
+                "Screen: ${dm.widthPixels} x ${dm.heightPixels} px at ${dm.densityDpi} dpi (${(dm.widthPixels / dm.density).toInt()} x ${(dm.heightPixels / dm.density).toInt()} dp)",
+            ).joinToString("\n")
+            val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+            Text(
+                info,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier
+                    .clickable {
+                        clipboard.setText(androidx.compose.ui.text.AnnotatedString(info))
+                        android.widget.Toast.makeText(context, "Copied", android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+            )
+        }
+        Hint("Tap to copy. This is what the app sees on this device.")
         Hint("Updates come from the project's GitHub releases (github.com/UIMLink/vela-eink), for instance through Obtainium.")
         Spacer(Modifier.height(8.dp))
         SettingsGroup(title = "Source and license") {

@@ -13,7 +13,8 @@ object MapLook {
     val style = mutableStateOf(MapStyle.DEFAULT)
 
     fun init(context: Context) {
-        style.value = MapStyle.fromKey(prefs(context).getString(KEY, null)) ?: MapStyle.DEFAULT
+        // One look: E-ink. The others were removed; a look saved by an earlier build does not apply.
+        style.value = MapStyle.EINK
     }
 
     fun set(context: Context, look: MapStyle) {

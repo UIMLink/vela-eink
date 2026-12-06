@@ -72,6 +72,12 @@ object AppTheme {
         navDayNight.value = prefs(context).getBoolean(KEY_NAV_DAY_NIGHT, false)
         amoledDark.value = prefs(context).getBoolean(KEY_AMOLED_DARK, false)
         mapMode.value = mapModeFrom(prefs(context).getString(KEY_MAP, null))
+        // E-ink build: one light theme. The dark, AMOLED and day-night modes, and the map's own
+        // theme, were removed from Settings; a value saved by an earlier build does not apply.
+        mode.value = ThemeMode.LIGHT
+        mapMode.value = MapThemeMode.FOLLOW
+        navDayNight.value = false
+        amoledDark.value = false
         val p = prefs(context)
         if (p.contains(KEY_LAT)) {
             lat = p.getFloat(KEY_LAT, 0f).toDouble()
@@ -255,7 +261,7 @@ object DynamicColor {
     val on = mutableStateOf(false)
 
     fun init(context: Context) {
-        on.value = prefs(context).getBoolean(KEY, false)
+        on.value = false // Material You is not an E-ink look; a value saved by an earlier build does not apply
     }
 
     fun set(context: Context, value: Boolean) {

@@ -146,7 +146,7 @@ private fun LayersPanel(vm: MapViewModel, onClose: () -> Unit) {
         // itself toggles, so a second press returns to the look.
         GroupTitle(stringResource(R.string.map_layers_type))
         TileRows(
-            MapStyle.entries.mapIndexed { i, s ->
+            MapStyle.entries.filter { it == MapStyle.EINK }.mapIndexed { i, s ->
                 Tile(
                     label = stringResource(lookLabel(s)),
                     on = !satellite && look == s,
