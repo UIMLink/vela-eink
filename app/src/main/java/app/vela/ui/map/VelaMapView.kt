@@ -1377,7 +1377,7 @@ fun VelaMapView(
         val m = mapRef ?: return@LaunchedEffect
         m.uiSettings.isRotateGesturesEnabled = !northLock && !app.vela.ui.PipMode.active.value
         if (northLock && !(navModeHolder.value && navFollowingHolder.value) && bearingOffNorth(m.cameraPosition.bearing) > NORTH_LOCK_SLACK_DEG) {
-            m.animateCamera(CameraUpdateFactory.bearingTo(0.0), 300)
+            m.animateCameraEink(CameraUpdateFactory.bearingTo(0.0), 300)
         }
     }
     // A pinch may also turn the map (see the gesture settings at map start), except while a drive
@@ -1498,7 +1498,7 @@ fun VelaMapView(
         val m = mapRef ?: return@LaunchedEffect
         val cam = m.cameraPosition
         if (kotlin.math.abs(cam.bearing) > 0.5 || cam.tilt > 0.5) {
-            m.animateCamera(
+            m.animateCameraEink(
                 org.maplibre.android.camera.CameraUpdateFactory.newCameraPosition(
                     org.maplibre.android.camera.CameraPosition.Builder(cam).bearing(0.0).tilt(0.0).build(),
                 ),
@@ -3106,7 +3106,7 @@ fun VelaMapView(
                         browseEngaged[0] = true
                         browseFlying[0] = true
                         flightDepth[0]++
-                        cam.animateCamera(
+                        cam.animateCameraEink(
                             CameraUpdateFactory.newLatLngZoom(MLLatLng(loc.lat, loc.lng), 15.5),
                             650,
                             object : MapLibreMap.CancelableCallback {
@@ -3351,7 +3351,7 @@ fun VelaMapView(
                 // under the buttons, which Google never lets happen (issue #352 follow-up). The
                 // left keeps room for the route bar strip.
                 val dens = context.resources.displayMetrics.density
-                map.animateCamera(
+                map.animateCameraEink(
                     CameraUpdateFactory.newLatLngBounds(
                         b.build(), 0.0, 0.0,
                         pad[0], pad[1], pad[2], pad[3],
@@ -3426,7 +3426,7 @@ fun VelaMapView(
         didLaunchCenter[0] = true
         runCatching {
             flightDepth[0]++
-            cam.animateCamera(CameraUpdateFactory.newLatLngZoom(MLLatLng(loc.lat, loc.lng), app.vela.core.config.CalibrationStore.latest.tune("browseZoom", 15.5)), 650, flightCb())
+            cam.animateCameraEink(CameraUpdateFactory.newLatLngZoom(MLLatLng(loc.lat, loc.lng), app.vela.core.config.CalibrationStore.latest.tune("browseZoom", 15.5)), 650, flightCb())
         }
     }
 
@@ -5033,7 +5033,7 @@ fun VelaMapView(
                     if (northLockHolder.value && !(navModeHolder.value && navFollowingHolder.value) &&
                         bearingOffNorth(map.cameraPosition.bearing) > NORTH_LOCK_SLACK_DEG
                     ) {
-                        runCatching { map.animateCamera(CameraUpdateFactory.bearingTo(0.0), 180) }
+                        runCatching { map.animateCameraEink(CameraUpdateFactory.bearingTo(0.0), 180) }
                     }
                     // A turn that comes to rest within a few degrees of north was a pinch's wobble:
                     // back to north, as a slight tilt is dropped. A pinch can turn the map, and
@@ -5043,7 +5043,7 @@ fun VelaMapView(
                         val b = map.cameraPosition.bearing.mod(360.0)
                         val off = minOf(b, 360.0 - b)
                         if (!navModeHolder.value && off > 0.05 && off <= BROWSE_TURN_KEEP_MIN_DEG) {
-                            runCatching { map.animateCamera(CameraUpdateFactory.bearingTo(0.0), 180) }
+                            runCatching { map.animateCameraEink(CameraUpdateFactory.bearingTo(0.0), 180) }
                         }
                     }
                     if (gestureMove[0] || keyMove[0]) {
@@ -5267,7 +5267,7 @@ fun VelaMapView(
                                 val p = cam.split(',').mapNotNull { it.trim().toDoubleOrNull() }
                                 if (p.isNotEmpty()) runCatching {
                                     val cur = map.cameraPosition
-                                    map.animateCamera(CameraUpdateFactory.newCameraPosition(
+                                    map.animateCameraEink(CameraUpdateFactory.newCameraPosition(
                                         CameraPosition.Builder(cur).tilt(p[0]).zoom(p.getOrNull(1) ?: cur.zoom).build()), 1200)
                                 }
                             }
@@ -5412,7 +5412,7 @@ fun VelaMapView(
                             // North up and flat, and the kept tilt is let go (Google's compass does both).
                             browseUserTilt[0] = Double.NaN
                             map.uiSettings.setCompassFadeFacingNorth(true)
-                            map.animateCamera(CameraUpdateFactory.newCameraPosition(
+                            map.animateCameraEink(CameraUpdateFactory.newCameraPosition(
                                 CameraPosition.Builder(map.cameraPosition).bearing(0.0).tilt(0.0).build()), 300)
                         }
                     }
@@ -5887,7 +5887,7 @@ fun VelaMapView(
                 if (lastSvPos == null) map.setPadding(0, svTopInsetPx, 0, 0)
                 lastSvPos = pos
                 flightDepth[0]++
-                map.animateCamera(
+                map.animateCameraEink(
                     CameraUpdateFactory.newLatLngZoom(MLLatLng(svPose[0], svPose[1]), 17.5),
                     600,
                     flightCb(),
@@ -5966,7 +5966,7 @@ fun VelaMapView(
                         browseZoomGoal[0] = zoom
                     } else {
                         flightDepth[0]++
-                        map.animateCamera(CameraUpdateFactory.newLatLngZoom(MLLatLng(t.lat, t.lng), zoom), 500, flightCb())
+                        map.animateCameraEink(CameraUpdateFactory.newLatLngZoom(MLLatLng(t.lat, t.lng), zoom), 500, flightCb())
                     }
                 }
             }
@@ -6055,7 +6055,7 @@ fun VelaMapView(
                             )
                         } else {
                             preEngageAnimUntil[0] = now + 600 // the ticker's parked tilt waits for this flight
-                            map.animateCamera(
+                            map.animateCameraEink(
                             CameraUpdateFactory.newCameraPosition(
                                 CameraPosition.Builder()
                                     .target(MLLatLng(loc.lat, loc.lng))
@@ -6108,13 +6108,13 @@ fun VelaMapView(
                         if (huge) {
                             val end = routePolyline.last()
                             flightDepth[0]++
-                            map.animateCamera(
+                            map.animateCameraEink(
                                 CameraUpdateFactory.newLatLngZoom(MLLatLng(end.lat, end.lng), 9.0), 800, flightCb(),
                             )
                             return@runCatching
                         }
                         flightDepth[0]++
-                        map.animateCamera(
+                        map.animateCameraEink(
                             CameraUpdateFactory.newLatLngBounds(bounds, fp[0], fp[1], fp[2], fp[3]), 800, flightCb(),
                         )
                     }
@@ -6133,7 +6133,7 @@ fun VelaMapView(
                 val fp = fitPaddingBeside(map.width.toInt(), map.height.toInt(), cameraLeftInsetPx, cameraTopInsetPx, cameraBottomInsetPx, 140, mapButtonsPx)
                 runCatching {
                     flightDepth[0]++
-                    map.animateCamera(
+                    map.animateCameraEink(
                         CameraUpdateFactory.newLatLngBounds(builder.build(), fp[0], fp[1], fp[2], fp[3]), 800, flightCb(),
                     )
                 }
@@ -6169,7 +6169,7 @@ fun VelaMapView(
                     // framed at its own zoom. The cluster fit below put a country at street level
                     // in its middle, with the hotels Google pads the list with.
                     flightDepth[0]++
-                    map.animateCamera(CameraUpdateFactory.newLatLngZoom(MLLatLng(lead.location.lat, lead.location.lng), lead.areaZoom), 700, flightCb())
+                    map.animateCameraEink(CameraUpdateFactory.newLatLngZoom(MLLatLng(lead.location.lat, lead.location.lng), lead.areaZoom), 700, flightCb())
                 } else if (!holdView) {
                 // Frame the result CLUSTER, not every last pin: a single stray hit hundreds of
                 // miles away (Google pads sparse local searches with far matches) used to zoom
@@ -6187,7 +6187,7 @@ fun VelaMapView(
                 val cluster = pts.filter { it.distanceTo(med) <= cutoff }
                 if (cluster.size == 1) {
                     flightDepth[0]++
-                    map.animateCamera(
+                    map.animateCameraEink(
                         CameraUpdateFactory.newLatLngZoom(
                             MLLatLng(cluster[0].lat, cluster[0].lng), 15.0,
                         ),
@@ -6200,7 +6200,7 @@ fun VelaMapView(
                     val fp = fitPaddingBeside(map.width.toInt(), map.height.toInt(), cameraLeftInsetPx, 0, cameraBottomInsetPx, 160, mapButtonsPx)
                     runCatching {
                         flightDepth[0]++
-                        map.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), fp[0], fp[1], fp[2], fp[3]), 700, flightCb())
+                        map.animateCameraEink(CameraUpdateFactory.newLatLngBounds(builder.build(), fp[0], fp[1], fp[2], fp[3]), 700, flightCb())
                     }
                 }
                 }
@@ -6246,7 +6246,7 @@ fun VelaMapView(
                         // in; a link's own zoom still wins.
                         val zoom = if (cameraTargetZoom == null && cameraBottomInsetPx > 0) maxOf(base, map.cameraPosition.zoom.coerceAtMost(19.0)) else base
                         flightDepth[0]++
-                        map.animateCamera(
+                        map.animateCameraEink(
                             CameraUpdateFactory.newLatLngZoom(MLLatLng(target.lat, target.lng), zoom), flightCb(),
                         )
                     }

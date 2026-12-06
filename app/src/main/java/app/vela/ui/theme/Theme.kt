@@ -73,6 +73,22 @@ private val DarkColors = darkColorScheme(
     onTertiaryContainer = androidx.compose.ui.graphics.Color(0xFFFFDCBE),
 )
 
+// E-ink: black ink on white paper, nothing between. The panel has sixteen grays and a slow redraw,
+// so surfaces are white, text and outlines black, and the only gray is the one that marks a
+// disabled control. Containers are white with a black rim (cards draw their own border), so a
+// selected chip reads as an inverted black one, not a tint.
+private val EinkColors = lightColorScheme(
+    background = androidx.compose.ui.graphics.Color.White, onBackground = androidx.compose.ui.graphics.Color.Black,
+    surface = androidx.compose.ui.graphics.Color.White, onSurface = androidx.compose.ui.graphics.Color.Black, surfaceVariant = androidx.compose.ui.graphics.Color.White, onSurfaceVariant = androidx.compose.ui.graphics.Color.Black, surfaceTint = androidx.compose.ui.graphics.Color.Black,
+    surfaceContainerLowest = androidx.compose.ui.graphics.Color.White, surfaceContainerLow = androidx.compose.ui.graphics.Color.White, surfaceContainer = androidx.compose.ui.graphics.Color.White,
+    surfaceContainerHigh = androidx.compose.ui.graphics.Color.White, surfaceContainerHighest = androidx.compose.ui.graphics.Color.White,
+    outline = androidx.compose.ui.graphics.Color.Black, outlineVariant = androidx.compose.ui.graphics.Color(0xFF777777),
+    primary = androidx.compose.ui.graphics.Color.Black, onPrimary = androidx.compose.ui.graphics.Color.White, primaryContainer = androidx.compose.ui.graphics.Color.Black, onPrimaryContainer = androidx.compose.ui.graphics.Color.White,
+    secondary = androidx.compose.ui.graphics.Color.Black, onSecondary = androidx.compose.ui.graphics.Color.White, secondaryContainer = androidx.compose.ui.graphics.Color.Black, onSecondaryContainer = androidx.compose.ui.graphics.Color.White,
+    tertiary = androidx.compose.ui.graphics.Color.Black, onTertiary = androidx.compose.ui.graphics.Color.White, tertiaryContainer = androidx.compose.ui.graphics.Color.White, onTertiaryContainer = androidx.compose.ui.graphics.Color.Black,
+    error = androidx.compose.ui.graphics.Color.Black, onError = androidx.compose.ui.graphics.Color.White, errorContainer = androidx.compose.ui.graphics.Color.White, onErrorContainer = androidx.compose.ui.graphics.Color.Black,
+)
+
 // AMOLED: the dark scheme on TRUE BLACK surfaces (every lit pixel costs battery on OLED, and
 // pure black is its own look). Container roles step up in near-blacks so cards and the title bar
 // still read as layers; the thin borders on Settings cards carry the structure.
@@ -109,7 +125,9 @@ fun VelaTheme(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
+    val eink = app.vela.ui.EinkMode.on.value
     val colorScheme = when {
+        eink -> EinkColors
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val dyn = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
             val saneBackground = if (darkTheme) dyn.background.luminance() < 0.4f else dyn.background.luminance() > 0.6f
@@ -128,7 +146,13 @@ fun VelaTheme(
     }
     val family = app.vela.ui.AppFont.family.value
     val typography = androidx.compose.runtime.remember(family) { velaTypography(family) }
-    MaterialTheme(colorScheme = colorScheme, typography = typography, content = content)
+    // No ripple on E Ink: it is a fade of gray frames the panel cannot draw.
+    @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.material3.LocalRippleConfiguration provides if (eink) null else androidx.compose.material3.RippleConfiguration(),
+    ) {
+        MaterialTheme(colorScheme = colorScheme, typography = typography, content = content)
+    }
 }
 
 /** True only while the wallpaper's colors are really in use: the setting is on AND the phone's

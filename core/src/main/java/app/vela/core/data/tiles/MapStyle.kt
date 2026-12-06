@@ -22,7 +22,11 @@ enum class MapStyle(
     BRIGHT("bright", "OpenFreeMap Bright", "https://tiles.openfreemap.org/styles/bright", painted = false, darkLook = false),
     POSITRON("positron", "OpenFreeMap Positron", "https://tiles.openfreemap.org/styles/positron", painted = false, darkLook = false),
     FIORD("fiord", "OpenFreeMap Fiord", "https://tiles.openfreemap.org/styles/fiord", painted = false, darkLook = true),
-    DARK("dark", "OpenFreeMap Dark", "https://tiles.openfreemap.org/styles/dark", painted = false, darkLook = true);
+    DARK("dark", "OpenFreeMap Dark", "https://tiles.openfreemap.org/styles/dark", painted = false, darkLook = true),
+
+    /** Black on white for a 16-gray E Ink panel: the bundled style `scripts/make-eink-style.py` writes
+     *  from Liberty. It loads from the app's assets (tiles and glyphs still come from the network). */
+    EINK("eink", "E-ink", "asset://styles/eink.json", painted = false, darkLook = false);
 
     companion object {
         val DEFAULT = LIBERTY

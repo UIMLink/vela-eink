@@ -33,6 +33,8 @@
     <string name="settings_app_name_title">App name</string>
     <string name="settings_app_name_generic">Call it just “Maps”</string>
     <string name="settings_app_name_generic_hint">Shows the launcher icon as plain Maps instead of Vela Maps, for a stock look. You may need to re-add a home screen shortcut after switching.</string>
+    <string name="settings_eink_mode">E-ink display mode</string>
+    <string name="settings_eink_mode_hint">Black on white for an E Ink screen: no colors or grays in the app, the E-ink map look, and the map jumps instead of gliding.</string>
     <string name="settings_dynamic_color">Material You colors</string>
     <string name="settings_dynamic_color_hint">Tints buttons and accents from your wallpaper. The map stays neutral.</string>
     <string name="settings_map_style">Map style</string>
@@ -1283,6 +1285,7 @@
     <string name="settings_map_look_positron">Positron</string>
     <string name="settings_map_look_fiord">Fiord</string>
     <string name="settings_map_look_dark">Black</string>
+    <string name="settings_map_look_eink">E-ink</string>
     <string name="settings_map_look_hint">Vela is OpenFreeMap\'s Liberty style with Vela\'s own colors, icons and road widths. The others are OpenFreeMap\'s Bright, Positron, Fiord and Black (its Dark style) as they come; Fiord and Black are dark whatever the theme.</string>
     <string name="settings_map_colors">Map colors</string>
     <string name="settings_map_buttons">Map buttons</string>

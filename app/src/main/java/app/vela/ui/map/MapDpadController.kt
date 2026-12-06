@@ -89,7 +89,7 @@ class MapDpadController {
         val bearing = (cp.bearing - clockwiseDeg).mod(360.0)
         val p = if (windowX != null && windowY != null) viewPoint(windowX, windowY) else null
         if (p == null) {
-            m.easeCamera(CameraUpdateFactory.bearingTo(bearing), 150)
+            m.easeCameraEink(CameraUpdateFactory.bearingTo(bearing), 150)
             return
         }
         m.setFocalBearing(bearing, p.x, p.y, 150L)

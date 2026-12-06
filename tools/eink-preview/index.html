@@ -1,0 +1,66 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Vela E-ink map preview</title>
+<link rel="stylesheet" href="maplibre-gl.css">
+<style>
+ body{margin:0;background:#888;font:13px sans-serif;display:flex;gap:16px;padding:12px}
+ #frame{width:480px;height:800px;background:#fff;position:relative;flex:none;border:2px solid #000;overflow:hidden}
+ #frame.land{width:800px;height:480px}
+ #map{position:absolute;inset:0;filter:url(#gray16)}
+ #map.raw{filter:none}
+ #panel{color:#fff;max-width:300px}
+ #panel button{margin:2px;padding:4px 8px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="gray16" color-interpolation-filters="sRGB">
+ <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+ <feComponentTransfer>
+  <feFuncR type="discrete" tableValues="0 0.0667 0.1333 0.2 0.2667 0.3333 0.4 0.4667 0.5333 0.6 0.6667 0.7333 0.8 0.8667 0.9333 1"/>
+  <feFuncG type="discrete" tableValues="0 0.0667 0.1333 0.2 0.2667 0.3333 0.4 0.4667 0.5333 0.6 0.6667 0.7333 0.8 0.8667 0.9333 1"/>
+  <feFuncB type="discrete" tableValues="0 0.0667 0.1333 0.2 0.2667 0.3333 0.4 0.4667 0.5333 0.6 0.6667 0.7333 0.8 0.8667 0.9333 1"/>
+ </feComponentTransfer></filter></svg>
+<div id="frame"><div id="map"></div></div>
+<div id="panel">
+ <b>Vela E-ink preview</b><br>4.3&Prime; panel, 16 grays<br><br>
+ <button id="orient">Portrait / landscape</button><br>
+ <button id="raw">16-gray / raw</button><br>
+ <button id="style">E-ink / Liberty</button><br><br>
+ <div id="info"></div>
+</div>
+<script src="maplibre-gl.js"></script>
+<script>
+// Some headless browsers hand the tile worker undecodable bytes; fetching the tiles on the main
+// thread through a custom protocol works everywhere, so the style's tile source is rewritten to it.
+maplibregl.addProtocol('ofm', async (p) => {
+  const r = await fetch(p.url.replace('ofm://', 'https://'));
+  if (!r.ok) throw new Error('tile ' + r.status);
+  return {data: await r.arrayBuffer()};
+});
+async function loadStyle(name) {
+  const style = await (await fetch(name)).json();
+  const src = style.sources.openmaptiles;
+  if (src && src.url) {
+    const tj = await (await fetch(src.url)).json();
+    style.sources.openmaptiles = {type:'vector', tiles: tj.tiles.map(t => t.replace('https://', 'ofm://')), minzoom: 0, maxzoom: tj.maxzoom || 14};
+  } else if (src && src.tiles) {
+    src.tiles = src.tiles.map(t => t.replace('https://', 'ofm://'));
+  }
+  return style;
+}
+const q = new URLSearchParams(location.search);
+const center = [parseFloat(q.get('lon') ?? '-122.4194'), parseFloat(q.get('lat') ?? '37.7749')];
+const zoom = parseFloat(q.get('z') ?? '14');
+let useEink = q.get('style') !== 'liberty';
+const styleName = () => useEink ? 'eink.json' : 'liberty-roboto.json';
+window.__err = [];
+(async () => {
+  window.map = new maplibregl.Map({container:'map', style: await loadStyle(styleName()), center, zoom,
+    fadeDuration: 0, attributionControl:false, pixelRatio: 1, preserveDrawingBuffer: true});
+  map.on('error', e => { window.__err.push(String(e.error && e.error.message || e.error)); });
+  map.on('styleimagemissing', e => { if (!map.hasImage(e.id)) map.addImage(e.id, {width:1,height:1,data:new Uint8Array(4)}); });
+  const info = () => document.getElementById('info').textContent = 'z' + map.getZoom().toFixed(1) + ' @ ' + map.getCenter().lat.toFixed(4) + ',' + map.getCenter().lng.toFixed(4);
+  map.on('move', info); info();
+  map.on('idle', () => { document.title = 'idle'; });
+})();
+document.getElementById('orient').onclick = () => { document.getElementById('frame').classList.toggle('land'); map.resize(); };
+document.getElementById('raw').onclick = () => document.getElementById('map').classList.toggle('raw');
+document.getElementById('style').onclick = async () => { useEink = !useEink; map.setStyle(await loadStyle(styleName())); };
+</script></body></html>

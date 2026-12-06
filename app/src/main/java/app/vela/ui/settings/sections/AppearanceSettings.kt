@@ -81,6 +81,17 @@ internal fun AppearanceSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
         Hint(stringResource(R.string.settings_theme_auto_hint))
         Hint(stringResource(R.string.settings_appearance_hint))
 
+        // E Ink screens: one ink on white, the E-ink map look, no glides.
+        Spacer(Modifier.height(8.dp))
+        SettingsGroup {
+            ToggleRow(
+                label = stringResource(R.string.settings_eink_mode),
+                checked = app.vela.ui.EinkMode.on.value,
+                onCheckedChange = { app.vela.ui.EinkMode.set(context, it) },
+                hint = stringResource(R.string.settings_eink_mode_hint),
+            )
+        }
+
         // Material You (issue #15): tint the app's buttons, chips and accents from the
         // wallpaper palette. Android 12+ only - below S there is no dynamic palette, so
         // the row is not shown at all rather than shown dead.
@@ -180,6 +191,7 @@ internal fun AppearanceSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
                             app.vela.core.data.tiles.MapStyle.POSITRON -> R.string.settings_map_look_positron
                             app.vela.core.data.tiles.MapStyle.FIORD -> R.string.settings_map_look_fiord
                             app.vela.core.data.tiles.MapStyle.DARK -> R.string.settings_map_look_dark
+                            app.vela.core.data.tiles.MapStyle.EINK -> R.string.settings_map_look_eink
                         }
                         FilterChip(
                             selected = app.vela.ui.MapLook.style.value == look,

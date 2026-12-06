@@ -109,6 +109,8 @@ object MapFonts {
         // No network: the probe can only fail, and the cache it would evict is what the offline
         // basemap loads. The eviction below is for a live network with a dead font host.
         if (!online(context)) return
+        // A look bundled in the app (E-ink) has no live style to fetch or patch.
+        if (!look.uri.startsWith("http")) return
         val f = cacheFile(context, look)
         val http = OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)

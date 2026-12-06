@@ -236,6 +236,7 @@ private fun lookLabel(look: MapStyle): Int = when (look) {
     MapStyle.POSITRON -> R.string.settings_map_look_positron
     MapStyle.FIORD -> R.string.settings_map_look_fiord
     MapStyle.DARK -> R.string.settings_map_look_dark
+    MapStyle.EINK -> R.string.settings_map_look_eink
 }
 
 @Composable
@@ -373,6 +374,10 @@ private val FIORD = LookPalette(
     land = Color(0xFF45516E), water = Color(0xFF38435C), park = Color(0xFF4A5C68), building = Color(0xFF2A3450),
     minor = Color(0xFF5A678C), major = Color(0xFF3C4357), majorCasing = Color(0xFF5A678C),
 )
+private val EINK = LookPalette(
+    land = Color(0xFFFFFFFF), water = Color(0xFFCCCCCC), park = Color(0xFFEEEEEE), building = Color(0xFFDDDDDD),
+    minor = Color(0xFFFFFFFF), major = Color(0xFFFFFFFF), majorCasing = Color(0xFF000000),
+)
 private val DARK = LookPalette(
     land = Color(0xFF0C0C0C), water = Color(0xFF1B1B1D), park = Color(0xFF202020), building = Color(0xFF0A0A0A),
     minor = Color(0xFF2A2A2A), major = Color(0xFF121212), majorCasing = Color(0xFF3C3C3C),
@@ -388,6 +393,7 @@ private fun LookSwatch(look: MapStyle) {
         MapStyle.POSITRON -> POSITRON
         MapStyle.FIORD -> FIORD
         MapStyle.DARK -> DARK
+        MapStyle.EINK -> EINK
     }
     Canvas(Modifier.fillMaxSize()) {
         val w = size.width

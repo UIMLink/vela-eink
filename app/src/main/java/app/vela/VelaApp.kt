@@ -249,6 +249,7 @@ class VelaApp : Application(), coil.ImageLoaderFactory {
         app.vela.ui.GyroTurn.init(this) // the drive arrow turned by the gyroscope (Diagnostics)
         app.vela.ui.AutoParking.init(this) // "Save where I park" (Settings > Map)
         app.vela.ui.MapLook.init(this) // which OpenFreeMap look the basemap loads (issue #750); before MapFonts
+        app.vela.ui.EinkMode.init(this) // E-ink display mode (a Mudita phone starts in it); after MapLook, it may pick the look
         app.vela.ui.map.MapFonts.init(this) // Roboto basemap glyphs (cached patched style + async refresh)
         Onboarding.init(this)
         app.vela.ui.WhatsNew.init(this)

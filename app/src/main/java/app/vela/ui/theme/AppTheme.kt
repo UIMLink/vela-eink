@@ -160,6 +160,8 @@ object AppTheme {
  * Every place that used to call `isSystemInDarkTheme()` should call this instead. */
 @Composable
 fun isAppInDarkTheme(): Boolean {
+    // E Ink is black on white, whatever the theme setting or the hour says.
+    if (app.vela.ui.EinkMode.on.value) return false
     // Navigating with the nav day/night toggle on overrides the chosen mode - that IS the setting
     // (issue #262: "my default is dark, but driving in daylight I want the light map"). Driving
     // mode with no route counts as driving (issue #727).
