@@ -301,7 +301,8 @@ fun ManeuverBanner(
                 if (previewing) Modifier.semantics { stateDescription = previewSaid }.clickable(onClick = onExitPreview) else Modifier.focusable(),
             ),
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomEnd = if (tabSpans) 0.dp else 24.dp, bottomStart = if (thenShown) 0.dp else 24.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+        // No drop shadow on E Ink: it is a gray smear around the card.
+        elevation = CardDefaults.cardElevation(defaultElevation = if (app.vela.ui.EinkMode.on.value) 0.dp else 6.dp),
         colors = CardDefaults.cardColors(containerColor = container, contentColor = content),
     ) {
         val noSignal = backToRoute != null && !previewing
@@ -609,17 +610,17 @@ internal const val LANE_SHOW_M = 800.0
 internal fun bidiIsolate(text: String): String = "\u2068" + text + "\u2069"
 
 /** Google's nav-banner freeway green, pixel-sampled off the Maps app (#00654F). */
-internal val NavBannerGreen = androidx.compose.ui.graphics.Color(0xFF00654F)
+internal val NavBannerGreen: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color(0xFF00654F)
 
 /** Google's night teal for the live card, and the darker "Then" tab under each card: the night tab
  *  is sampled off Google Maps; the day tab is the day green darkened by the same ratio. */
-internal val NavBannerTeal = androidx.compose.ui.graphics.Color(0xFF015F61)
-internal val NavThenTeal = androidx.compose.ui.graphics.Color(0xFF005153)
-internal val NavThenGreen = androidx.compose.ui.graphics.Color(0xFF005643)
+internal val NavBannerTeal: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color(0xFF015F61)
+internal val NavThenTeal: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color(0xFF005153)
+internal val NavThenGreen: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color(0xFF005643)
 
 /** Google's card for a swiped-ahead step and the lane strip under it, sampled off Google Maps. */
-internal val NavPreviewGray = androidx.compose.ui.graphics.Color(0xFF5F6368)
-internal val NavPreviewStrip = androidx.compose.ui.graphics.Color(0xFF474747)
+internal val NavPreviewGray: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color(0xFF444444) else androidx.compose.ui.graphics.Color(0xFF5F6368)
+internal val NavPreviewStrip: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color(0xFF333333) else androidx.compose.ui.graphics.Color(0xFF474747)
 // The nav bottom bar as a drag handle (see NavControls): how far it must be lifted to commit to
 // the step sheet, how far it may lift at all, and the upward fling speed that commits regardless.
 private const val NAV_BAR_LIFT_COMMIT_DP = 56
