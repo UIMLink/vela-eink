@@ -38,6 +38,10 @@ android {
         versionCode = (project.findProperty("appVersionCode") as String?)?.toIntOrNull() ?: 1
         versionName = (project.findProperty("appVersionName") as String?) ?: "0.3.0"
 
+        // The Mudita Kompakt is a 64-bit ARM phone (the apps written for it ship arm64-v8a only), so
+        // this fork carries one processor build: about 30 MB less, and less to load at launch.
+        ndk { abiFilters += listOf("arm64-v8a") }
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
 
