@@ -1,5 +1,6 @@
 package app.vela.ui.settings
 
+import app.vela.ui.einkVerticalScroll
 import app.vela.ui.icons.Sym
 
 import androidx.compose.foundation.layout.Column
@@ -155,7 +156,7 @@ internal fun SettingsScaffold(
                         true
                     } else false
                 }
-                .verticalScroll(rememberScrollState())
+                .einkVerticalScroll()
                 .padding(horizontal = 16.dp),
         ) {
             // 44dp minimum interactive size for every Material control on Settings pages: the

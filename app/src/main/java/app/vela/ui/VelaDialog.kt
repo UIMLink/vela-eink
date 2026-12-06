@@ -93,7 +93,7 @@ fun VelaDialog(
                 // when the whole dialog would exceed the cap it shrinks and scrolls instead of
                 // shoving the buttons off-screen. Focusable body content (checkboxes) scrolls into
                 // view as D-pad focus moves through it.
-                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                Column(Modifier.weight(1f, fill = false).einkVerticalScroll()) {
                     ProvideTextStyle(MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)) {
                         text()
                     }

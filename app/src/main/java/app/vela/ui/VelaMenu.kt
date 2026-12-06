@@ -69,7 +69,7 @@ fun VelaMenu(expanded: Boolean, onDismissRequest: () -> Unit, content: @Composab
                         Modifier
                             .width(IntrinsicSize.Max)
                             .heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.85f).dp)
-                            .verticalScroll(rememberScrollState())
+                            .einkVerticalScroll()
                             .padding(vertical = 8.dp),
                     ) {
                         VelaMenuScope(dpad = true).content()

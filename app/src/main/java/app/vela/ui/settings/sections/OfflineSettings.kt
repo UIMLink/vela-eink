@@ -427,7 +427,7 @@ internal fun OfflineSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onClose
             }
             val catalogHeight = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp - 160).coerceAtLeast(320).dp
             SettingsGroup {
-                androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().height(catalogHeight)) {
+                app.vela.ui.PagedLazyColumn(Modifier.fillMaxWidth().height(catalogHeight)) {
                     itemsIndexed(rows, key = { _, r -> r.key }) { ri, row ->
                         if (ri > 0) GroupDivider()
                         val node = row.node

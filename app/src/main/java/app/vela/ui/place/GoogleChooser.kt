@@ -1,5 +1,6 @@
 package app.vela.ui.place
 
+import app.vela.ui.einkVerticalScroll
 import app.vela.ui.icons.Sym
 import app.vela.ui.icons.SymOutlined
 
@@ -290,7 +291,7 @@ fun GoogleStyleDirectionsPanel(
             // short column can never push the Start button off the card or grow over the endpoints
             // card above it (user 2026-09-17).
             Column(
-                if (compact) Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()) else Modifier,
+                if (compact) Modifier.weight(1f, fill = false).einkVerticalScroll() else Modifier,
             ) {
                 Column(Modifier.padding(start = 20.dp, end = 16.dp, top = if (compact) 6.dp else 12.dp)) {
                     // Bike tab: the "Bike share" chip and its trips above the summary, in sight

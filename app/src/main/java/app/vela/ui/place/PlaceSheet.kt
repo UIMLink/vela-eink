@@ -1,5 +1,7 @@
 package app.vela.ui.place
 
+import app.vela.ui.einkVerticalScroll
+import app.vela.ui.einkPaged
 import app.vela.ui.icons.Sym
 import app.vela.ui.icons.SymOutlined
 
@@ -1517,7 +1519,7 @@ internal fun SaveToListSheet(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
                 )
-                LazyColumn(Modifier.heightIn(max = 320.dp)) {
+                app.vela.ui.PagedLazyColumn(Modifier.heightIn(max = 320.dp)) {
                     items(lists, key = { it.id }) { list ->
                         val checked = list.id in containingIds
                         Row(
@@ -2503,7 +2505,7 @@ fun TransitNavSheet(
             // open never squeezes them (issue #853).
             val scroll = rememberScrollState()
             LaunchedEffect(nav.stepIndex) { scroll.scrollTo(0) }
-            Column(Modifier.weight(1f).verticalScroll(scroll)) {
+            Column(Modifier.weight(1f).einkPaged(scroll).verticalScroll(scroll)) {
                 // Current leg, large. Keyed on the step, so a leg left open closes on Next.
                 if (step != null && !nav.arrived) key(nav.stepIndex) {
                     Column(
@@ -3263,7 +3265,7 @@ internal fun BikeShareSection(ink: Color, dim: Color, dark: Boolean) {
             }
             val maxH = (LocalConfiguration.current.screenHeightDp * BIKE_SHARE_MAX_HEIGHT).dp
             Column(
-                Modifier.heightIn(max = maxH).verticalScroll(rememberScrollState()),
+                Modifier.heightIn(max = maxH).einkVerticalScroll(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 shown.forEach { TransitRow(it, nowSec, ink, dim, dark, onWalkDirections, onStartTransit, onPreview) }

@@ -1,5 +1,6 @@
 package app.vela.ui.place
 
+import app.vela.ui.einkVerticalScroll
 import app.vela.ui.icons.Sym
 
 import android.graphics.Bitmap
@@ -375,7 +376,7 @@ fun StreetViewScreen(
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                             modifier = Modifier
                                 .heightIn(max = (paneH - topReserve).coerceAtLeast(96.dp))
-                                .verticalScroll(rememberScrollState()),
+                                .einkVerticalScroll(),
                         ) {
                         for (t in pano.history) {
                             val isShown = t.year == shownYear && t.month == shownMonth

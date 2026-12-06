@@ -148,7 +148,7 @@ private fun WelcomeIntro(onNext: () -> Unit) {
             Modifier
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.systemBars)
-                .verticalScroll(scroll)
+                .einkPaged(scroll).verticalScroll(scroll)
                 .heightIn(min = minH)
                 .padding(horizontal = 28.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -212,7 +212,7 @@ private fun GoogleChoice(
             Modifier
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.systemBars)
-                .verticalScroll(scroll)
+                .einkPaged(scroll).verticalScroll(scroll)
                 .heightIn(min = minH)
                 .padding(horizontal = 28.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -491,7 +491,7 @@ fun WhatsNewPrompt(version: String, notes: String, onOpenRelease: () -> Unit, on
             Column(
                 Modifier
                     .heightIn(max = 320.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .einkVerticalScroll(),
             ) {
                 Text(notes, style = MaterialTheme.typography.bodyMedium)
             }

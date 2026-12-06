@@ -1367,6 +1367,16 @@ fun VelaMapView(
     }
 
     var mapRef by remember { mutableStateOf<MapLibreMap?>(null) }
+    // The 2D/3D button: a tilt the user shoved to, or a ceiling remembered from the other view,
+    // would hold the camera where it was. Forget both so the new view lands at once.
+    androidx.compose.runtime.LaunchedEffect(app.vela.ui.NavTopDown.on.value) {
+        navUserTilt[0] = Double.NaN
+        navTiltCeiling[0] = Double.NaN
+        // Land the new pitch now, not on the next GPS fix: the drive camera's own ease then agrees with it.
+        val flat = app.vela.ui.NavTopDown.on.value
+        navTiltEase[0] = if (flat) 0.0 else 55.0
+        mapRef?.takeIf { navFollowingHolder.value }?.moveCamera(CameraUpdateFactory.tiltTo(navTiltEase[0]))
+    }
     var mapInitRequested by remember { mutableStateOf(false) }
     // Settings > Map "Tilt with two fingers" applies at once, not at the next map start.
     val tiltGestures = app.vela.ui.MapTilt.on.value

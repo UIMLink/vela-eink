@@ -1,5 +1,6 @@
 package app.vela.ui.nav
 
+import app.vela.ui.einkVerticalScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -1194,7 +1195,7 @@ fun NavSearchChips(
                 }
                 // The same categories as everywhere else (fuel and charging first), as large tiles: three to a row.
                 Column(
-                    Modifier.padding(top = 12.dp).verticalScroll(rememberScrollState()),
+                    Modifier.padding(top = 12.dp).einkVerticalScroll(),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     val tile = RoundedCornerShape(12.dp)

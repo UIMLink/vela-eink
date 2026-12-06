@@ -1,5 +1,6 @@
 package app.vela.ui.map
 
+import app.vela.ui.einkVerticalScroll
 import app.vela.ui.icons.Sym
 import app.vela.ui.icons.SymOutlined
 
@@ -4738,7 +4739,7 @@ private fun SearchEntryContent(
     // history + list matches (issue #180) lead, instant and offline, then the network results.
     if (localSuggestions.isNotEmpty() || suggestions.isNotEmpty() || querySuggestions.isNotEmpty()) {
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 8.dp),
+            Modifier.fillMaxSize().einkVerticalScroll().padding(top = 8.dp),
         ) {
             if (assigning != null) AssignBanner(assigning, onCancelAssign)
             if (pickingStop) PickStopBanner(onCancelPickStop)
@@ -4829,7 +4830,7 @@ private fun SearchEntryContent(
     Column(
         Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .einkVerticalScroll()
             .padding(top = 8.dp),
     ) {
         if (assigning != null) AssignBanner(assigning, onCancelAssign)
@@ -5983,7 +5984,7 @@ private fun ListsSheet(
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
                     )
                 }
-                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                app.vela.ui.PagedLazyColumn(Modifier.heightIn(max = 420.dp)) {
                     itemsIndexed(lists, key = { _, l -> l.id }) { index, list ->
                         val pickedNowLists = pickedLists
                         val pickedList = pickedNowLists?.contains(list.id)
@@ -6201,7 +6202,7 @@ private fun ParkingHistorySheet(
                     )
                     TextButton(onClick = onClearAll, modifier = Modifier.dpadHighlight(RoundedCornerShape(20.dp))) { Text(stringResource(R.string.parking_history_clear_all)) }
                 }
-                LazyColumn(Modifier.heightIn(max = 360.dp)) {
+                app.vela.ui.PagedLazyColumn(Modifier.heightIn(max = 360.dp)) {
                     items(history, key = { it.savedAtMillis }) { entry ->
                         val isCurrent = entry.savedAtMillis == currentAtMillis
                         Row(
@@ -6379,7 +6380,7 @@ private fun PlaceIconDialog(
             Column(Modifier.padding(20.dp).widthIn(max = 420.dp).heightIn(max = maxDialogHeight)) {
                 Text(stringResource(R.string.place_icon_title, placeName), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(12.dp))
-                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                Column(Modifier.weight(1f, fill = false).einkVerticalScroll()) {
                     IconPicker(icon, color) { icon = it }
                 }
                 Spacer(Modifier.height(20.dp))
@@ -6553,7 +6554,7 @@ private fun ListEditorDialog(
                 Spacer(Modifier.height(12.dp))
                 // The form fields scroll; `fill = false` lets the column shrink to content on tall
                 // screens (no dead space) but cap + scroll on short ones so Save is always reachable.
-                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                Column(Modifier.weight(1f, fill = false).einkVerticalScroll()) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
