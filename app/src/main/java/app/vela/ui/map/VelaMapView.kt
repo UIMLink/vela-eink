@@ -8351,8 +8351,10 @@ private const val TURN_ARROW_HEAD_IMG = "vela-turn-arrow-head-fill"
 // The arrow's width as shares of the blue line's at every zoom: its dark edge spans 72% and its
 // white 54%, so it sits inside the stripe with blue showing each side, as Google's does. Before,
 // a fixed 10 to 24 dp curve ran wider than the stripe from about z15 to z17.
-private const val TURN_ARROW_CASING_OF_ROUTE = 0.72
-private const val TURN_ARROW_BODY_OF_ROUTE = 0.54
+// E-ink: the route is a slim stripe, so an arrow cut from it as a fraction (0.72 / 0.54) read as a thin
+// line. Here the arrow is drawn wider than the stripe, so shaft and head look like an ordinary arrow.
+private val TURN_ARROW_CASING_OF_ROUTE: Double get() = if (app.vela.ui.EinkMode.on.value) 1.9 else 0.72
+private val TURN_ARROW_BODY_OF_ROUTE: Double get() = if (app.vela.ui.EinkMode.on.value) 1.15 else 0.54
 private const val TURN_ARROW_EDGE = "#1A1470" // Google's dark indigo edge, on any route color
 // The head at icon size 1, in dp, against a [TURN_ARROW_REF_DP] shaft (its dark edge's width): a
 // plain triangle 1.45 shafts wide with a 74 degree tip and rounded corners, no swept-back barbs.
@@ -12334,17 +12336,29 @@ private fun hideRouteCopiesB(style: Style) {
 
 /** The compass as a nav button: the column's black circle, a red needle to north, white to south. */
 private fun navCompassBitmap(density: Float): Bitmap {
-    val px = (56 * density).toInt()
+    // E-ink: a small white button in a solid black ring, the size and dress of the bell, search and
+    // maximize buttons beside it (40 dp); a black needle, filled to the north and outlined to the south.
+    // The compass view is 48 dp, so the picture is that size with the ring centered in it.
+    val px = (48 * density).toInt()
     val b = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888)
     val c = Canvas(b)
     val r = px / 2f
-    c.drawCircle(r, r, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF101214.toInt() })
-    val half = px * 0.11f; val len = px * 0.27f
-    fun tri(tipY: Float, col: Int) = c.drawPath(
+    val ring = 2f * density
+    val outer = 20f * density
+    c.drawCircle(r, r, outer, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE })
+    c.drawCircle(r, r, outer - ring / 2f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = android.graphics.Color.BLACK; style = Paint.Style.STROKE; strokeWidth = ring
+    })
+    val half = px * 0.095f; val len = px * 0.25f
+    fun needle(tipY: Float, filled: Boolean) = c.drawPath(
         android.graphics.Path().apply { moveTo(r, tipY); lineTo(r - half, r); lineTo(r + half, r); close() },
-        Paint(Paint.ANTI_ALIAS_FLAG).apply { color = col },
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.BLACK
+            style = if (filled) Paint.Style.FILL else Paint.Style.STROKE
+            strokeWidth = 1.6f * density
+            strokeJoin = Paint.Join.ROUND
+        },
     )
-    tri(r - len, 0xFFEA4335.toInt()); tri(r + len, 0xFFFFFFFF.toInt())
-    c.drawCircle(r, r, px * 0.035f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF101214.toInt() })
+    needle(r - len, true); needle(r + len, false)
     return b
 }

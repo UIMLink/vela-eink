@@ -898,32 +898,7 @@ fun MapScreen(
     // With nothing installed the mic still shows (when the toggle is on) and tapping it OFFERS the
     // Vela voice download - a hidden mic made the whole feature undiscoverable on a fresh install.
     var showAsrOffer by remember { mutableStateOf(false) }
-    val onMic: (() -> Unit)? = if (app.vela.ui.VoiceSearch.enabled.value) {
-        {
-            when (micMode) {
-                app.vela.ui.VoiceSearch.Mode.NONE -> showAsrOffer = true
-                app.vela.ui.VoiceSearch.Mode.SYSTEM -> {
-                    val intent = Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                        // Pin the voice app the user picked in Settings; with no pick, defer to
-                        // Android's own default app, and only pin the first installed one when
-                        // Android has no default either (else its chooser interrupts dictation).
-                        app.vela.ui.VoiceSearch.launchComponent(context)?.let { component = it }
-                        putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                        putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, app.vela.ui.AppLocale.effective().toLanguageTag())
-                        putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, voicePrompt)
-                    }
-                    // The resolver check can go stale (provider uninstalled since launch); catch so a
-                    // tap can never crash - it just does nothing.
-                    runCatching { voiceLauncher.launch(intent) }
-                }
-                app.vela.ui.VoiceSearch.Mode.LOCAL ->
-                    if (vm.voiceMicGranted()) startLocalVoice()
-                    else recordAudioLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
-            }
-        }
-    } else {
-        null
-    }
+    val onMic: (() -> Unit)? = null // no voice search in this app
     // One-time routing offer for the home area (MapViewModel.maybeOfferRouting).
     state.routingOffer?.let { region ->
         val pack = state.poiPackRegions.firstOrNull { it.id == region.id }
@@ -1562,10 +1537,7 @@ fun MapScreen(
                 // With pause in the bar, this slot is plain mute: one button, one meaning, no
                 // pop-out to reach past. Otherwise the two hold controls share one button here
                 // (tap opens, second tap pauses, long press mutes).
-                if (navPauseInBar) {
-                    // The glyph is the state; a tap opens the three voice choices (issue 735).
-                    app.vela.ui.nav.NavVoiceButton(muted = state.voiceMuted, onVoice = vm::setVoiceMode)
-                } else {
+                if (!navPauseInBar) {
                     app.vela.ui.nav.NavHoldControls(
                         paused = state.navPaused,
                         muted = state.voiceMuted,
@@ -6710,54 +6682,47 @@ private fun SpeedWidget(
     val overColor = Color(0xFFE8514A)
     val signInk = Color(0xFF202124)
 
-    // ONE rounded rectangle in both states (user 2026-07-14): without a posted limit it's a
-    // snug box around just the speed, and when a limit is known the box simply WIDENS as the
-    // sign joins it - the same surface growing, never a second widget or a shape change.
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        border = if (amoled) BorderStroke(1.dp, SheetPalette.BorderAmoled) else null,
-        color = SheetPalette.bg(dark, amoled),
-        contentColor = SheetPalette.ink(dark),
-        shadowElevation = 4.dp,
+    // E-ink: the speed is a white circle in a solid black ring, so it reads as the speed at a glance;
+    // the road's posted limit (what Google reports for the road) is a white square in a black outline
+    // beside it. Over the limit the speed circle turns black with white ink, as there is no color.
+    val ink = Color.Black
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier,
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+        Surface(
+            shape = CircleShape,
+            color = if (over) ink else Color.White,
+            contentColor = if (over) Color.White else ink,
+            border = BorderStroke(3.dp, ink),
+            modifier = Modifier.size(62.dp),
         ) {
-            if (limitDisp != null) {
-                if (imperial) {
-                    Surface(
-                        shape = RoundedCornerShape(7.dp),
-                        color = Color.White,
-                        border = BorderStroke(1.5.dp, signInk),
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
-                        ) {
-                            Text("SPEED", color = Color(0xFF3C4043), fontSize = 7.sp, fontWeight = FontWeight.SemiBold, lineHeight = 8.sp)
-                            Text("LIMIT", color = Color(0xFF3C4043), fontSize = 7.sp, fontWeight = FontWeight.SemiBold, lineHeight = 8.sp)
-                            Text("$limitDisp", color = if (over) overColor else signInk, fontSize = 19.sp, fontWeight = FontWeight.Bold, lineHeight = 21.sp)
-                        }
-                    }
-                } else {
-                    Surface(
-                        shape = CircleShape,
-                        color = Color.White,
-                        border = BorderStroke(3.5.dp, Color(0xFFD32F2F)),
-                        modifier = Modifier.size(42.dp),
-                    ) {
-                        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                            Text("$limitDisp", color = if (over) overColor else signInk, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                        }
-                    }
-                }
+            Column(
+                Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text("$value", fontSize = 26.sp, fontWeight = FontWeight.Bold, lineHeight = 28.sp)
+                Text(unit, fontSize = 10.sp, lineHeight = 11.sp)
             }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("$value", fontSize = 25.sp, fontWeight = FontWeight.Bold, lineHeight = 27.sp, color = if (over) overColor else SheetPalette.ink(dark))
-                Text(unit, fontSize = 9.sp, color = SheetPalette.dim(dark), lineHeight = 10.sp)
+        }
+        if (limitDisp != null) {
+            Surface(
+                shape = RoundedCornerShape(6.dp),
+                color = Color.White,
+                contentColor = ink,
+                border = BorderStroke(3.dp, ink),
+                modifier = Modifier.size(54.dp),
+            ) {
+                Column(
+                    Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text("LIMIT", fontSize = 9.sp, fontWeight = FontWeight.Bold, lineHeight = 10.sp)
+                    Text("$limitDisp", fontSize = 24.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp)
+                }
             }
         }
     }

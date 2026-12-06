@@ -848,9 +848,10 @@ class MapViewModel @Inject constructor(
         voice.setVolume(voicePrefs.getFloat("voice_volume", 1.0f)) // + the guidance volume (issue #245)
         // Spoken directions on/off is PERSISTENT: the Settings toggle and the in-nav mute
         // button share the one pref, so a muted choice survives restarts.
-        if (!voicePrefs.getBoolean("spoken_directions", true)) {
+        // This app has no voice: guidance is silent and nothing in the UI turns it on.
+        run {
             voice.muted = true
-            val alerts = voicePrefs.getBoolean("spoken_alerts_only", false)
+            val alerts = false
             voice.alertsOnly = alerts
             app.vela.ui.VoiceAlertsOnly.on.value = alerts
             _state.update { it.copy(voiceMuted = true, voiceAlertsOnly = alerts) }
@@ -8039,8 +8040,9 @@ class MapViewModel @Inject constructor(
 
     /** The voice's mode, persisted: on; alerts only (muted, with the speeding and camera alerts
      *  as a chime); or off. Settings > Voice and the drive's speaker button share it. */
-    fun setVoiceMode(muted: Boolean, alertsOnly: Boolean) {
-        val alerts = muted && alertsOnly
+    fun setVoiceMode(@Suppress("UNUSED_PARAMETER") muted: Boolean, @Suppress("UNUSED_PARAMETER") alertsOnly: Boolean) {
+        val muted = true // no voice in this app, whatever is asked
+        val alerts = false
         voice.muted = muted
         voice.alertsOnly = alerts
         app.vela.ui.VoiceAlertsOnly.on.value = alerts

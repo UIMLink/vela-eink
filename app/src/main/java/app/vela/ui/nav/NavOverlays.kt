@@ -302,7 +302,7 @@ fun ManeuverBanner(
                 // The gray says it is a preview, as on Google's card; a screen reader hears it.
                 if (previewing) Modifier.semantics { stateDescription = previewSaid }.clickable(onClick = onExitPreview) else Modifier.focusable(),
             ),
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomEnd = if (tabSpans) 0.dp else 24.dp, bottomStart = if (thenShown) 0.dp else 24.dp),
+        shape = RoundedCornerShape(24.dp),
         // No drop shadow on E Ink: it is a gray smear around the card. A white card gets a black
         // frame instead, so it reads as a window over the map.
         elevation = CardDefaults.cardElevation(defaultElevation = if (app.vela.ui.EinkMode.on.value) 0.dp else 6.dp),
@@ -339,8 +339,8 @@ fun ManeuverBanner(
             }
         val padV = when {
             compact -> 8.dp
-            glance -> 12.dp
-            else -> 16.dp
+            glance -> 8.dp
+            else -> 12.dp
         }
         // Only show lane guidance when you're actually APPROACHING the maneuver (Google-style):
         // otherwise the arrows sit there for miles telling you to pick a lane for an exit way
@@ -394,7 +394,7 @@ fun ManeuverBanner(
                         modifier = Modifier.size(
                             when {
                                 compact -> 36.dp
-                                glance -> 72.dp // Google's arrow, beside two lines of text
+                                glance -> 60.dp // a little under Google's, to give the map the room
                                 else -> 54.dp
                             },
                         ),
@@ -560,39 +560,37 @@ fun ManeuverBanner(
                 else laneHint?.let { LaneGuide(it, type, on = content) }
             }
         }
-        }
-    }
-        // Detached Google-style "then" strip: its own smaller, darker tab under the main
-        // card - just "then <arrow> <full instruction>", no shield chip, no distance.
-        // Same compound + approach gates as the old inline row.
+        // The turn after this one, folded into the card as a small line under a rule: the big
+        // arrow and text above are what is coming up now, this is what follows it.
         if (thenShown) {
-            // Google's "Then" tab: hangs off the card's lower left, a shade darker than the card.
-            Card(
-                // As wide as its text needs, up to the whole card.
-                Modifier.fillMaxWidth().wrapContentWidth(Alignment.Start).onSizeChanged { tabW = it.width },
-                shape = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp),
-                border = if (app.vela.ui.EinkMode.on.value) BorderStroke(2.dp, androidx.compose.ui.graphics.Color.Black) else null,
-                colors = CardDefaults.cardColors(containerColor = thenContainer, contentColor = content),
+            Box(Modifier.fillMaxWidth().height(2.dp).background(content))
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    Modifier.padding(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(stringResource(R.string.nav_compound_then).replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.titleMedium)
-                    Spacer(Modifier.width(8.dp))
-                    Icon(
-                        if (isRoundabout(nextType)) rememberRoundaboutGlyph(nextRoundabout) else maneuverIcon(nextType),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    // Vela says what the next step is; Google's tab shows the arrow alone. The short
-                    // form ("Exit 72B toward CA 113 N"), in two lines so a long street name wraps
-                    // instead of running off the tab (issue #799).
-                    Text(app.vela.core.i18n.NavStringsRegistry.current().cue(nextText), style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
+                Text(
+                    stringResource(R.string.nav_compound_then).replaceFirstChar { it.uppercase() },
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+                Spacer(Modifier.width(8.dp))
+                Icon(
+                    if (isRoundabout(nextType)) rememberRoundaboutGlyph(nextRoundabout) else maneuverIcon(nextType),
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    app.vela.core.i18n.NavStringsRegistry.current().cue(nextText),
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
+        }
+    }
     }
     }
 }
@@ -1902,13 +1900,6 @@ fun NavHoldControls(
     // button instead of jumping to the turn card.
     val buttonFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        VoiceSlideOut(
-            open = open,
-            muted = muted,
-            color = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            onVoice = onVoice,
-        ) { open = false; runCatching { buttonFocus.requestFocus() } }
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = if (paused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
@@ -1928,15 +1919,8 @@ fun NavHoldControls(
                         onClick = {
                             // Paused, the glyph already says what a tap does, so resuming is never
                             // the two-tap case.
-                            if (open || paused) onPause() else open = true
+                            onPause()
                             openedAt = System.currentTimeMillis()
-                        },
-                        onLongClick = {
-                            haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                            // Steps on, alerts only, off, for people who know where it is.
-                            val alertsOnly = app.vela.ui.VoiceAlertsOnly.on.value
-                            if (!muted) onVoice(true, true) else if (alertsOnly) onVoice(true, false) else onVoice(false, false)
-                            open = false
                         },
                         onClickLabel = stringResource(
                             when {
@@ -1952,25 +1936,6 @@ fun NavHoldControls(
                     if (paused) Sym.PlayArrow else Sym.Pause,
                     contentDescription = stringResource(R.string.nav_hold_controls),
                 )
-                if (muted) {
-                    // The second state, as a badge rather than a second button: a held drive and a
-                    // silent one are different things and the button has to say which it is.
-                    Surface(
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(6.dp)
-                            .size(18.dp),
-                    ) {
-                        Icon(
-                            if (app.vela.ui.VoiceAlertsOnly.on.value) Sym.NotificationsActive else Sym.VolumeOff,
-                            contentDescription = null,
-                            modifier = Modifier.padding(3.dp),
-                        )
-                    }
-                }
             }
         }
     }

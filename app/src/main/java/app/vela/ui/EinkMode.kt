@@ -24,7 +24,7 @@ object EinkMode {
     /** An arrow of the turn's path is 30 m each side of the corner; on E Ink, with slim roads, that reads as
      *  a long tail. Shorter arrows (12 m) point at the turn without drawing down the road. */
     private fun applyTurnArrowLength() {
-        val len = 12.0
+        val len = 14.0
         app.vela.core.nav.TurnArrowGeometry.BEFORE_M = len
         app.vela.core.nav.TurnArrowGeometry.AFTER_M = len
     }

@@ -212,7 +212,6 @@ internal fun OfflineSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onClose
                 GroupDivider()
                 // Tappable: the voices and the speech models are managed on the Voice and Search
                 // pages, so the row takes you to the bigger of the two (Voice).
-                StorageRow(stringResource(R.string.settings_storage_voices), st.voicesMb, onClick = onOpenVoice)
             } ?: Hint(stringResource(R.string.settings_storage_measuring))
             androidx.compose.foundation.layout.Box(Modifier.padding(horizontal = 8.dp)) {
                 androidx.compose.material3.TextButton(

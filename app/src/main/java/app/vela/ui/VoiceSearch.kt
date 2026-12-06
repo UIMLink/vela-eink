@@ -22,7 +22,7 @@ import app.vela.voice.AsrEngine
  */
 object VoiceSearch {
     /** User toggle (Settings → Search). On by default - it only renders when a path exists anyway. */
-    val enabled = mutableStateOf(true)
+    val enabled = mutableStateOf(false)
 
     /** Which speech path to use. Reactive so the Settings picker updates the mic live. */
     val engine = mutableStateOf(Engine.AUTO)
@@ -33,7 +33,7 @@ object VoiceSearch {
     enum class Mode { LOCAL, SYSTEM, NONE }
 
     fun init(context: Context) {
-        enabled.value = prefs(context).getBoolean(KEY, true)
+        enabled.value = false // this app has no voice search
         engine.value = readEngine(prefs(context).getString(ENGINE_KEY, null))
         // Legacy migration: an old explicit LOCAL pin (pre-picker) hid the mic entirely when the
         // model was later deleted, even with voice apps installed. AUTO behaves identically while

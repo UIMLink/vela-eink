@@ -99,13 +99,6 @@ internal fun CameraSettingsGroup() {
             onCheckedChange = { app.vela.ui.FlockNavAlert.setCard(context, it) },
             hint = stringResource(R.string.settings_flock_nav_card_hint),
         )
-        GroupDivider()
-        ToggleRow(
-            label = stringResource(R.string.settings_flock_nav_voice),
-            checked = app.vela.ui.FlockNavAlert.voice.value,
-            onCheckedChange = { app.vela.ui.FlockNavAlert.setVoice(context, it) },
-            hint = stringResource(R.string.settings_flock_nav_voice_hint),
-        )
     }
 }
 

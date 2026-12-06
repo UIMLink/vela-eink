@@ -15,7 +15,7 @@ object SpeechPreload {
     val on = mutableStateOf(false)
 
     fun init(context: Context) {
-        on.value = prefs(context).getBoolean(KEY, MemoryPressure.strong)
+        on.value = false // no voice search in this app
     }
 
     fun set(context: Context, value: Boolean) {

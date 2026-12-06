@@ -167,19 +167,7 @@ internal fun SettingsHub(
             onClick = { onOpen(SettingsSection.NAVIGATION, null) },
         )
         HubRow(
-            icon = SymOutlined.VolumeUp,
-            title = stringResource(R.string.settings_voice),
-            // A voice download keeps its progress visible from the hub (it used to sit at the top
-            // of the Voice section precisely so a collapsed library couldn't hide it).
-            subtitle = if (state.voiceDownloadingId != null) {
-                if (state.voiceInstalling) stringResource(R.string.settings_voice_search_installing)
-                else stringResource(R.string.settings_voice_search_downloading, ((state.voiceDownloadPct ?: 0f) * 100).toInt())
-            } else stringResource(R.string.settings_hub_voice_sub),
-            modifier = rowModifier(SettingsSection.VOICE, first = false),
-            onClick = { onOpen(SettingsSection.VOICE, null) },
-        )
-        HubRow(
-            icon = SymOutlined.Mic,
+            icon = SymOutlined.Search,
             title = stringResource(R.string.settings_search),
             subtitle = stringResource(R.string.settings_hub_search_sub),
             modifier = rowModifier(SettingsSection.SEARCH, first = false),
@@ -311,7 +299,6 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     R.string.settings_flock_route_alert to SettingsSection.NAVIGATION,
     R.string.settings_flock_detour to SettingsSection.NAVIGATION,
     R.string.settings_flock_nav_card to SettingsSection.NAVIGATION,
-    R.string.settings_flock_nav_voice to SettingsSection.NAVIGATION,
     R.string.settings_buildings_3d to SettingsSection.MAP,
     R.string.settings_building_overlay to SettingsSection.MAP,
     R.string.settings_map_places to SettingsSection.PLACES,
@@ -383,21 +370,10 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     R.string.settings_parking_history to SettingsSection.SAVED_PLACES,
     R.string.settings_saved_routes to SettingsSection.SAVED_PLACES,
     R.string.settings_backup_title to SettingsSection.BACKUP,
-    // Voice
-    R.string.settings_spoken_directions to SettingsSection.VOICE,
-    R.string.settings_spoken_road_names to SettingsSection.VOICE,
-    R.string.settings_spoken_detail to SettingsSection.VOICE,
-    R.string.settings_voice_volume to SettingsSection.VOICE,
-    R.string.settings_voice_library to SettingsSection.VOICE,
-    R.string.settings_voice_advanced to SettingsSection.VOICE,
-    R.string.settings_voice_test to SettingsSection.VOICE,
     // Search
-    R.string.settings_voice_search_toggle to SettingsSection.SEARCH,
     R.string.settings_contacts_search to SettingsSection.SEARCH,
     R.string.settings_quick_chips to SettingsSection.SEARCH,
     R.string.settings_other_locations_auto to SettingsSection.SEARCH,
-    R.string.settings_asr_engines_title to SettingsSection.SEARCH,
-    R.string.settings_voice_search_engine_title to SettingsSection.SEARCH,
     // Offline
     R.string.settings_offline to SettingsSection.OFFLINE,
     R.string.settings_offline_places_with_downloads to SettingsSection.OFFLINE,
@@ -427,12 +403,10 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     R.string.settings_clear_history to SettingsSection.PRIVACY,
     // Diagnostics
     R.string.settings_texture_render to SettingsSection.PERFORMANCE,
-    R.string.settings_speech_preload to SettingsSection.PERFORMANCE,
     R.string.settings_full_place_load to SettingsSection.PERFORMANCE,
     R.string.settings_performance to SettingsSection.PERFORMANCE,
     R.string.settings_places_source to SettingsSection.PLACES,
     R.string.settings_cameras_group to SettingsSection.NAVIGATION,
-    R.string.voice_capture_examples_title to SettingsSection.SEARCH,
     // About
     R.string.settings_version to SettingsSection.ABOUT,
 )
