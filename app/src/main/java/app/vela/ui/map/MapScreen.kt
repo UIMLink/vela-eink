@@ -1559,22 +1559,6 @@ fun MapScreen(
                     if (state.inNavOverview) Icon(Sym.ZoomInMap, contentDescription = stringResource(R.string.mapscreen_recenter))
                     else Icon(Sym.ZoomOutMap, contentDescription = stringResource(R.string.nav_overview))
                 }
-                // Top-down (2D) or tilted (3D) drive camera: the label is the view you are in; a tap
-                // switches it. Flat is the default in E-ink mode, where a tilted map is a smear.
-                run {
-                    val topDownCtx = androidx.compose.ui.platform.LocalContext.current
-                    val topDown = app.vela.ui.NavTopDown.on.value
-                    app.vela.ui.nav.NavFab(
-                        onClick = { app.vela.ui.NavTopDown.toggle(topDownCtx) },
-                        modifier = Modifier.dpadHighlight(CircleShape),
-                    ) {
-                        Text(
-                            if (topDown) "2D" else "3D",
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.semantics { contentDescription = topDownCtx.getString(if (topDown) R.string.nav_top_down_on else R.string.nav_top_down_off) },
-                        )
-                    }
-                }
                 // With pause in the bar, this slot is plain mute: one button, one meaning, no
                 // pop-out to reach past. Otherwise the two hold controls share one button here
                 // (tap opens, second tap pauses, long press mutes).

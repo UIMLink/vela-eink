@@ -33,19 +33,19 @@ PAPER = "#FFFFFF"
 
 # Road widths in px by zoom, per class: the white lane. The black casing is the lane plus an edge.
 LANE = {
-    "motorway": [(5, 1.4), (8, 2.2), (11, 3.6), (14, 7), (16, 11), (18, 18), (20, 30)],
-    "trunk_primary": [(6, 1.2), (9, 1.8), (12, 3.2), (14, 6), (16, 10), (18, 16), (20, 26)],
-    "secondary_tertiary": [(8, 1.0), (11, 1.6), (13, 3), (14, 4.6), (16, 8.5), (18, 14), (20, 22)],
-    "minor": [(13, 1.0), (14, 2.6), (16, 6), (18, 11), (20, 18)],
-    "service_track": [(14, 1.2), (16, 3.2), (18, 6.5), (20, 12)],
-    "link": [(12, 1.0), (14, 3.4), (16, 7), (18, 12), (20, 20)],
+    "motorway": [(5, 1.0), (8, 1.6), (11, 2.4), (14, 4.4), (16, 7), (18, 11), (20, 18)],
+    "trunk_primary": [(6, 0.9), (9, 1.3), (12, 2.2), (14, 4), (16, 6.5), (18, 10), (20, 16)],
+    "secondary_tertiary": [(8, 0.8), (11, 1.2), (13, 2.0), (14, 3.0), (16, 5.5), (18, 9), (20, 14)],
+    "minor": [(13, 0.8), (14, 1.7), (16, 4.0), (18, 7), (20, 11)],
+    "service_track": [(14, 0.9), (16, 2.2), (18, 4.2), (20, 7)],
+    "link": [(12, 0.8), (14, 2.2), (16, 4.6), (18, 8), (20, 13)],
 }
 # Glyphs: the Noto Sans stacks Vela serves with Roboto over the Latin range (MapFonts.kt). The bundled
 # Liberty names a Roboto stack on a host that no longer serves glyphs.
 GLYPHS = "https://pimpinpumpkin.github.io/Vela/fonts/{fontstack}/{range}.pbf"
 GLYPH_BOLD = "Noto Sans Bold"
 GLYPH_ITALIC = "Noto Sans Italic"
-TEXT_SCALE = 1.2
+TEXT_SCALE = 1.1
 HALO = 2.0
 
 
@@ -58,7 +58,7 @@ def interp(stops):
 
 def edge(w):
     # Half the black line on each side of the lane: thin lanes get a thin edge.
-    return min(2.4, max(1.0, 0.5 * w))
+    return min(1.6, max(0.8, 0.4 * w))
 
 
 def casing(stops):
@@ -162,7 +162,7 @@ def build(src):
             elif lid == "building":
                 paint["fill-color"] = BUILDING
                 paint.pop("fill-outline-color", None)
-                layer["minzoom"] = 15
+                layer["minzoom"] = 16
                 layer["maxzoom"] = 24
             elif lid == "aeroway_fill":
                 paint["fill-color"] = BUILDING
@@ -207,6 +207,12 @@ def build(src):
                     layout["text-size"] = scale_sizes(layout["text-size"], TEXT_SCALE)
                 if "text-font" in layout:
                     layout["text-font"] = [glyph_stack(layout["text-font"])]
+                # Atlas draws a sparse map: later POIs, more air around every label, road names far apart.
+                if lid.startswith("poi"):
+                    layer["minzoom"] = max(layer.get("minzoom", 0), 16)
+                layout["text-padding"] = max(layout.get("text-padding", 2) if isinstance(layout.get("text-padding", 2), (int, float)) else 2, 6)
+                if lid.startswith("highway-name"):
+                    layout["symbol-spacing"] = 450
                 paint["text-color"] = INK
                 paint["text-halo-color"] = PAPER
                 paint["text-halo-width"] = HALO

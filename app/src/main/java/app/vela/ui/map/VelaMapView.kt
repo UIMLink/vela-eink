@@ -85,7 +85,14 @@ private const val ROUTE_LAYER = "vela-route"
 // every zoom and read THIN at nav zooms next to Google's fat stripe (user 2026-07-15). Values are
 // Google-eyeballed: browse ~unchanged, street-level noticeably wider. Widened again at street zoom
 // with the roads (2026-10-03): at the old 11-17 px it sat inside a real-width street like a pencil line.
-private fun routeWidth(): Expression = realWidthCurve(ROUTE_BASE_STOPS, ROUTE_REAL_M, ROUTE_CAP_DP)
+private fun routeWidth(): Expression =
+    if (app.vela.ui.EinkMode.on.value) realWidthCurve(EINK_ROUTE_STOPS, EINK_ROUTE_REAL_M, EINK_ROUTE_CAP_DP)
+    else realWidthCurve(ROUTE_BASE_STOPS, ROUTE_REAL_M, ROUTE_CAP_DP)
+// E-ink: a slim black stripe, like Atlas draws it, not Google's fat one - on a 217 ppi panel that
+// is the width of the road itself, and a stripe that thick blots out the map under it.
+private val EINK_ROUTE_STOPS = floatArrayOf(10f, 3f, 14f, 4f, 15f, 4.5f, 16f, 4.5f, 17.5f, 6f, 18.5f, 7f)
+private const val EINK_ROUTE_REAL_M = 3.5
+private const val EINK_ROUTE_CAP_DP = 9.0
 private val ROUTE_BASE_STOPS = floatArrayOf(10f, 7f, 14f, 11.2f, 15f, 11.5f, 16f, 11f, 17.5f, 17f, 18.5f, 20.4f)
 // The stripe in meters from street zoom in (2026-10-03, "the blue line is thinner than the road"):
 // at the old pixel curve it was half a real-width arterial at nav zoom. 8.5 m (10 m until the owner
@@ -97,7 +104,9 @@ private const val ROUTE_REAL_M = 8.5
 private const val ROUTE_CAP_DP = 32.0
 // Alternates draw nearly as wide as the selected route (2026-10-01, discussion #639): at the old
 // 4 to 8 px they were no wider than the streets under them at city zooms and read as roads.
-private fun altRouteWidth(): Expression = realWidthCurve(ALT_BASE_STOPS, ALT_REAL_M, ALT_CAP_DP)
+private fun altRouteWidth(): Expression =
+    if (app.vela.ui.EinkMode.on.value) realWidthCurve(EINK_ROUTE_STOPS, EINK_ROUTE_REAL_M * 0.8, EINK_ROUTE_CAP_DP * 0.8)
+    else realWidthCurve(ALT_BASE_STOPS, ALT_REAL_M, ALT_CAP_DP)
 private val ALT_BASE_STOPS = floatArrayOf(10f, 6.3f, 14f, 9.8f, 15f, 10.2f, 16f, 10.2f, 17.5f, 15.3f, 18.5f, 18.7f)
 private const val ALT_REAL_M = 7.65
 private const val ALT_CAP_DP = 30.0
@@ -1169,7 +1178,7 @@ fun VelaMapView(
     val northLockHolder = rememberUpdatedState(northLock)
     val navNorthUpOn = navNorthUp || northLock
     val navNorthUpHolder = rememberUpdatedState(navNorthUpOn)
-    val navTiltEase = remember { doubleArrayOf(if (app.vela.ui.NavTopDown.on.value) 0.0 else 55.0) } // eased so the compass toggle glides, not snaps
+    val navTiltEase = remember { doubleArrayOf(55.0) } // eased so the compass toggle glides, not snaps
     val navTiltCeiling = remember { doubleArrayOf(Double.NaN) } // the pitch MapLibre holds the drive camera under, once seen (SPEC 4.7, Tilt)
     // The drive's first camera move is a CUT to the car, flat, and the tilt then eases in over
     // NAV_START_TILT_TAU_S (SPEC 4.7a). navStartCutMs = when it happened, 0 = not yet.
@@ -1367,16 +1376,6 @@ fun VelaMapView(
     }
 
     var mapRef by remember { mutableStateOf<MapLibreMap?>(null) }
-    // The 2D/3D button: a tilt the user shoved to, or a ceiling remembered from the other view,
-    // would hold the camera where it was. Forget both so the new view lands at once.
-    androidx.compose.runtime.LaunchedEffect(app.vela.ui.NavTopDown.on.value) {
-        navUserTilt[0] = Double.NaN
-        navTiltCeiling[0] = Double.NaN
-        // Land the new pitch now, not on the next GPS fix: the drive camera's own ease then agrees with it.
-        val flat = app.vela.ui.NavTopDown.on.value
-        navTiltEase[0] = if (flat) 0.0 else 55.0
-        mapRef?.takeIf { navFollowingHolder.value }?.moveCamera(CameraUpdateFactory.tiltTo(navTiltEase[0]))
-    }
     var mapInitRequested by remember { mutableStateOf(false) }
     // Settings > Map "Tilt with two fingers" applies at once, not at the next map start.
     val tiltGestures = app.vela.ui.MapTilt.on.value
@@ -3519,7 +3518,7 @@ fun VelaMapView(
             wasNavRef[0] = false
             navPuck.kalman.reset() // nav ended — don't carry a stale speed into the next trip
             navUserTilt[0] = Double.NaN // shove-set tilt is a per-drive override
-            navTiltEase[0] = if (app.vela.ui.NavTopDown.on.value) 0.0 else 55.0 // next drive starts at the default pitch, not wherever this one ended
+            navTiltEase[0] = 55.0 // next drive starts at the default pitch, not wherever this one ended
             navTiltCeiling[0] = Double.NaN // the next drive's padding may differ
             navStartCutMs[0] = 0L
             navStartTilting[0] = false
@@ -3893,7 +3892,6 @@ fun VelaMapView(
                     // Tilt: north-up = flat; else a shove-set override wins over the 55 default.
                     val tiltWanted = when {
                         navNorthUpHolder.value -> 0.0
-                        app.vela.ui.NavTopDown.on.value -> 0.0 // top-down: flat, still turning with the road
                         !navUserTilt[0].isNaN() -> navUserTilt[0]
                         else -> 55.0
                     }
@@ -6044,10 +6042,10 @@ fun VelaMapView(
                         val zoom = when {
                             !navUserZoom[0].isNaN() -> navUserZoom[0]
                             app.vela.ui.ZoomToTurn.on.value && !navNorthUpOn ->
-                                NavFraming.withTurn(speedZoom, navPuck.framer.turnZoom(context, map.height.toInt(), loc, if (app.vela.ui.NavTopDown.on.value) 0.0 else if (navTiltCeiling[0].isNaN()) 55.0 else minOf(55.0, navTiltCeiling[0])), NavFraming.turnFloor())
+                                NavFraming.withTurn(speedZoom, navPuck.framer.turnZoom(context, map.height.toInt(), loc, if (navTiltCeiling[0].isNaN()) 55.0 else minOf(55.0, navTiltCeiling[0])), NavFraming.turnFloor())
                             else -> speedZoom
                         }
-                        val preTilt = if (app.vela.ui.NavTopDown.on.value) 0.0 else NavFraming.tiltAt(zoom, 55.0) // flatter when that zoom is far out
+                        val preTilt = NavFraming.tiltAt(zoom, 55.0) // flatter when that zoom is far out
                         val now = android.os.SystemClock.uptimeMillis()
                         if (navStartCutMs[0] == 0L) {
                             // Google's start: cut straight to the car at street zoom, flat, then
@@ -10893,8 +10891,8 @@ private fun projectOnSegment(p: LatLng, a: LatLng, b: LatLng): Pair<LatLng, Doub
     return LatLng(ay + t * dy, (ax + t * dx) / k) to t
 }
 
-private val ROUTE_FREEFLOW = android.graphics.Color.parseColor("#1F6FEB")
-private val ROUTE_DRIVEN = android.graphics.Color.parseColor("#9AA0A6")
+private val ROUTE_FREEFLOW: Int get() = if (app.vela.ui.EinkMode.on.value) android.graphics.Color.BLACK else android.graphics.Color.parseColor("#1F6FEB")
+private val ROUTE_DRIVEN: Int get() = if (app.vela.ui.EinkMode.on.value) android.graphics.Color.parseColor("#BBBBBB") else android.graphics.Color.parseColor("#9AA0A6")
 private val TRAFFIC_MODERATE = android.graphics.Color.parseColor("#E8923D") // amber
 private val TRAFFIC_HEAVY = android.graphics.Color.parseColor("#D93838")    // red
 private val TRAFFIC_SEVERE = android.graphics.Color.parseColor("#A11D1D")   // dark red
@@ -10963,7 +10961,8 @@ private fun routeGradient(
     // STRICTLY BEFORE p (p == 0 preview paints no gray nub), so the cut lands exactly at p.
     fun colorAt(f: Float): Int {
         if (p > 0f && f < p) return driven
-        for ((s, e, lvl) in spans) if (f >= s && f < e) return trafficLevelColor(lvl)
+        // No traffic colors on E Ink: amber and red are two grays nobody can tell apart.
+        if (!app.vela.ui.EinkMode.on.value) for ((s, e, lvl) in spans) if (f >= s && f < e) return trafficLevelColor(lvl)
         return freeflow
     }
     if (soft > 0f && p > 0f && p < 1f) {
@@ -12294,14 +12293,16 @@ private const val ROUTE_OUTLINE_LIGHT = "#0e326a"
 private const val ROUTE_OUTLINE_DARK = "#061a45"
 /** Each side of the outline, dp. */
 private const val ROUTE_OUTLINE_DP = 1.25
-private fun routeOutlineWidth(): Expression = realWidthCurve(ROUTE_BASE_STOPS, ROUTE_REAL_M, ROUTE_CAP_DP) { z ->
-    -2.0 * ROUTE_OUTLINE_DP * ((z - 9.0) / 5.0).coerceIn(0.4, 1.0)
-}
+private fun routeOutlineWidth(): Expression =
+    if (app.vela.ui.EinkMode.on.value) realWidthCurve(EINK_ROUTE_STOPS, EINK_ROUTE_REAL_M, EINK_ROUTE_CAP_DP) { _ -> -2.0 * 1.0 }
+    else realWidthCurve(ROUTE_BASE_STOPS, ROUTE_REAL_M, ROUTE_CAP_DP) { z ->
+        -2.0 * ROUTE_OUTLINE_DP * ((z - 9.0) / 5.0).coerceIn(0.4, 1.0)
+    }
 /** Transparent before [p] (the driven part), the outline color after it. */
 private fun routeOutlineGradient(p: Float, dark: Boolean, soft: Float = 0f): Expression =
     if (p >= 1f) Expression.step(Expression.lineProgress(), Expression.color(android.graphics.Color.TRANSPARENT),
         Expression.stop(0.9999f, Expression.color(android.graphics.Color.TRANSPARENT)))
-    else routeGradient(p, android.graphics.Color.parseColor(if (dark) ROUTE_OUTLINE_DARK else ROUTE_OUTLINE_LIGHT), emptyList(),
+    else routeGradient(p, android.graphics.Color.parseColor(if (app.vela.ui.EinkMode.on.value) "#FFFFFF" else if (dark) ROUTE_OUTLINE_DARK else ROUTE_OUTLINE_LIGHT), emptyList(),
         android.graphics.Color.TRANSPARENT, soft = soft)
 
 /** Sets [props] on a route piece and keeps its outline in step: visibility and opacity are copied,
