@@ -264,13 +264,6 @@ private val HIDDEN_SECTIONS = setOf(SettingsSection.SAVED_PLACES, SettingsSectio
 private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     R.string.settings_flock_nav_voice to SettingsSection.NAVIGATION,
     // Voice
-    R.string.settings_spoken_directions to SettingsSection.VOICE,
-    R.string.settings_spoken_road_names to SettingsSection.VOICE,
-    R.string.settings_spoken_detail to SettingsSection.VOICE,
-    R.string.settings_voice_volume to SettingsSection.VOICE,
-    R.string.settings_voice_library to SettingsSection.VOICE,
-    R.string.settings_voice_advanced to SettingsSection.VOICE,
-    R.string.settings_voice_test to SettingsSection.VOICE,
     // Appearance
     R.string.settings_page_transitions to SettingsSection.APPEARANCE,
     R.string.settings_clock to SettingsSection.APPEARANCE,

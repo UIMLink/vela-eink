@@ -308,8 +308,6 @@ dependencies {
     // MapLibre Native — the renderer. Only the app module touches it; :core
     // stays UI-agnostic.
     implementation(libs.maplibre.android)
-    implementation(libs.androidx.car.app) // Android Auto (projection): templates + car surface
-    implementation(libs.androidx.car.app.projected) // projected host connector (phone → car)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
