@@ -8364,13 +8364,20 @@ private const val TURN_ARROW_HEAD_PAD_DP = 1f
 // The head's base sits this far behind the shaft's end, so the white shaft runs into the head.
 private const val TURN_ARROW_HEAD_TUCK_DP = 1f
 
-private fun turnArrowScaled(f: Double) = FloatArray(ROUTE_BASE_STOPS.size) { i -> if (i % 2 == 1) (ROUTE_BASE_STOPS[i] * f).toFloat() else ROUTE_BASE_STOPS[i] }
-private fun turnArrowCasingWidth() = realWidthCurve(turnArrowScaled(TURN_ARROW_CASING_OF_ROUTE), ROUTE_REAL_M * TURN_ARROW_CASING_OF_ROUTE, ROUTE_CAP_DP * TURN_ARROW_CASING_OF_ROUTE)
-private fun turnArrowBodyWidth() = realWidthCurve(turnArrowScaled(TURN_ARROW_BODY_OF_ROUTE), ROUTE_REAL_M * TURN_ARROW_BODY_OF_ROUTE, ROUTE_CAP_DP * TURN_ARROW_BODY_OF_ROUTE)
+// The turn arrows are drawn as fractions of the route line, so they follow it onto E Ink's slim stripe.
+private fun routeBaseStops() = if (app.vela.ui.EinkMode.on.value) EINK_ROUTE_STOPS else ROUTE_BASE_STOPS
+private fun routeRealM() = if (app.vela.ui.EinkMode.on.value) EINK_ROUTE_REAL_M else ROUTE_REAL_M
+private fun routeCapDp() = if (app.vela.ui.EinkMode.on.value) EINK_ROUTE_CAP_DP else ROUTE_CAP_DP
+private fun turnArrowScaled(f: Double): FloatArray {
+    val base = routeBaseStops()
+    return FloatArray(base.size) { i -> if (i % 2 == 1) (base[i] * f).toFloat() else base[i] }
+}
+private fun turnArrowCasingWidth() = realWidthCurve(turnArrowScaled(TURN_ARROW_CASING_OF_ROUTE), routeRealM() * TURN_ARROW_CASING_OF_ROUTE, routeCapDp() * TURN_ARROW_CASING_OF_ROUTE)
+private fun turnArrowBodyWidth() = realWidthCurve(turnArrowScaled(TURN_ARROW_BODY_OF_ROUTE), routeRealM() * TURN_ARROW_BODY_OF_ROUTE, routeCapDp() * TURN_ARROW_BODY_OF_ROUTE)
 /** The head's icon size by zoom: the shaft's dark width over [TURN_ARROW_REF_DP], so the head keeps its proportions. */
 private fun turnArrowHeadSize(): Expression {
     val stops = (28..40).map { it / 2.0 }.map { z ->
-        val c = realWidthDp(turnArrowScaled(TURN_ARROW_CASING_OF_ROUTE), ROUTE_REAL_M * TURN_ARROW_CASING_OF_ROUTE, ROUTE_CAP_DP * TURN_ARROW_CASING_OF_ROUTE, z)
+        val c = realWidthDp(turnArrowScaled(TURN_ARROW_CASING_OF_ROUTE), routeRealM() * TURN_ARROW_CASING_OF_ROUTE, routeCapDp() * TURN_ARROW_CASING_OF_ROUTE, z)
         Expression.stop(z.toFloat(), (c / TURN_ARROW_REF_DP).toFloat())
     }.toTypedArray()
     return Expression.interpolate(Expression.linear(), Expression.zoom(), *stops)

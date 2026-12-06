@@ -60,8 +60,9 @@ object TurnArrowGeometry {
         }
     }
 
-    const val BEFORE_M = 30.0
-    const val AFTER_M = 30.0
+    /** How far an arrow runs before and after its corner. A var: the E-ink mode shortens it (EinkMode). */
+    @JvmStatic var BEFORE_M = 30.0
+    @JvmStatic var AFTER_M = 30.0
 
     /** How far a maneuver point may sit off the line and still be placed along it. */
     const val MATCH_M = 40.0

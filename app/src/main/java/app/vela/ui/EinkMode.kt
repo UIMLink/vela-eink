@@ -20,6 +20,7 @@ object EinkMode {
         if (prefs.contains(KEY)) {
             on.value = prefs.getBoolean(KEY, false)
             if (on.value) PageTransitions.enabled.value = false
+            applyTurnArrowLength()
             return
         }
         // First run: a Mudita phone is an E Ink phone, so start in the mode and the E-ink look.
@@ -27,6 +28,7 @@ object EinkMode {
         on.value = mudita
         prefs.edit().putBoolean(KEY, mudita).apply()
         if (mudita) PageTransitions.enabled.value = false
+        applyTurnArrowLength()
         if (mudita) MapLook.set(context, MapStyle.EINK)
     }
 
@@ -34,10 +36,19 @@ object EinkMode {
     fun set(context: Context, value: Boolean) {
         on.value = value
         prefs(context).edit().putBoolean(KEY, value).apply()
+        applyTurnArrowLength()
         // No page or sheet transitions on E Ink (not saved: turning the mode off restores the setting).
         if (value) PageTransitions.enabled.value = false else PageTransitions.init(context)
         if (value) MapLook.set(context, MapStyle.EINK)
         else if (MapLook.style.value == MapStyle.EINK) MapLook.set(context, MapStyle.DEFAULT)
+    }
+
+    /** An arrow of the turn's path is 30 m each side of the corner; on E Ink, with slim roads, that reads as
+     *  a long tail. Shorter arrows (12 m) point at the turn without drawing down the road. */
+    private fun applyTurnArrowLength() {
+        val len = if (on.value) 12.0 else 30.0
+        app.vela.core.nav.TurnArrowGeometry.BEFORE_M = len
+        app.vela.core.nav.TurnArrowGeometry.AFTER_M = len
     }
 
     private fun prefs(c: Context) = c.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
