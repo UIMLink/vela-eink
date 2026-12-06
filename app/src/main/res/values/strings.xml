@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Vela Maps</string>
+    <string name="app_name" translatable="false">Maps</string>
     <string name="app_name_generic" translatable="false">Maps</string>
 
     <!-- shared search-category chip labels (map + along-route); the search QUERY stays English in code -->
@@ -29,10 +29,10 @@
     <string name="settings_follow_system">Follow system</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
-    <string name="settings_appearance_hint">Applies to Vela only.</string>
+    <string name="settings_appearance_hint">Applies to this app only.</string>
     <string name="settings_app_name_title">App name</string>
     <string name="settings_app_name_generic">Call it just “Maps”</string>
-    <string name="settings_app_name_generic_hint">Shows the launcher icon as plain Maps instead of Vela Maps, for a stock look. You may need to re-add a home screen shortcut after switching.</string>
+    <string name="settings_app_name_generic_hint">Shows the launcher icon as plain Maps instead of this app Maps, for a stock look. You may need to re-add a home screen shortcut after switching.</string>
     <string name="nav_top_down_on">Top-down view. Tap for 3D.</string>
     <string name="nav_top_down_off">3D view. Tap for top-down.</string>
     <string name="settings_eink_mode">E-ink display mode</string>
@@ -68,7 +68,7 @@
     <string name="settings_voice_none_hint">No voice yet. Open Voice library below to download a natural on-device voice (no account, real-time even on old phones). A system TTS engine you install will also appear here to pick.</string>
     <string name="settings_voice_test">Test voice</string>
     <string name="settings_voice_system_settings">System voice settings</string>
-    <string name="settings_voice_test_hint">Tap Test voice to hear it. The Vela Voice is recommended; you can override to any installed text-to-speech engine.</string>
+    <string name="settings_voice_test_hint">Tap Test voice to hear it. The local voice is recommended; you can override to any installed text-to-speech engine.</string>
     <string name="settings_voice_library">Voice library</string>
     <string name="settings_voice_advanced">Advanced voice options</string>
     <string name="settings_voice_try_label">Try the voice on any text</string>
@@ -124,7 +124,7 @@
     <string name="settings_transit_layer">Highlight transit lines</string>
     <string name="settings_transit_layer_hint">Draws train and subway lines on the map, each line in its own color where the open transit data has one.</string>
     <string name="settings_bike_share_layer">Bike-share stations</string>
-    <string name="settings_bike_share_layer_hint">Shows bike-share stations from street zoom with their free bikes, from the open Transitous service. Tap one for its free docks. The counts refresh every minute while Vela is open.</string>
+    <string name="settings_bike_share_layer_hint">Shows bike-share stations from street zoom with their free bikes, from the open Transitous service. Tap one for its free docks. The counts refresh every minute while this app is open.</string>
     <string name="settings_transit_lines_metro">Subway, tram and light rail lines</string>
     <string name="settings_transit_lines_trains">Train lines</string>
     <string name="settings_transit_stops_bus">Bus stops</string>
@@ -170,7 +170,7 @@
     </plurals>
 
     <string name="settings_read_all_reviews">“Read all reviews” button</string>
-    <string name="settings_read_all_reviews_hint">Adds a “Read all reviews” button that opens Google\'s full reviews page inside the app, with every review. Off = Vela\'s own review list only.</string>
+    <string name="settings_read_all_reviews_hint">Adds a “Read all reviews” button that opens Google\'s full reviews page inside the app, with every review. Off = the app\'s own review list only.</string>
     <string name="settings_buildings_3d">3D buildings</string>
     <string name="settings_buildings_3d_hint">Raised buildings at close zoom when the map is tilted. Turning this off can make panning smoother on older phones.</string>
     <string name="settings_building_overlay">Fill missing buildings</string>
@@ -183,14 +183,14 @@
     <string name="settings_nav_trace_empty">No trace recorded yet. Navigate somewhere first.</string>
     <string name="settings_gyro_turn">Turn the arrow with the gyroscope</string>
     <string name="settings_gyro_turn_hint">During a drive the arrow turns when the phone feels the car turn, held to the shape of the road. Off, it follows the road a little ahead.</string>
-    <string name="settings_voice_vela_name">Vela voice (%1$s)</string> <!-- format -->
-    <string name="settings_voice_install_vela">Install the Vela voice (%1$d MB)</string> <!-- format -->
+    <string name="settings_voice_vela_name">Local voice (%1$s)</string> <!-- format -->
+    <string name="settings_voice_install_vela">Install the local voice (%1$d MB)</string> <!-- format -->
     <string name="settings_voice_install_vela_hint">The recommended navigation voice. Reinstall it here any time it goes missing or a download failed.</string>
     <string name="settings_texture_render">Compatibility rendering</string>
     <string name="settings_texture_render_hint">Draws the map through a compatibility path that avoids some devices\' graphics driver bugs. Turns itself on if the map crashed the app at startup. Slightly slower; needs an app restart to apply.</string>
     <string name="settings_texture_render_auto_hint">Turned on automatically on %1$s after the map crashed at startup twice. If the map works with this off, leave it off: it is slower and can make the map stutter while driving. Needs an app restart to apply.</string>
     <string name="settings_show_reviews">Show reviews</string>
-    <string name="settings_show_reviews_hint">Off = place pages show no reviews, and Vela never fetches them.</string>
+    <string name="settings_show_reviews_hint">Off = place pages show no reviews, and this app never fetches them.</string>
     <string name="settings_load_photos">Load photos</string>
     <string name="settings_load_photos_hint">Off = place pages show no photos, and nothing gets downloaded for them. Saves data.</string>
     <string name="settings_hide_adult">Hide adult categories</string>
@@ -208,7 +208,7 @@
     <string name="settings_offline_places_with_downloads">Include places with downloads</string>
     <string name="settings_offline_route_strip">Save the map along the route</string>
     <string name="settings_offline_route_strip_hint">A drive that starts with signal saves the map along its route, so it still shows without one. The map server gets the route\'s tiles all at once.</string>
-    <string name="settings_offline_places_with_downloads_hint">A region download also brings Vela\'s place data for it, so the businesses on the map show with no signal. Around half a gigabyte for a big state. Off = places only stream while online.</string>
+    <string name="settings_offline_places_with_downloads_hint">A region download also brings the app\'s place data for it, so the businesses on the map show with no signal. Around half a gigabyte for a big state. Off = places only stream while online.</string>
     <string name="settings_offline_cached_places">Keep viewed places for offline</string>
     <string name="settings_offline_cached_places_hint">Every place you open while online is kept on this phone with what was loaded for it (details, the reviews and photos you saw), so it still opens with no signal. The newest 400 are kept, for a month. Clear history and Delete all offline data remove them.</string>
     <string name="settings_offline_cached_places_clear">Clear cached places</string>
@@ -255,7 +255,7 @@
     <string name="settings_link_action_place">Show the place</string>
     <string name="settings_link_action_directions">Open directions</string>
     <string name="settings_link_action_start">Start navigation</string>
-    <string name="settings_link_action_hint">What happens when another app hands Vela a location. Start navigation suits delivery apps that send one stop after another.</string>
+    <string name="settings_link_action_hint">What happens when another app hands this app a location. Start navigation suits delivery apps that send one stop after another.</string>
     <string name="settings_confirm_end_nav">Ask before ending navigation</string>
     <string name="settings_confirm_end_nav_hint">Back during a drive always asks first. With this on, the red X asks too</string>
     <string name="nav_end_confirm_title">End navigation?</string>
@@ -265,10 +265,10 @@
     <string name="settings_parking_button">Parking button</string>
     <string name="settings_parking_button_hint">The P button on the map that saves where you parked. Off: it shows only while a spot is saved.</string>
     <string name="settings_auto_parking">Save where I park</string>
-    <string name="settings_auto_parking_hint">After a drive, the spot saves itself when you walk away from the car, when Android Auto disconnects, or when you leave Vela at your destination.</string>
+    <string name="settings_auto_parking_hint">After a drive, the spot saves itself when you walk away from the car, when Android Auto disconnects, or when you leave this app at your destination.</string>
     <string name="settings_auto_parking_bt">Also when the car\'s Bluetooth disconnects</string>
-    <string name="settings_auto_parking_bt_hint">Asks for Nearby devices, to tell your car from headphones, and for location all the time, so it works with Vela closed.</string>
-    <string name="settings_auto_parking_bt_denied">Without Nearby devices, Vela can\'t tell your car\'s Bluetooth from headphones.</string>
+    <string name="settings_auto_parking_bt_hint">Asks for Nearby devices, to tell your car from headphones, and for location all the time, so it works with this app closed.</string>
+    <string name="settings_auto_parking_bt_denied">Without Nearby devices, this app can\'t tell your car\'s Bluetooth from headphones.</string>
     <string name="settings_smooth_zoom">Smooth zoom</string>
     <string name="settings_smooth_zoom_hint">A pinch zooms at any speed and glides on after a flick. Off: the older gestures.</string>
     <string name="settings_two_finger_tilt">Tilt with two fingers</string>
@@ -283,10 +283,10 @@
     <string name="settings_start_view_place">A place I choose</string>
     <string name="settings_start_view_use_current">Use the current map view</string>
     <string name="settings_start_view_drive">Driving mode</string>
-    <string name="settings_start_view_hint">Where the map is when you start Vela. Driving mode is the map alone in the drive\'s layout, for a mounted phone or tablet. A link from another app still opens on its own place.</string>
+    <string name="settings_start_view_hint">Where the map is when you start this app. Driving mode is the map alone in the drive\'s layout, for a mounted phone or tablet. A link from another app still opens on its own place.</string>
     <string name="driving_mode">Driving mode</string>
     <string name="driving_mode_leave">Leave driving mode</string>
-    <string name="settings_start_view_saved">Vela will open on this view.</string>
+    <string name="settings_start_view_saved">This app will open on this view.</string>
     <string name="settings_speed_display">Show speed and speed limit</string>
     <string name="settings_speed_display_hint">Your speed and the posted limit while driving, on the phone and on the car screen</string>
     <string name="settings_car_speed">Your speed on the car screen</string>
@@ -333,14 +333,14 @@
     <string name="settings_saved_places_hint">Back up your starred places to a file, or restore them on another device. Import merges into what you already have. It never overwrites or removes anything, and it also reads GPX, KML and GeoJSON files exported from other map apps.</string>
     <string name="settings_import_nothing_new">Everything in that file is already saved.</string>
     <string name="settings_import_unreadable">That file could not be opened.</string>
-    <string name="settings_import_wrong_format">No places found in that file. Vela reads its own exports, and GPX, KML or GeoJSON files saved from other map apps.</string>
+    <string name="settings_import_wrong_format">No places found in that file. This app reads its own exports, and GPX, KML or GeoJSON files saved from other map apps.</string>
     <string name="settings_import_wrong_format_named">No places found in that %1$s file.</string> <!-- format -->
     <string name="settings_lists_import_is_places">That file holds saved places, not lists. Import it from Settings &gt; Saved places &gt; Import.</string>
     <string name="settings_import_no_picker">No file picker is available on this device, so a file cannot be chosen.</string>
     <string name="settings_no_saved_places">No saved places yet</string>
     <string name="settings_export">Export</string>
     <string name="settings_import">Import</string>
-    <string name="settings_data_privacy_hint">Vela talks to Google\'s public endpoints straight from this device: no backend, no account, no API key. Google sees your IP, query and map area, not who you are.</string>
+    <string name="settings_data_privacy_hint">This app talks to Google\'s public endpoints straight from this device: no backend, no account, no API key. Google sees your IP, query and map area, not who you are.</string>
     <string name="nav_overview">Route overview</string>
     <string name="settings_map_places">Places on the map</string>
     <string name="settings_house_numbers">House numbers</string>
@@ -352,19 +352,19 @@
     <string name="settings_show_pois">Show places</string>
     <string name="settings_show_pois_hint">Business and place icons on the browse map. Off = a clean map; searched places still show.</string>
     <string name="settings_places_source">Place icons on the map</string>
-    <string name="settings_places_source_open">Vela data</string>
+    <string name="settings_places_source_open">Open data</string>
     <string name="settings_places_source_google">Google</string>
     <string name="settings_places_source_both">Both</string>
-    <string name="settings_places_source_open_hint">Icons come from Vela\'s own data. Panning never contacts Google, and it works offline.</string>
+    <string name="settings_places_source_open_hint">Icons come from the app\'s own data. Panning never contacts Google, and it works offline.</string>
     <string name="settings_places_source_google_hint">Icons come from Google. Every pan sends your map position to Google, and nothing draws offline.</string>
-    <string name="settings_places_source_both_hint">Vela\'s icons, plus anything extra Google has once you stop panning.</string>
+    <string name="settings_places_source_both_hint">The app\'s icons, plus anything extra Google has once you stop panning.</string>
     <string name="settings_places_source_note">Searching, or tapping a place, still asks Google for hours, reviews and photos whichever you pick.</string>
     <string name="settings_places_source_more">Learn more</string>
     <string name="settings_places_source_more_credit">Overture Maps</string>
     <string name="settings_places_lookup">Look up tapped places on Google</string>
-    <string name="settings_places_lookup_hint">Tapping a place fetches its hours, reviews and photos from Google, and Vela remembers the match so the next tap is instant. Off = a tapped place shows only what Vela\'s data has (name, type, address, phone, website) and nothing about the tap reaches Google. Search and directions still use Google.</string>
-    <string name="settings_places_source_more_title">Where Vela\'s place data comes from</string>
-    <string name="settings_places_source_more_body">Vela\'s place data is Overture Maps, an open dataset of businesses maintained by Meta, Microsoft and others, plus AllThePlaces, which collects chains from their own store locators, with OpenStreetMap correcting where each shop actually sits. Vela bakes the three into map tiles and serves them from its own GitHub repository, so nothing about where you look goes to Meta or Google.\n\nIt streams in as you browse and downloads with a region for offline use. Where Vela has no data for an area yet, the map falls back to Google.\n\nSearch, place details, hours, reviews and photos always come from Google, whichever option you pick.</string>
+    <string name="settings_places_lookup_hint">Tapping a place fetches its hours, reviews and photos from Google, and this app remembers the match so the next tap is instant. Off = a tapped place shows only what the app\'s data has (name, type, address, phone, website) and nothing about the tap reaches Google. Search and directions still use Google.</string>
+    <string name="settings_places_source_more_title">Where the place data comes from</string>
+    <string name="settings_places_source_more_body">The app\'s place data is Overture Maps, an open dataset of businesses maintained by Meta, Microsoft and others, plus AllThePlaces, which collects chains from their own store locators, with OpenStreetMap correcting where each shop actually sits. This app bakes the three into map tiles and serves them from its own GitHub repository, so nothing about where you look goes to Meta or Google.\n\nIt streams in as you browse and downloads with a region for offline use. Where this app has no data for an area yet, the map falls back to Google.\n\nSearch, place details, hours, reviews and photos always come from Google, whichever option you pick.</string>
     <string name="settings_show_civic">Parks, schools and civic places</string>
     <string name="settings_show_civic_hint">The non-business tier of place icons. Off shows businesses only.</string>
     <string name="settings_show_transit_stops">Transit stops</string>
@@ -379,7 +379,7 @@
     <string name="settings_place_names_most">Most</string>
     <string name="settings_place_names_hint">More and Most show the names and icons of shops, schools and other places when zoomed further out. A busy area gets crowded, and the map can move less smoothly there.</string>
     <string name="settings_live_rechecks">Live traffic re-checks while navigating</string>
-    <string name="settings_live_rechecks_hint">Every couple of minutes during a drive, Vela asks Google for fresh traffic from your current position. That powers faster-route offers and the live arrival time, but it also tells Google where along the route you are. Off: your route still recalculates when you leave it.</string>
+    <string name="settings_live_rechecks_hint">Every couple of minutes during a drive, this app asks Google for fresh traffic from your current position. That powers faster-route offers and the live arrival time, but it also tells Google where along the route you are. Off: your route still recalculates when you leave it.</string>
     <string name="nav_edit_route">Edit route</string>
     <string name="nav_edit_route_hint">Add a stop along the way</string>
     <string name="nav_bar_to_stop">To %1$s</string>
@@ -413,13 +413,13 @@
     <string name="google_usage_kind_lists">Shared lists</string>
     <string name="google_usage_kind_page">Google pages (%1$s)</string>
     <string name="google_usage_kind_other">Other</string>
-    <string name="settings_block_google_telemetry_hint">Vela never lets Google\'s pages send their logging pings or ad requests. Turn this on to also answer the account bar\'s background calls on the phone.</string>
+    <string name="settings_block_google_telemetry_hint">This app never lets Google\'s pages send their logging pings or ad requests. Turn this on to also answer the account bar\'s background calls on the phone.</string>
     <string name="settings_google_session_limited">Right now Google is giving this phone a limited view: fewer photos per page, no popular times on some places, and More reviews loads nothing. It usually lifts on its own after a while. A brand-new session starts out limited too, so starting one rarely helps.</string>
     <string name="place_limited_view">Google is showing a limited view right now, so popular times and more reviews may be missing here.</string>
-    <string name="settings_google_session_hint">Google remembers this phone by a cookie, so what Vela looks up while it lasts can be linked together, without any name or account. Starting a new one caps that. A new session gets a shorter view from Google for a while (fewer reviews, popular times missing on some places).</string>
+    <string name="settings_google_session_hint">Google remembers this phone by a cookie, so what this app looks up while it lasts can be linked together, without any name or account. Starting a new one caps that. A new session gets a shorter view from Google for a while (fewer reviews, popular times missing on some places).</string>
     <string name="settings_google_session_week">Start a new one every week (recommended)</string>
     <string name="settings_google_session_day">Start a new one every day</string>
-    <string name="settings_google_session_launch">Start a new one every time Vela opens (most private)</string>
+    <string name="settings_google_session_launch">Start a new one every time this app opens (most private)</string>
     <string name="settings_google_session_launch_hint">What this costs: Google treats every session as a new visitor, so you mostly get its shorter view (about five reviews, popular times often missing). Places load a little slower and use more data, because a new session\'s first answers come back trimmed and are asked again. Android restarts apps in the background, so this can mean several new sessions a day, and many new visitors from one connection can draw more of Google\'s bot checks. Google still sees your IP address, which links sessions from one connection over a short time anyway.</string>
     <string name="settings_google_session_now">Start a new session now</string>
     <string name="settings_google_session_done">New Google session started</string>
@@ -430,10 +430,10 @@
     <string name="settings_clear_history_confirm_body">Recent searches, recent places, parking history and every recorded trip will be deleted. This cannot be undone. Saved places and lists are not affected.</string>
     <string name="settings_clear_history_done">History cleared</string>
     <string name="settings_privacy_button">What data Google receives</string>
-    <string name="settings_google_free">Use Vela without Google</string>
-    <string name="settings_google_free_hint">Nothing is sent to Google. Search uses OpenStreetMap and your downloaded regions, places on the map come from Vela\'s own data, and routes come from the open router with no live traffic. You lose reviews, photos, Google\'s opening hours, live arrival times, Street View and the satellite close-ups. Transit directions come from the open planner. Downloaded regions still work fully offline.</string>
+    <string name="settings_google_free">Use this app without Google</string>
+    <string name="settings_google_free_hint">Nothing is sent to Google. Search uses OpenStreetMap and your downloaded regions, places on the map come from the app\'s own data, and routes come from the open router with no live traffic. You lose reviews, photos, Google\'s opening hours, live arrival times, Street View and the satellite close-ups. Transit directions come from the open planner. Downloaded regions still work fully offline.</string>
     <string name="settings_diagnostics">Diagnostics</string>
-    <string name="settings_diagnostics_hint">Off by default. When on, Vela keeps a short local log you can export and hand to a developer. Nothing is uploaded, and turning it off wipes the log.</string>
+    <string name="settings_diagnostics_hint">Off by default. When on, this app keeps a short local log you can export and hand to a developer. Nothing is uploaded, and turning it off wipes the log.</string>
     <string name="settings_share_diagnostics">Share diagnostics</string>
     <string name="settings_diag_nothing">Nothing recorded yet. Use the app, then export.</string>
     <string name="settings_diag_export">Export debug session</string>
@@ -489,22 +489,22 @@
     <string name="settings_location_test_left">Recording, %1$s left</string> <!-- format -->
     <string name="settings_location_test_stop">Stop</string>
     <string name="diag_location_test_name">Location test</string>
-    <string name="settings_name_trips_hint">After a recorded drive ends, Vela asks what to call it. Off by default; you can always rename a trip later in the list below.</string>
+    <string name="settings_name_trips_hint">After a recorded drive ends, this app asks what to call it. Off by default; you can always rename a trip later in the list below.</string>
     <string name="trip_name_prompt_title">Name this drive</string>
     <string name="trip_name_prompt_save">Save name</string>
     <string name="trip_name_prompt_skip">Not now</string>
     <string name="settings_no_trips_hint">No trips recorded yet. Navigate somewhere with this on and it\'ll show up here to replay.</string>
     <string name="settings_trip_consent_title">Save your trips?</string>
-    <string name="settings_trip_consent_body">Vela will record the GPS trace of each navigation on this phone, so a drive can be replayed for testing without driving it again. This is more revealing than diagnostics (it captures your exact routes) but it stays on the phone and is never uploaded. Turn it off any time.</string>
+    <string name="settings_trip_consent_body">This app will record the GPS trace of each navigation on this phone, so a drive can be replayed for testing without driving it again. This is more revealing than diagnostics (it captures your exact routes) but it stays on the phone and is never uploaded. Turn it off any time.</string>
     <string name="settings_turn_on">Turn on</string>
     <string name="settings_cancel">Cancel</string>
-    <string name="settings_crash_hint">Vela closed unexpectedly recently. Sending the crash report (stack trace) helps fix it. It\'s a plain text file, no personal data.</string>
+    <string name="settings_crash_hint">This app closed unexpectedly recently. Sending the crash report (stack trace) helps fix it. It\'s a plain text file, no personal data.</string>
     <string name="settings_crash_export">Export crash report</string>
     <string name="settings_crash_discard">Discard</string>
     <string name="settings_crash_diag_offer">Diagnostics is off, so nothing was recorded leading up to this. Turn it on to capture more detail if it happens again.</string>
     <string name="settings_crash_enable_diag">Turn on diagnostics</string>
     <string name="settings_diag_consent_title">Turn on diagnostics?</string>
-    <string name="settings_diag_consent_body">Vela will keep a short local log of your searches, routes and any errors. It never leaves the phone unless you tap Export and choose where to send it. Turn it off any time to wipe the log.</string>
+    <string name="settings_diag_consent_body">This app will keep a short local log of your searches, routes and any errors. It never leaves the phone unless you tap Export and choose where to send it. Turn it off any time to wipe the log.</string>
     <string name="settings_about">About</string>
     <string name="settings_about_hint">Vela is a degoogled maps client: open tiles for the basemap, scraped Google for places, routing and traffic-aware ETAs, and a Piper voice that runs on the phone. GPLv3. No Play Services required.</string>
     <string name="settings_support">Support</string>
@@ -512,7 +512,7 @@
     <string name="settings_support_button">Support Vela</string>
     <string name="donate_no_browser">No browser installed to open the donate page</string>
     <string name="settings_version">Version</string>
-    <string name="settings_version_line">Vela %1$s  (build %2$d)</string> <!-- format -->
+    <string name="settings_version_line">Maps %1$s  (build %2$d)</string> <!-- format -->
     <string name="settings_installer_play">Installed by %1$s. This install is set up for Android Auto; an in-app update would undo that, so update through the same installer.</string>
     <string name="settings_installer_started_by">The install was started by %1$s, which is what newer Android Auto versions check.</string>
     <string name="settings_installer_none">Sideloaded (no installer recorded). Android Auto will not list this install.</string>
@@ -528,7 +528,7 @@
     <string name="settings_voice_show_less">Show less</string>
     <string name="settings_voice_this_voice">this voice</string>
     <string name="settings_voice_remove_title">Remove %1$s?</string> <!-- format -->
-    <string name="settings_voice_remove_body">This is your only Vela Voice. Spoken directions fall back to a system text-to-speech engine (or go silent if none is installed) until you download another.</string>
+    <string name="settings_voice_remove_body">This is your only local voice. Spoken directions fall back to a system text-to-speech engine (or go silent if none is installed) until you download another.</string>
     <string name="settings_voice_remove">Remove</string>
     <string name="settings_voice_gender_female">Female</string>
     <string name="settings_voice_gender_male">Male</string>
@@ -1060,9 +1060,9 @@
     <string name="settings_full_place_load">Load all photos and reviews</string>
     <string name="settings_full_place_load_hint">Off, a place loads its first few photos and first page of reviews, and More photos or All reviews fetch the rest. On, every place you open walks its whole photo gallery and up to 50 reviews, which is slower and sends Google many more requests.</string>
     <string name="settings_speech_preload">Load voice search at startup</string>
-    <string name="settings_speech_preload_hint">Loads the voice search model when Vela opens, so the mic listens at once. It uses about 300 MB until two quiet minutes pass. Off, it loads when you tap into the search box. On by default on phones with about 8 GB of memory or more.</string>
+    <string name="settings_speech_preload_hint">Loads the voice search model when this app opens, so the mic listens at once. It uses about 300 MB until two quiet minutes pass. Off, it loads when you tap into the search box. On by default on phones with about 8 GB of memory or more.</string>
     <string name="settings_google_uses">What Google is used for</string>
-    <string name="settings_google_uses_hint">Turn one off and Vela stops asking Google for it. Each switch is also on its own page.</string>
+    <string name="settings_google_uses_hint">Turn one off and this app stops asking Google for it. Each switch is also on its own page.</string>
     <string name="settings_google_uses_traffic">Traffic and routes</string>
     <string name="settings_google_free_links">Open shared Google Maps links</string>
     <string name="settings_maps_links">Google Maps links</string>
@@ -1077,11 +1077,11 @@
     <string name="settings_storage_no_space">Not enough space there: the offline data needs about %1$d MB.</string>
     <string name="settings_storage_moved">Offline data moved.</string>
     <string name="settings_storage_failed">The move did not finish; the offline data stays where it was.</string>
-    <string name="settings_maps_links_on">Links to Google Maps open in Vela.</string>
-    <string name="settings_maps_links_partial">Some Google Maps links open in Vela. Add the rest under Open by default so every kind of link does.</string>
-    <string name="settings_maps_links_off">Android opens Google Maps links in the browser. To open them in Vela, turn on Open supported links and add the links under Open by default.</string>
+    <string name="settings_maps_links_on">Links to Google Maps open in this app.</string>
+    <string name="settings_maps_links_partial">Some Google Maps links open in this app. Add the rest under Open by default so every kind of link does.</string>
+    <string name="settings_maps_links_off">Android opens Google Maps links in the browser. To open them in this app, turn on Open supported links and add the links under Open by default.</string>
     <string name="settings_maps_links_open">Open by default settings</string>
-    <string name="settings_google_free_links_hint">A short Google Maps link (maps.app.goo.gl) doesn\'t say where it points. With this on, Vela asks Google\'s link shortener once, with no cookies, and opens the place with the open sources. Full google.com/maps links open without asking. Shared lists still need Google.</string>
+    <string name="settings_google_free_links_hint">A short Google Maps link (maps.app.goo.gl) doesn\'t say where it points. With this on, this app asks Google\'s link shortener once, with no cookies, and opens the place with the open sources. Full google.com/maps links open without asking. Shared lists still need Google.</string>
     <string name="map_mymap_failed">Couldn\'t open that custom map. It may not be shared by link.</string>
     <string name="map_import_failed">Couldn\'t import that list. Check the link and try again.</string>
     <string name="place_clear_parking">Clear parking</string>
@@ -1161,11 +1161,11 @@
     <string name="settings_voice_volume_normal">Normal</string>
     <string name="settings_voice_volume_louder">Louder</string>
     <string name="settings_voice_volume_loudest">Loudest</string>
-    <string name="settings_voice_volume_hint">How loud spoken directions play over your media, with the Vela voice or a voice from your phone.</string>
+    <string name="settings_voice_volume_hint">How loud spoken directions play over your media, with the local voice or a voice from your phone.</string>
     <string name="place_avoid_not_honored">These routes may still use tolls, highways, or ferries: Google could not be reached to route around them, and the open router cannot. In a downloaded area Vela avoids them offline.</string>
     <string name="settings_lists_export_hint">Back up your lists to a file, or restore them on another device. Import also takes a list from Google Takeout\'s Saved folder (one CSV per list); each place in it is looked up, so it needs a connection.</string>
     <string name="settings_backup_title">Settings backup</string>
-    <string name="settings_backup_hint">Back up Vela\'s settings to a file, or restore them on another device: theme, map, units, navigation, voice, privacy, your interface font, and optionally Home, Work and your other places. Import replaces what the file holds and restarts Vela.</string>
+    <string name="settings_backup_hint">Back up the app\'s settings to a file, or restore them on another device: theme, map, units, navigation, voice, privacy, your interface font, and optionally Home, Work and your other places. Import replaces what the file holds and restarts this app.</string>
     <string name="settings_backup_export_title">Export settings</string>
     <string name="settings_backup_places">Include places</string>
     <string name="settings_backup_places_on_hint">Home and Work, saved routes, search history, the parking spot, where the map opens and trip shortcuts go in the file. Keep it to yourself: it shows where you live and go.</string>
@@ -1173,8 +1173,8 @@
     <string name="settings_backup_exported">Settings saved to the file.</string>
     <string name="settings_backup_write_error">The settings could not be saved.</string>
     <string name="settings_backup_empty">That file holds no settings.</string>
-    <string name="settings_backup_wrong_file">That is not a Vela settings file.</string>
-    <string name="settings_backup_too_new">That settings file is from a newer Vela. Update Vela, then import it.</string>
+    <string name="settings_backup_wrong_file">That is not a this app settings file.</string>
+    <string name="settings_backup_too_new">That settings file is from a newer this app. Update this app, then import it.</string>
     <string name="settings_backup_confirm_title">Replace your settings?</string>
     <string name="settings_backup_confirm_ok">Replace and restart</string>
     <plurals name="settings_backup_confirm_text">
@@ -1223,7 +1223,7 @@
     <string name="settings_developer">Developer</string>
     <string name="settings_developer_hint">Tools for demos, screenshots and testing. Turn each off for real use.</string>
     <string name="settings_browse_voices">Browse voices</string>
-    <string name="settings_browse_voices_hint">Download and switch between Vela\'s on-device voices.</string>
+    <string name="settings_browse_voices_hint">Download and switch between the app\'s on-device voices.</string>
     <string name="voice_capture_listening">Listening…</string>
     <string name="voice_capture_starting">Getting ready…</string>
     <string name="voice_capture_done">Done</string>
@@ -1231,8 +1231,8 @@
     <string name="mapvm_asr_download_failed">Couldn\'t download the voice model. Check your connection and try again.</string>
     <string name="mapvm_closing_soon">%1$s closes at %2$s and you arrive around %3$s</string> <!-- format -->
     <string name="mapvm_closing_before_arrival">%1$s closes at %2$s, before you arrive around %3$s</string> <!-- format -->
-    <string name="settings_voice_search_model">Vela Voice</string>
-    <string name="settings_voice_search_model_hint">Vela Voice turns speech into a search right on your phone: no other app needed and nothing is uploaded. One-time %1$d MB download.</string>  <!-- format -->
+    <string name="settings_voice_search_model">Local voice</string>
+    <string name="settings_voice_search_model_hint">Local voice turns speech into a search right on your phone: no other app needed and nothing is uploaded. One-time %1$d MB download.</string>  <!-- format -->
     <string name="settings_voice_search_download">Download (%1$d MB)</string>  <!-- format -->
     <string name="settings_voice_search_remove">Remove</string>
     <string name="settings_voice_search_downloading">Downloading… %1$d%%</string>  <!-- format -->
@@ -1240,13 +1240,13 @@
     <string name="settings_asr_engines_title">On-device recognition engine</string>
     <string name="settings_asr_engines_hint">Speech becomes a search right on your phone: no other app needed and nothing is uploaded. Download one or more engines and pick which the mic uses.</string>
     <string name="settings_asr_engine_meta">%1$s · %2$d MB</string>  <!-- format: languages · size -->
-    <string name="settings_asr_langs_whisper">Every language Vela supports</string>
+    <string name="settings_asr_langs_whisper">Every supported language</string>
     <string name="settings_asr_langs_sensevoice">English, Chinese, Japanese, Korean, Cantonese</string>
     <string name="settings_asr_langs_moonshine">English only</string>
     <string name="settings_asr_active">Active</string>
     <string name="settings_asr_use">Use</string>
     <string name="settings_voice_search_engine_title">When you tap the mic</string>
-    <string name="settings_voice_search_engine_auto">Vela Voice</string>
+    <string name="settings_voice_search_engine_auto">Local voice</string>
     <string name="settings_voice_search_engine_default">Android default</string>
     <string name="settings_voice_search_engine_system">Other voice app</string>
     <string name="map_asr_offer_title">Voice search</string>
@@ -1282,13 +1282,13 @@
     <string name="place_time_past_toast">That time has passed. Set to now.</string>
     <string name="settings_ui_scale">Interface size</string>
     <string name="settings_map_look">Map look</string>
-    <string name="settings_map_look_liberty">Vela</string>
+    <string name="settings_map_look_liberty">Standard</string>
     <string name="settings_map_look_bright">Bright</string>
     <string name="settings_map_look_positron">Positron</string>
     <string name="settings_map_look_fiord">Fiord</string>
     <string name="settings_map_look_dark">Black</string>
     <string name="settings_map_look_eink">E-ink</string>
-    <string name="settings_map_look_hint">Vela is OpenFreeMap\'s Liberty style with Vela\'s own colors, icons and road widths. The others are OpenFreeMap\'s Bright, Positron, Fiord and Black (its Dark style) as they come; Fiord and Black are dark whatever the theme.</string>
+    <string name="settings_map_look_hint">Standard is OpenFreeMap\'s Liberty style with this app\'s own colors, icons and road widths. E-ink is black on white, drawn for an E Ink screen. The others are OpenFreeMap\'s Bright, Positron, Fiord and Black (its Dark style) as they come.</string>
     <string name="settings_map_colors">Map colors</string>
     <string name="settings_map_buttons">Map buttons</string>
     <string name="settings_map_buttons_round">Round</string>
@@ -1297,7 +1297,7 @@
     <string name="settings_map_colors_modern">Modern</string>
     <string name="settings_map_colors_classic">Classic</string>
     <string name="settings_map_colors_contrast">Contrast</string>
-    <string name="settings_map_colors_hint">Modern matches the Google app\'s current palette. Classic is Vela\'s earlier look: white roads, yellow motorways, true greens. Contrast is a night map with warm streets on slate land, for a glance from a mount; by day it draws as Modern.</string>
+    <string name="settings_map_colors_hint">Modern matches the Google app\'s current palette. Classic is the app\'s earlier look: white roads, yellow motorways, true greens. Contrast is a night map with warm streets on slate land, for a glance from a mount; by day it draws as Modern.</string>
     <string name="shortcut_home">Home</string>
     <string name="shortcut_work">Work</string>
     <string name="map_satellite_attribution" translatable="false">Esri, Maxar, Earthstar Geographics</string>
@@ -1476,7 +1476,7 @@
     <string name="settings_bike_safe">Bike routes prefer bike lanes and quiet streets</string>
     <string name="settings_bike_safe_hint">Cycling routes favor signed cycle routes, bike lanes and residential streets over the fastest road, the way Google routes bikes. Uses the offline map where you have one downloaded, otherwise an open router online. Off gives the plain fastest bike route.</string>
     <string name="settings_route_picker">Google-style route picker</string>
-    <string name="settings_route_picker_hint">Shows one route at a time, with the others behind a tap and their times on the map, and Start along the bottom. Turn it off for Vela\'s classic panel, which lists every route at once.</string>
+    <string name="settings_route_picker_hint">Shows one route at a time, with the others behind a tap and their times on the map, and Start along the bottom. Turn it off for the app\'s classic panel, which lists every route at once.</string>
     <string name="settings_toll_option">No-toll route option</string>
     <string name="settings_toll_option_hint">When you plan a drive, also asks for the same trip with tolls avoided. If the fastest route differs, it is marked "May have tolls" and the route without tolls is listed beside it, each with its own time and distance. One more directions request per trip.</string>
     <string name="route_may_have_tolls">May have tolls</string>
@@ -1484,7 +1484,7 @@
     <string name="settings_turn_arrows">Turn arrows on the route</string>
     <string name="settings_turn_arrows_hint">Short arrows on the route at the turns ahead while you drive.</string>
     <string name="settings_route_bar">Road ahead bar</string>
-    <string name="settings_route_bar_hint">A strip beside the map showing traffic and what is coming up on the rest of your route. Shows only what Vela actually knows: congestion, lights, stop signs, level crossings, speed bumps and surveillance cameras. Portrait only.</string>
+    <string name="settings_route_bar_hint">A strip beside the map showing traffic and what is coming up on the rest of your route. Shows only what this app actually knows: congestion, lights, stop signs, level crossings, speed bumps and surveillance cameras. Portrait only.</string>
     <string name="settings_font">Font</string>
     <string name="settings_font_system">System font</string>
     <string name="settings_font_choose">Choose a font file…</string>
@@ -1508,7 +1508,7 @@
     <string name="settings_softkeys">Hardware softkeys</string>
     <string name="settings_softkeys_hint">Zoom the map with the phone\'s two soft keys. Keypad phones only.</string>
     <string name="settings_softkeys_calibrate">Calibrate soft keys</string>
-    <string name="settings_softkeys_calibrate_hint">If the soft keys don\'t zoom, tap here and press your left then right soft key so Vela learns their codes.</string>
+    <string name="settings_softkeys_calibrate_hint">If the soft keys don\'t zoom, tap here and press your left then right soft key so this app learns their codes.</string>
     <string name="map_zoom_mode_hint">Zoom:  ◀ out   ·   in ▶      BACK to exit</string>
     <string name="map_move_mode_hint">Move map:  ◀ ▲ ▼ ▶      BACK to exit</string>
     <string name="softkey_options">Options</string>
@@ -1593,7 +1593,7 @@
     <string name="settings_photos_on_tap">Load photos only when I tap</string>
     <string name="settings_photos_on_tap_hint">A place shows a Show photos button instead of loading its photos. Saves a Google request per place.</string>
     <string name="settings_details_retry">Wait for popular times</string>
-    <string name="settings_details_retry_hint">Google often leaves popular times out of its first answer, so Vela asks up to twice more. Off = one request per place, and popular times may be missing.</string>
+    <string name="settings_details_retry_hint">Google often leaves popular times out of its first answer, so this app asks up to twice more. Off = one request per place, and popular times may be missing.</string>
     <string name="place_show_photos">Show photos</string>
     <string name="place_no_photos">No photos yet</string>
     <string name="place_all_n_reviews_open">All %1$d reviews</string> <!-- format -->
@@ -1602,7 +1602,7 @@
     <string name="settings_nav_north_up">Start drives north-up</string>
     <string name="settings_nav_north_up_hint">The map stays flat with north at the top while you drive. Tap the compass during a drive to switch.</string>
     <string name="settings_fused_position">FreeFused</string>
-    <string name="settings_fused_position_hint">Guidance blends the GPS fix with the speed and heading the GPS measures, so a jump off a tall building is ignored. Off follows the raw GPS fix, as Vela did before.</string>
+    <string name="settings_fused_position_hint">Guidance blends the GPS fix with the speed and heading the GPS measures, so a jump off a tall building is ignored. Off follows the raw GPS fix, as this app did before.</string>
     <string name="settings_zoom_to_turn">Zoom to the next turn</string>
     <string name="settings_zoom_to_turn_hint">The map zooms out until the next turn sits just under the turn card, turns toward a turn off to the side, and zooms back in as you near it. Made for long stretches between turns; street names and traffic lights do not show that far out. On the car screen too.</string>
     <string name="settings_zoom_to_turn_floor">Zoom out as far as</string>

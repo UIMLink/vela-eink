@@ -3,18 +3,26 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Vela mark: two-tone nav chevron (white left, teal right). Drawn in the
-         512-space of docs/logo.svg, scaled into the adaptive-icon safe zone. -->
-    <group
-        android:scaleX="0.18"
-        android:scaleY="0.18"
-        android:translateX="7.92"
-        android:translateY="11.16">
+
+        <!-- the folded map: three panels, outlined in ink -->
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M256,100 L146,376 L256,318 Z" />
+            android:strokeColor="#000000"
+            android:strokeWidth="3.2"
+            android:strokeLineJoin="round"
+            android:pathData="M29,40 L45,34 L63,40 L79,34 L79,72 L63,78 L45,72 L29,78 Z" />
         <path
-            android:fillColor="#39E0C8"
-            android:pathData="M256,100 L366,376 L256,318 Z" />
-    </group>
+            android:strokeColor="#000000"
+            android:strokeWidth="2.4"
+            android:pathData="M45,34 L45,72 M63,40 L63,78" />
+        <!-- the pin: a drop with a white eye -->
+        <path
+            android:fillColor="#000000"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.4"
+            android:strokeLineJoin="round"
+            android:pathData="M54,26 C45.2,26 38.5,32.6 38.5,41 C38.5,52 54,67 54,67 C54,67 69.5,52 69.5,41 C69.5,32.6 62.8,26 54,26 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,35.2 a5.6,5.6 0 1,0 0.01,0 Z" />
 </vector>

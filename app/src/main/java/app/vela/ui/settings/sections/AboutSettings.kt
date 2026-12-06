@@ -30,7 +30,7 @@ internal fun AboutSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     SettingsScaffold(stringResource(R.string.settings_about), onBack) { _ ->
         Spacer(Modifier.height(4.dp))
-        PageIntro("A 2D map for E Ink screens: black on white, no animations, a top-down drive view.")
+        PageIntro("Maps is an E-ink fork of Vela: a 2D map for E Ink screens, black on white, with no animations and a top-down drive view.")
         Spacer(Modifier.height(8.dp))
         SettingsGroup(title = stringResource(R.string.settings_version)) {
             val versionLine = stringResource(R.string.settings_version_line, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
@@ -52,7 +52,7 @@ internal fun AboutSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
         Spacer(Modifier.height(8.dp))
         SettingsGroup(title = "Source and license") {
             Text(
-                "Based on Vela by PimpinPumpkin (github.com/PimpinPumpkin/Vela). GNU General Public License v3.",
+                "This is an E-ink fork of Vela, the de-googled maps client by PimpinPumpkin (github.com/PimpinPumpkin/Vela). Vela's code, map data sources and credits carry over unchanged. GNU General Public License v3.",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             )
