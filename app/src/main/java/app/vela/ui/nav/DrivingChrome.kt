@@ -194,6 +194,7 @@ internal fun BoxScope.DrivingChrome(state: MapUiState, vm: MapViewModel) {
         NavFab(onClick = locate, modifier = Modifier.dpadHighlight(CircleShape)) {
             Icon(Sym.MyLocation, contentDescription = stringResource(R.string.mapscreen_center_on_my_location))
         }
+        NavVoiceButton(muted = state.voiceMuted, onVoice = vm::setVoiceMode)
     }
 
     // The map credit, which the browse map's button block draws and which yields to this chrome:

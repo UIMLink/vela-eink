@@ -190,6 +190,7 @@ private fun buildPanelWebView(
     // Desktop UA: the desktop place panel is ~408 px wide — phone-width, and it's the layout the
     // scrapers are calibrated against. (A mobile UA deep-links to intent:// — non-starter.)
     WebViewIdentity.apply(wv.settings)
+    wv.settings.blockNetworkImage = true // no photos or avatars, here or anywhere in the app
     WebProxy.install(wv) // the POST shim, when the proxy is on (WebProxy)
     SessionRotation.consumeCacheClear(wv) // the first Google WebView after a new session
     // Match Vela's SheetPalette exactly (Dark #1F1F1F / Light #FFFFFF) so the WebView surface

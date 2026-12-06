@@ -31,6 +31,13 @@
         android:required="false" />
 
 
+    <!-- Spoken turn-by-turn guidance uses the phone's own text-to-speech engine; Android 11+ needs this to see it. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".VelaApp"
         android:allowBackup="true"

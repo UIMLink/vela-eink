@@ -89,7 +89,7 @@ object Onboarding {
         // brand-new install welcomeDone is still false here (welcome not seen yet) → completeWelcome
         // arms the location step, whose dismissal arms this one.
         val voicePromptDone = p.getBoolean("voice_prompt_done", false)
-        showVoicePrompt.value = false // no voice in this app
+        showVoicePrompt.value = welcomeDone.value && !voicePromptDone && !VelaPiper.isReady(context)
     }
 
     private fun hasLocation(context: Context): Boolean =
@@ -110,7 +110,7 @@ object Onboarding {
         if (!p.getBoolean("notif_prompt_done", false) && !hasNotifications(context)) {
             showNotifPrompt.value = true
         } else {
-            showVoicePrompt.value = false
+            showVoicePrompt.value = !p.getBoolean("voice_prompt_done", false) && !VelaPiper.isReady(context)
         }
     }
 
@@ -119,7 +119,7 @@ object Onboarding {
         showNotifPrompt.value = false
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         p.edit().putBoolean("notif_prompt_done", true).apply()
-        showVoicePrompt.value = false
+        showVoicePrompt.value = !p.getBoolean("voice_prompt_done", false) && !VelaPiper.isReady(context)
     }
 
     /** Mark the voice prompt handled so it never shows again. It's the last onboarding step. */
@@ -140,7 +140,7 @@ object Onboarding {
         } else if (!p.getBoolean("notif_prompt_done", false) && !hasNotifications(context)) {
             showNotifPrompt.value = true
         } else {
-            showVoicePrompt.value = false
+            showVoicePrompt.value = !p.getBoolean("voice_prompt_done", false) && !VelaPiper.isReady(context)
         }
     }
 

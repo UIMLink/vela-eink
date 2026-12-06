@@ -848,10 +848,9 @@ class MapViewModel @Inject constructor(
         voice.setVolume(voicePrefs.getFloat("voice_volume", 1.0f)) // + the guidance volume (issue #245)
         // Spoken directions on/off is PERSISTENT: the Settings toggle and the in-nav mute
         // button share the one pref, so a muted choice survives restarts.
-        // This app has no voice: guidance is silent and nothing in the UI turns it on.
-        run {
+        if (!voicePrefs.getBoolean("spoken_directions", true)) {
             voice.muted = true
-            val alerts = false
+            val alerts = voicePrefs.getBoolean("spoken_alerts_only", false)
             voice.alertsOnly = alerts
             app.vela.ui.VoiceAlertsOnly.on.value = alerts
             _state.update { it.copy(voiceMuted = true, voiceAlertsOnly = alerts) }
@@ -4131,6 +4130,7 @@ class MapViewModel @Inject constructor(
      *  stitch its tiles into the equirect the GL viewer textures. No coverage → a brief toast, no
      *  viewer. Two-stage state so the viewer can show a spinner while tiles load. */
     fun openStreetView(place: Place) {
+        if (true) return // Street View was removed: no images in this app
         // COPY GOOGLE when we can: the search response's own SV thumbnail carries the exact pano id
         // + camera yaw the Google app opens (svPanoId/svYawDeg). Using them verbatim lands on the
         // same imagery, facing the same way - no picking, no aiming. The heuristics below are only
@@ -8040,9 +8040,8 @@ class MapViewModel @Inject constructor(
 
     /** The voice's mode, persisted: on; alerts only (muted, with the speeding and camera alerts
      *  as a chime); or off. Settings > Voice and the drive's speaker button share it. */
-    fun setVoiceMode(@Suppress("UNUSED_PARAMETER") muted: Boolean, @Suppress("UNUSED_PARAMETER") alertsOnly: Boolean) {
-        val muted = true // no voice in this app, whatever is asked
-        val alerts = false
+    fun setVoiceMode(muted: Boolean, alertsOnly: Boolean) {
+        val alerts = muted && alertsOnly
         voice.muted = muted
         voice.alertsOnly = alerts
         app.vela.ui.VoiceAlertsOnly.on.value = alerts

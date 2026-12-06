@@ -169,6 +169,18 @@ internal fun SettingsHub(
             onClick = { onOpen(SettingsSection.NAVIGATION, null) },
         )
         HubRow(
+            icon = SymOutlined.VolumeUp,
+            title = stringResource(R.string.settings_voice),
+            // A voice download keeps its progress visible from the hub (it used to sit at the top
+            // of the Voice section precisely so a collapsed library couldn't hide it).
+            subtitle = if (state.voiceDownloadingId != null) {
+                if (state.voiceInstalling) stringResource(R.string.settings_voice_search_installing)
+                else stringResource(R.string.settings_voice_search_downloading, ((state.voiceDownloadPct ?: 0f) * 100).toInt())
+            } else stringResource(R.string.settings_hub_voice_sub),
+            modifier = rowModifier(SettingsSection.VOICE, first = false),
+            onClick = { onOpen(SettingsSection.VOICE, null) },
+        )
+        HubRow(
             icon = SymOutlined.Search,
             title = stringResource(R.string.settings_search),
             subtitle = stringResource(R.string.settings_hub_search_sub),
@@ -250,6 +262,15 @@ private fun HubRow(
 private val HIDDEN_SECTIONS = setOf(SettingsSection.SAVED_PLACES, SettingsSection.PERFORMANCE, SettingsSection.BACKUP)
 
 private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
+    R.string.settings_flock_nav_voice to SettingsSection.NAVIGATION,
+    // Voice
+    R.string.settings_spoken_directions to SettingsSection.VOICE,
+    R.string.settings_spoken_road_names to SettingsSection.VOICE,
+    R.string.settings_spoken_detail to SettingsSection.VOICE,
+    R.string.settings_voice_volume to SettingsSection.VOICE,
+    R.string.settings_voice_library to SettingsSection.VOICE,
+    R.string.settings_voice_advanced to SettingsSection.VOICE,
+    R.string.settings_voice_test to SettingsSection.VOICE,
     // Appearance
     R.string.settings_page_transitions to SettingsSection.APPEARANCE,
     R.string.settings_clock to SettingsSection.APPEARANCE,

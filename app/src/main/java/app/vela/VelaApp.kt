@@ -33,6 +33,7 @@ class VelaApp : Application(), coil.ImageLoaderFactory {
      *  Dalvik heap 14 -> 94 MB). 48 MB still holds a couple of screens of thumbnails + a hero
      *  or two; everything else re-decodes from Coil's disk cache, which is untouched. */
     override fun newImageLoader(): coil.ImageLoader = coil.ImageLoader.Builder(this)
+        .components { add(app.vela.ui.NoImages) } // no web pictures at all
         // The shared client (Google hosts go over Cronet and are counted), with Chrome's image
         // headers put on Google image requests first; Coil's own client said "okhttp/4.12.0".
         .okHttpClient { http.newBuilder().apply { interceptors().add(0, app.vela.core.net.GoogleTransport.imageHeaders) }.build() }

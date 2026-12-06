@@ -1900,11 +1900,18 @@ fun NavHoldControls(
     // button instead of jumping to the turn card.
     val buttonFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        VoiceSlideOut(
+            open = open,
+            muted = muted,
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            onVoice = onVoice,
+        ) { open = false; runCatching { buttonFocus.requestFocus() } }
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = if (paused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
             contentColor = if (paused) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimaryContainer,
-            shadowElevation = 0.dp,
+            shadowElevation = 6.dp,
         ) {
             Box(
                 Modifier
@@ -1919,8 +1926,15 @@ fun NavHoldControls(
                         onClick = {
                             // Paused, the glyph already says what a tap does, so resuming is never
                             // the two-tap case.
-                            onPause()
+                            if (open || paused) onPause() else open = true
                             openedAt = System.currentTimeMillis()
+                        },
+                        onLongClick = {
+                            haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                            // Steps on, alerts only, off, for people who know where it is.
+                            val alertsOnly = app.vela.ui.VoiceAlertsOnly.on.value
+                            if (!muted) onVoice(true, true) else if (alertsOnly) onVoice(true, false) else onVoice(false, false)
+                            open = false
                         },
                         onClickLabel = stringResource(
                             when {
@@ -1936,6 +1950,25 @@ fun NavHoldControls(
                     if (paused) Sym.PlayArrow else Sym.Pause,
                     contentDescription = stringResource(R.string.nav_hold_controls),
                 )
+                if (muted) {
+                    // The second state, as a badge rather than a second button: a held drive and a
+                    // silent one are different things and the button has to say which it is.
+                    Surface(
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(6.dp)
+                            .size(18.dp),
+                    ) {
+                        Icon(
+                            if (app.vela.ui.VoiceAlertsOnly.on.value) Sym.NotificationsActive else Sym.VolumeOff,
+                            contentDescription = null,
+                            modifier = Modifier.padding(3.dp),
+                        )
+                    }
+                }
             }
         }
     }

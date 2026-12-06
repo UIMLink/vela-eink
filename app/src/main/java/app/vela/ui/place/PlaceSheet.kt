@@ -1136,9 +1136,7 @@ fun PlaceSheet(
                 // coverage shows a brief "no Street View here" toast.
                 // Hidden without Google: the imagery is Google's, and a pill that always answers
                 // "no Street View here" is worse than no pill.
-                if (!app.vela.ui.GoogleFree.on.value) {
-                    ActionPill(Sym.Streetview, stringResource(R.string.place_street_view), onClick = onStreetView)
-                }
+                // No Street View in this app: it is imagery, and there are no images here.
             }
 
             app.vela.ui.SheetFold(extrasComposed, extrasFraction) {

@@ -1529,7 +1529,10 @@ fun MapScreen(
                 // With pause in the bar, this slot is plain mute: one button, one meaning, no
                 // pop-out to reach past. Otherwise the two hold controls share one button here
                 // (tap opens, second tap pauses, long press mutes).
-                if (!navPauseInBar) {
+                if (navPauseInBar) {
+                    // The glyph is the state; a tap opens the three voice choices (issue 735).
+                    app.vela.ui.nav.NavVoiceButton(muted = state.voiceMuted, onVoice = vm::setVoiceMode)
+                } else {
                     app.vela.ui.nav.NavHoldControls(
                         paused = state.navPaused,
                         muted = state.voiceMuted,

@@ -158,16 +158,6 @@ internal fun OfflineSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onClose
             clear = app.vela.core.data.PlaceCache::clear,
             onCleared = { placeCacheTick++ },
         )
-        // Viewed panoramas kept for offline Street View (one equirect per pano).
-        CacheRow(
-            tick = placeCacheTick,
-            dir = remember { java.io.File(context.filesDir, "svcache") },
-            size = app.vela.core.data.StreetViewCache::dirSizeBytes,
-            usedRes = R.string.settings_offline_cached_sv_used,
-            clearRes = R.string.settings_offline_cached_sv_clear,
-            clear = app.vela.core.data.StreetViewCache::clear,
-            onCleared = { placeCacheTick++ },
-        )
         }
         if (regions.isNotEmpty() && offlineAddrCount == 0) {
             Surface(
@@ -212,6 +202,7 @@ internal fun OfflineSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onClose
                 GroupDivider()
                 // Tappable: the voices and the speech models are managed on the Voice and Search
                 // pages, so the row takes you to the bigger of the two (Voice).
+                StorageRow(stringResource(R.string.settings_storage_voices), st.voicesMb, onClick = onOpenVoice)
             } ?: Hint(stringResource(R.string.settings_storage_measuring))
             androidx.compose.foundation.layout.Box(Modifier.padding(horizontal = 8.dp)) {
                 androidx.compose.material3.TextButton(

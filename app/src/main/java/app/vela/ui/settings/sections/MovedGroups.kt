@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import app.vela.ui.ew.FilterChip
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -98,6 +98,13 @@ internal fun CameraSettingsGroup() {
             checked = app.vela.ui.FlockNavAlert.card.value,
             onCheckedChange = { app.vela.ui.FlockNavAlert.setCard(context, it) },
             hint = stringResource(R.string.settings_flock_nav_card_hint),
+        )
+        GroupDivider()
+        ToggleRow(
+            label = stringResource(R.string.settings_flock_nav_voice),
+            checked = app.vela.ui.FlockNavAlert.voice.value,
+            onCheckedChange = { app.vela.ui.FlockNavAlert.setVoice(context, it) },
+            hint = stringResource(R.string.settings_flock_nav_voice_hint),
         )
     }
 }
