@@ -30,7 +30,7 @@ internal fun AboutSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     SettingsScaffold(stringResource(R.string.settings_about), onBack) { _ ->
         Spacer(Modifier.height(4.dp))
-        PageIntro("Maps is an E-ink fork of Vela: a 2D map for E Ink screens, black on white, with no animations and a top-down drive view.")
+        PageIntro("Maps is a minimal 2D map and turn-by-turn navigation app made for the Mudita Kompakt's 4.3 in E Ink screen. It is an E-ink fork of Vela, a de-googled alternative to Google Maps: search, directions and voice guidance, drawn in black on white with no animations, no themes and no size options, so it stays sharp and calm on a slow-refresh panel.")
         Spacer(Modifier.height(8.dp))
         SettingsGroup(title = stringResource(R.string.settings_version)) {
             val versionLine = stringResource(R.string.settings_version_line, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)

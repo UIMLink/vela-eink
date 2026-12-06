@@ -10,7 +10,7 @@ object SmoothZoom {
     val on = mutableStateOf(true)
 
     fun init(context: Context) {
-        on.value = prefs(context).getBoolean(KEY, true)
+        on.value = false // no coasting zoom on E Ink; a saved choice from an earlier build does not apply
     }
 
     fun set(context: Context, value: Boolean) {

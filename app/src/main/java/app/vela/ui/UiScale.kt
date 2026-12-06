@@ -13,8 +13,8 @@ object UiScale {
     val factor = mutableStateOf(1f)
 
     fun init(context: Context) {
-        factor.value = context.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
-            .getFloat("ui_scale", 1f)
+        // One size: the layout is built for the Kompakt screen. A scale saved by an earlier build does not apply.
+        factor.value = 1f
     }
 
     fun set(context: Context, f: Float) {

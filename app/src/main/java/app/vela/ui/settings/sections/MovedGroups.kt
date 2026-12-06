@@ -163,34 +163,6 @@ internal fun PlacesOnMapGroup() {
         GroupDivider()
         androidx.compose.foundation.layout.Column(Modifier.padding(horizontal = 16.dp)) {
             Text(
-                stringResource(R.string.settings_poi_icon_size),
-                style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
-                modifier = Modifier.settingsAnchor(stringResource(R.string.settings_poi_icon_size)).padding(top = 4.dp),
-            )
-            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                val sizeFocus = remember { List(3) { FocusRequester() } }
-                listOf(
-                    R.string.settings_poi_size_small to 0.7f,
-                    R.string.settings_poi_size_default to 1.0f,
-                    R.string.settings_poi_size_large to 1.25f,
-                ).forEachIndexed { i, (label, value) ->
-                    FilterChip(
-                        selected = kotlin.math.abs(app.vela.ui.MapPoiPrefs.iconScale.floatValue - value) < 0.01f,
-                        onClick = { app.vela.ui.MapPoiPrefs.setIconScale(context, value) },
-                        label = { Text(stringResource(label)) },
-                        shape = androidx.compose.foundation.shape.CircleShape,
-                        modifier = Modifier
-                            .dpadHighlight(androidx.compose.foundation.shape.CircleShape)
-                            .dpadRowSibling(sizeFocus, i),
-                    )
-                }
-            }
-            Hint(stringResource(R.string.settings_poi_icon_size_hint))
-        }
-        GroupDivider()
-        androidx.compose.foundation.layout.Column(Modifier.padding(horizontal = 16.dp)) {
-            Text(
                 stringResource(R.string.settings_place_names),
                 style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,

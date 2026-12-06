@@ -43,44 +43,11 @@ internal fun AppearanceSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
     SettingsScaffold(stringResource(R.string.settings_appearance), onBack) { topRow ->
         Spacer(Modifier.height(4.dp))
 
-        // E Ink screens: one ink on white, the E-ink map look, no glides.
-        Spacer(Modifier.height(8.dp))
-        SettingsGroup {
-            ToggleRow(
-                label = stringResource(R.string.settings_eink_mode),
-                checked = app.vela.ui.EinkMode.on.value,
-                onCheckedChange = { app.vela.ui.EinkMode.set(context, it) },
-                hint = stringResource(R.string.settings_eink_mode_hint),
-                // The top focusable row: Back routes its DOWN here, UP from here goes back to Back.
-                switchModifier = topRow,
-            )
-        }
-
-        Spacer(Modifier.height(8.dp))
-        // Interface size: scales every control and sheet (not the map) - for car/tablet
-        // screens where buttons run small (user 2026-07-11). Numeric labels, no i18n needed.
-        SettingsGroup(title = stringResource(R.string.settings_ui_scale)) {
-            androidx.compose.foundation.layout.Column(Modifier.padding(horizontal = 16.dp)) {
-                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    val scaleFocus = remember { List(4) { FocusRequester() } }
-                    listOf(0.9f, 1.0f, 1.15f, 1.3f).forEachIndexed { i, f ->
-                        FilterChip(
-                            selected = kotlin.math.abs(app.vela.ui.UiScale.factor.value - f) < 0.01f,
-                            onClick = { app.vela.ui.UiScale.set(context, f) },
-                            label = { Text("${(f * 100).toInt()}%") },
-                            shape = androidx.compose.foundation.shape.CircleShape,
-                            modifier = Modifier
-                                .dpadHighlight(androidx.compose.foundation.shape.CircleShape)
-                                .dpadRowSibling(scaleFocus, i),
-                        )
-                    }
-                }
-            }
-        }
-
         Spacer(Modifier.height(8.dp))
         SettingsGroup(title = stringResource(R.string.settings_units)) {
             SelectableRow(
+                // The top focusable row: Back routes its DOWN here, UP from here goes back to Back.
+                modifier = topRow,
                 label = stringResource(R.string.settings_units_imperial),
                 selected = Units.imperial.value,
                 onClick = { Units.set(context, true) },

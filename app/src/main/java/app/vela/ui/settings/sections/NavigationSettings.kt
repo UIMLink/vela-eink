@@ -247,23 +247,6 @@ internal fun NavigationSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
 
         // Arrow size + colors (issue #344): bigger targets for aging eyes, and a white disc so
         // the puck does not blend into the blue route line.
-        GroupDivider()
-        Text(
-            stringResource(R.string.settings_puck_size),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.settingsAnchor(stringResource(R.string.settings_puck_size)).padding(start = 20.dp, top = 12.dp, bottom = 4.dp),
-        )
-        listOf(
-            app.vela.ui.PuckStyle.SIZE_NORMAL to stringResource(R.string.settings_puck_size_normal),
-            app.vela.ui.PuckStyle.SIZE_LARGE to stringResource(R.string.settings_puck_size_large),
-            app.vela.ui.PuckStyle.SIZE_XL to stringResource(R.string.settings_puck_size_xl),
-        ).forEach { (id, label) ->
-            SelectableRow(
-                label = label,
-                selected = app.vela.ui.PuckStyle.size.value == id,
-                onClick = { app.vela.ui.PuckStyle.setSize(context, id) },
-            )
-        }
         if (app.vela.ui.PuckStyle.shape.value == app.vela.ui.PuckStyle.SHAPE_ARROW) {
         GroupDivider()
         Text(
