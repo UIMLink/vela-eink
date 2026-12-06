@@ -83,8 +83,8 @@ private val EinkColors = lightColorScheme(
     surfaceContainerLowest = androidx.compose.ui.graphics.Color.White, surfaceContainerLow = androidx.compose.ui.graphics.Color.White, surfaceContainer = androidx.compose.ui.graphics.Color.White,
     surfaceContainerHigh = androidx.compose.ui.graphics.Color.White, surfaceContainerHighest = androidx.compose.ui.graphics.Color.White,
     outline = androidx.compose.ui.graphics.Color.Black, outlineVariant = androidx.compose.ui.graphics.Color(0xFF777777),
-    primary = androidx.compose.ui.graphics.Color.Black, onPrimary = androidx.compose.ui.graphics.Color.White, primaryContainer = androidx.compose.ui.graphics.Color.Black, onPrimaryContainer = androidx.compose.ui.graphics.Color.White,
-    secondary = androidx.compose.ui.graphics.Color.Black, onSecondary = androidx.compose.ui.graphics.Color.White, secondaryContainer = androidx.compose.ui.graphics.Color.Black, onSecondaryContainer = androidx.compose.ui.graphics.Color.White,
+    primary = androidx.compose.ui.graphics.Color.Black, onPrimary = androidx.compose.ui.graphics.Color.White, primaryContainer = androidx.compose.ui.graphics.Color.White, onPrimaryContainer = androidx.compose.ui.graphics.Color.Black,
+    secondary = androidx.compose.ui.graphics.Color.Black, onSecondary = androidx.compose.ui.graphics.Color.White, secondaryContainer = androidx.compose.ui.graphics.Color.White, onSecondaryContainer = androidx.compose.ui.graphics.Color.Black,
     tertiary = androidx.compose.ui.graphics.Color.Black, onTertiary = androidx.compose.ui.graphics.Color.White, tertiaryContainer = androidx.compose.ui.graphics.Color.White, onTertiaryContainer = androidx.compose.ui.graphics.Color.Black,
     error = androidx.compose.ui.graphics.Color.Black, onError = androidx.compose.ui.graphics.Color.White, errorContainer = androidx.compose.ui.graphics.Color.White, onErrorContainer = androidx.compose.ui.graphics.Color.Black,
 )

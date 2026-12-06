@@ -131,19 +131,19 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Streetview
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import app.vela.ui.ew.Button
+import app.vela.ui.ew.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.FilterChip
+import app.vela.ui.ew.FilledTonalIconButton
+import app.vela.ui.ew.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.FilledTonalButton
+import app.vela.ui.ew.FilledTonalButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
@@ -415,7 +415,7 @@ fun PlaceSheet(
         else -> peekH
     }
     val heightAnim = remember(sheetKey) { Animatable(detentFor(expandedState.value, minimizedState.value)) }
-    val settleSpec = remember { spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 350f) }
+    val settleSpec = remember { (if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.core.snap<Float>() else spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 350f)) }
     // landscapeSheet + screenH in the keys: ROTATING kept the other orientation's pixel height
     // (the effect never re-ran, its keys hadn't changed), so a sheet expanded in portrait came
     // into landscape taller than the landscape cap and sat over the search bar (user 2026-07-23).
@@ -429,7 +429,7 @@ fun PlaceSheet(
     // The user grabbed the map: glide down to the minimized card on a SOFT spring (the settle
     // stiffness reads as a blink for this unprompted drop). Runs after the state-flip effect
     // above, so animating on VALUE (not targetValue) deliberately replaces its quicker settle.
-    val glideSpec = remember { spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 140f) }
+    val glideSpec = remember { (if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.core.snap<Float>() else spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 140f)) }
     // Consume-once guard: seenTick INITIALIZES to the tick's CURRENT value, so a fresh mount
     // (picking a place from the results list re-mounts the sheet) never treats a STALE tick as
     // a new pan - a LaunchedEffect fires on first composition too, and without this the next
@@ -1659,7 +1659,7 @@ fun DirectionsPanel(
     val bodyMax = (LocalConfiguration.current.screenHeightDp * 0.58f).let { cap -> bodyMaxDp?.let { minOf(cap, it) } ?: cap }
     val dirH = remember(destinationName) { Animatable(if (collapsed.value) 0f else bodyMax) }
     RoutePanelBack(collapsed.value) { collapsed.value = false }
-    val dirSettle = remember { spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 350f) }
+    val dirSettle = remember { (if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.core.snap<Float>() else spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 350f)) }
     val dirDecay = remember { exponentialDecay<Float>(frictionMultiplier = 1.6f) }
     val dirScope = rememberCoroutineScope()
     val dirDensity = LocalDensity.current
@@ -1728,7 +1728,7 @@ fun DirectionsPanel(
     // Grab the map: glide the OPEN chooser down to its Start bar, then flip collapsed - the same
     // pan-minimize the place + results sheets do (user 2026-07-11). Consume-once guard so a
     // remount can't replay a stale tick.
-    val glideSpec = remember { spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 140f) }
+    val glideSpec = remember { (if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.core.snap<Float>() else spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 140f)) }
     var seenDirTick by remember { mutableStateOf(minimizeTick) }
     LaunchedEffect(minimizeTick) {
         if (minimizeTick == seenDirTick || collapsed.value) return@LaunchedEffect
@@ -2019,10 +2019,9 @@ fun DirectionsPanel(
                             FilterChip(
                                 selected = false,
                                 onClick = { onSearchAlongRoute(query) },
-                                border = null,
                                 colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
-                                    containerColor = if (isAppInDarkTheme()) Color(0xFF333539) else Color(0xFFF1F3F4),
-                                    labelColor = ink,
+                                    containerColor = Color.White,
+                                    labelColor = Color.Black,
                                 ),
                                 label = { Text(stringResource(labelRes)) },
                                 leadingIcon = {

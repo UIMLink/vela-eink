@@ -3,7 +3,7 @@ package app.vela.ui.settings.sections
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.FilledTonalButton
+import app.vela.ui.ew.FilledTonalButton
 import androidx.compose.foundation.layout.fillMaxWidth
 import app.vela.ui.settings.settingsAnchor
 import app.vela.ui.dpadHighlight

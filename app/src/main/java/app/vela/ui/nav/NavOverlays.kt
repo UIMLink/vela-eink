@@ -54,17 +54,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import app.vela.ui.ew.Button
+import app.vela.ui.ew.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledTonalIconButton
+import app.vela.ui.ew.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.FilterChip
+import app.vela.ui.ew.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -1829,7 +1829,7 @@ fun NavStopOffer(
                     modifier = Modifier.dpadHighlight(RoundedCornerShape(20.dp)),
                 ) { Text(stringResource(R.string.nav_stop_offer_remove)) }
             }
-            androidx.compose.material3.Button(
+            app.vela.ui.ew.Button(
                 onClick = onAdd,
                 modifier = Modifier.dpadHighlight(RoundedCornerShape(20.dp)),
             ) { Text(stringResource(R.string.nav_stop_offer_add)) }

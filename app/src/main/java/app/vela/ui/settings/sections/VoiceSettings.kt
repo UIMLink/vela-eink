@@ -11,8 +11,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
+import app.vela.ui.ew.FilledTonalButton
+import app.vela.ui.ew.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -143,7 +143,7 @@ internal fun VoiceSettingsScreen(vm: MapViewModel, onBack: () -> Unit, openLibra
             val velaId = vm.defaultVoiceId()
             val vela = vm.voiceCatalog().firstOrNull { it.id == velaId }
             if (vela != null && velaId !in state.installedVoiceIds && state.voiceDownloadingId == null) {
-                androidx.compose.material3.Button(
+                app.vela.ui.ew.Button(
                     onClick = { vm.downloadVoice(velaId) },
                     modifier = Modifier.fillMaxWidth().dpadHighlight(androidx.compose.foundation.shape.RoundedCornerShape(24.dp)),
                 ) { Text(stringResource(R.string.settings_voice_install_vela, vela.sizeMb)) }

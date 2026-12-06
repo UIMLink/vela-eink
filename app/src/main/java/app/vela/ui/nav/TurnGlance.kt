@@ -46,12 +46,12 @@ fun TurnGlance(vm: MapViewModel) {
     val step = state.nav.stepIndex
     val m = mans?.getOrNull(step)
     val next = mans?.getOrNull(step + 1)
-    val white = Color.White
-    val soft = Color(0xFFBDC1C6)
+    val white = Color.Black // E-ink: ink on paper (the names keep the old dark-screen roles)
+    val soft = Color(0xFF333333)
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(Color.White)
             // dpad-ok: a key press ends the glance in MainActivity.dispatchKeyEvent.
             .pointerInput(Unit) { detectTapGestures { LockScreenNav.endGlance() } },
         contentAlignment = Alignment.Center,
@@ -89,7 +89,7 @@ fun TurnGlance(vm: MapViewModel) {
             )
             if (m?.mayBeBanned == true) {
                 Spacer(Modifier.height(12.dp))
-                TurnBanWarning(Color(0xFFFDD663))
+                TurnBanWarning(Color.Black)
             }
             if (m != null && m.lanes.isNotEmpty()) {
                 Spacer(Modifier.height(20.dp))

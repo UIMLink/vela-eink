@@ -28,12 +28,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import app.vela.ui.ew.Button
+import app.vela.ui.ew.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
+import app.vela.ui.ew.FilledTonalButton
+import app.vela.ui.ew.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -147,7 +147,7 @@ fun GoogleStyleDirectionsPanel(
     var downPull by remember { mutableStateOf(0f) }
     val bodyMax = (LocalConfiguration.current.screenHeightDp * 0.58f).let { cap -> bodyMaxDp?.let { minOf(cap, it) } ?: cap }
     val bodyH = remember { Animatable(0f) }
-    val settleSpec = remember { spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 350f) }
+    val settleSpec = remember { (if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.core.snap<Float>() else spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 350f)) }
     val decay = remember { exponentialDecay<Float>(frictionMultiplier = 1.6f) }
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current

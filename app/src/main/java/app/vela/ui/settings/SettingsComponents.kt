@@ -140,8 +140,9 @@ internal fun SettingsGroup(
     if (title != null) SubHead(title)
     androidx.compose.material3.Surface(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = DpadShape(24.dp),
+        shape = DpadShape(14.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
+        border = androidx.compose.foundation.BorderStroke(2.dp, androidx.compose.ui.graphics.Color.Black),
     ) {
         androidx.compose.foundation.layout.Column(
             Modifier.fillMaxWidth().padding(vertical = 6.dp),
@@ -197,9 +198,8 @@ internal fun GroupDivider() {
     androidx.compose.foundation.layout.Box(
         Modifier
             .fillMaxWidth()
-            .padding(vertical = 1.dp)
-            .height(3.dp)
-            .background(MaterialTheme.colorScheme.surface),
+            .height(2.dp) // E-ink: a black rule between rows, not a paper-colored gap
+            .background(androidx.compose.ui.graphics.Color.Black),
     )
 }
 
@@ -254,8 +254,8 @@ internal fun ToggleRow(
  */
 @Composable
 internal fun settingsFieldColors() = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
-    focusedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
-    unfocusedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
+    focusedBorderColor = androidx.compose.ui.graphics.Color.Black,
+    unfocusedBorderColor = androidx.compose.ui.graphics.Color.Black,
     focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
     unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
 )

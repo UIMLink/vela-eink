@@ -59,22 +59,22 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.runtime.collectAsState
-import androidx.compose.material3.Button
+import app.vela.ui.ew.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
+import app.vela.ui.ew.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Divider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedAssistChip
-import androidx.compose.material3.ElevatedButton
+import app.vela.ui.ew.ElevatedButton
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
-import androidx.compose.material3.ElevatedFilterChip
-import androidx.compose.material3.FilterChip
+import app.vela.ui.ew.ElevatedFilterChip
+import app.vela.ui.ew.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -2118,6 +2118,7 @@ fun MapScreen(
                     color = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     shadowElevation = 6.dp,
+                    border = androidx.compose.foundation.BorderStroke(2.dp, Color.Black),
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .statusBarsPadding()
@@ -2214,6 +2215,7 @@ fun MapScreen(
                 color = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 shadowElevation = 6.dp,
+                border = androidx.compose.foundation.BorderStroke(2.dp, Color.Black),
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .navigationBarsPadding()
@@ -3104,11 +3106,11 @@ private fun SearchResults(
                 // a muddy near-black blob on the light one (user report 2026-07-08). The solids are
                 // the translucent values composited over each sheet color.
                 val chipColors = FilterChipDefaults.elevatedFilterChipColors(
-                    containerColor = if (dark) Color(0xFF333539) else Color(0xFFF1F3F4),
-                    labelColor = SheetPalette.ink(dark),
-                    selectedContainerColor = MaterialTheme.colorScheme.primary,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                    selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
+                    containerColor = Color.White,
+                    labelColor = Color.Black,
+                    selectedContainerColor = Color.White,
+                    selectedLabelColor = Color.Black,
+                    selectedLeadingIconColor = Color.Black,
                 )
                 Row(
                     Modifier
@@ -3240,7 +3242,7 @@ private fun SearchResults(
                 state = listState,
             ) {
                 items(shown) { place ->
-                    if (place === shown.firstOrNull()) Spacer(Modifier.fillMaxWidth().height(8.dp).background(if (dark) Color.Black else Color(0xFFE8EAED)))
+                    if (place === shown.firstOrNull()) Spacer(Modifier.fillMaxWidth().height(8.dp).background(Color.White))
                     ResultPlaceCard(
                         place = place,
                         dark = dark,
@@ -3261,7 +3263,7 @@ private fun SearchResults(
                         Modifier
                             .fillMaxWidth()
                             .height(8.dp)
-                            .background(if (dark) Color.Black else Color(0xFFE8EAED)),
+                            .background(Color.White),
                     )
                 }
                 // Next pages of the same search, on demand (the first fetch is three pages).
@@ -3623,11 +3625,12 @@ private fun ResultActionButton(
     val pill = androidx.compose.foundation.shape.CircleShape
     // Every button is filled, as on Google's cards: the first in the accent, the rest in its tint.
     val scheme = MaterialTheme.colorScheme
-    val ink = if (primary) scheme.onPrimary else scheme.onSecondaryContainer
+    val ink = Color.Black // E-ink: white pill, black outline (heavier for the main action)
     Row(
         Modifier
             .clip(pill)
-            .background(if (primary) scheme.primary else scheme.secondaryContainer)
+            .background(Color.White)
+            .border(if (primary) 3.dp else 2.dp, Color.Black, pill)
             .dpadHighlight(pill)
             .clickable(onClick = onClick)
             .padding(horizontal = if (iconOnly) 10.dp else 14.dp, vertical = 9.dp),
@@ -4146,6 +4149,7 @@ private fun BoxScope.PipNavOverlay(state: MapUiState, pipUi: Boolean) {
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
             color = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            border = androidx.compose.foundation.BorderStroke(2.dp, Color.Black),
         ) {
             Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
                 if (next != null) {
@@ -4194,6 +4198,7 @@ private fun BoxScope.PipTurnCardOverlay(state: MapUiState) {
             modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth(),
             color = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            border = androidx.compose.foundation.BorderStroke(2.dp, Color.Black),
         ) {
             Row(
                 Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -4236,6 +4241,7 @@ private fun BoxScope.PipTurnCardOverlay(state: MapUiState) {
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth(),
             color = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            border = androidx.compose.foundation.BorderStroke(2.dp, Color.Black),
         ) {
             val secs = state.nav.remainingDuration
             Row(
@@ -4859,7 +4865,7 @@ private fun SearchEntryContent(
             // button (issue #748); it used to trail the list as plain text.
             Row(Modifier.fillMaxWidth().padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) { SectionLabel(stringResource(R.string.mapscreen_section_recent)) }
-                androidx.compose.material3.FilledTonalButton(onClick = onClearRecents, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 4.dp), modifier = Modifier.dpadHighlight(CircleShape)) {
+                app.vela.ui.ew.FilledTonalButton(onClick = onClearRecents, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 4.dp), modifier = Modifier.dpadHighlight(CircleShape)) {
                     Text(stringResource(R.string.mapscreen_clear_recents), style = MaterialTheme.typography.labelLarge)
                 }
             }
@@ -6930,11 +6936,11 @@ private fun BoxScope.AreaPickOverlay(state: MapUiState, vm: MapViewModel, zoomBu
             Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 // The key path for keypad phones and "Prefer buttons over swipes": touch pinches.
                 if (zoomButtons) {
-                    androidx.compose.material3.FilledTonalIconButton(
+                    app.vela.ui.ew.FilledTonalIconButton(
                         onClick = { onZoom(-1.0) },
                         modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                     ) { Icon(Sym.Remove, contentDescription = stringResource(R.string.mapscreen_zoom_out)) }
-                    androidx.compose.material3.FilledTonalIconButton(
+                    app.vela.ui.ew.FilledTonalIconButton(
                         onClick = { onZoom(1.0) },
                         modifier = Modifier.dpadHighlight(androidx.compose.foundation.shape.CircleShape),
                     ) { Icon(Sym.Add, contentDescription = stringResource(R.string.mapscreen_zoom_in)) }

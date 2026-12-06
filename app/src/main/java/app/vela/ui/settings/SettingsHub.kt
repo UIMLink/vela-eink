@@ -3,6 +3,7 @@ package app.vela.ui.settings
 import app.vela.ui.icons.SymOutlined
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -114,6 +115,7 @@ internal fun SettingsHub(
                         .padding(vertical = 3.dp)
                         .clip(DpadShape(16.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .border(2.dp, androidx.compose.ui.graphics.Color.Black, DpadShape(16.dp))
                         .dpadHighlight(DpadShape(16.dp))
                         .dpadClickable { searchQuery = ""; onOpen(section, label) }
                         .padding(vertical = 10.dp, horizontal = 12.dp),
@@ -236,8 +238,9 @@ private fun HubRow(
             // 2026-07-23). surfaceContainer is a theme token, so Material You tints it and the
             // AMOLED scheme's stepped near-blacks keep the rows visible on true black. The focus
             // ring draws over the same rounded shape when the row is focused.
-            .clip(DpadShape(26.dp))
+            .clip(DpadShape(16.dp))
             .background(MaterialTheme.colorScheme.surfaceContainer)
+            .border(2.dp, androidx.compose.ui.graphics.Color.Black, DpadShape(16.dp))
             .dpadHighlight(DpadShape(26.dp))
             .dpadClickable(onClick = onClick)
             .padding(vertical = 16.dp, horizontal = 18.dp),

@@ -233,7 +233,7 @@ private fun StartViewRows(homeSet: Boolean) {
         onClick = { if (StartView.place.value != null) StartView.set(context, StartView.PLACE) else useCurrent() },
     )
     androidx.compose.foundation.layout.Box(Modifier.padding(start = 54.dp, end = 16.dp, bottom = 4.dp)) {
-        androidx.compose.material3.FilledTonalButton(
+        app.vela.ui.ew.FilledTonalButton(
             modifier = Modifier.dpadHighlight(androidx.compose.material3.ButtonDefaults.filledTonalShape),
             onClick = useCurrent,
         ) { Text(stringResource(R.string.settings_start_view_use_current)) }
