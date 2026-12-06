@@ -89,7 +89,7 @@ object Onboarding {
         // brand-new install welcomeDone is still false here (welcome not seen yet) → completeWelcome
         // arms the location step, whose dismissal arms this one.
         val voicePromptDone = p.getBoolean("voice_prompt_done", false)
-        showVoicePrompt.value = welcomeDone.value && !voicePromptDone && !VelaPiper.isReady(context)
+        showVoicePrompt.value = false // no voice in this app
     }
 
     private fun hasLocation(context: Context): Boolean =
@@ -99,10 +99,7 @@ object Onboarding {
             PackageManager.PERMISSION_GRANTED
 
     /** Notifications need no runtime grant before Android 13. */
-    private fun hasNotifications(context: Context): Boolean =
-        Build.VERSION.SDK_INT < 33 ||
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-            PackageManager.PERMISSION_GRANTED
+    private fun hasNotifications(@Suppress("UNUSED_PARAMETER") context: Context): Boolean = true // never asked: the app does not request notifications
 
     /** Mark the location step handled (whatever the user chose) so it never shows again, and arm the
      *  next step: notifications where the OS needs an ask, else straight to the voice offer. */
@@ -113,7 +110,7 @@ object Onboarding {
         if (!p.getBoolean("notif_prompt_done", false) && !hasNotifications(context)) {
             showNotifPrompt.value = true
         } else {
-            showVoicePrompt.value = !p.getBoolean("voice_prompt_done", false) && !VelaPiper.isReady(context)
+            showVoicePrompt.value = false
         }
     }
 
@@ -122,7 +119,7 @@ object Onboarding {
         showNotifPrompt.value = false
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         p.edit().putBoolean("notif_prompt_done", true).apply()
-        showVoicePrompt.value = !p.getBoolean("voice_prompt_done", false) && !VelaPiper.isReady(context)
+        showVoicePrompt.value = false
     }
 
     /** Mark the voice prompt handled so it never shows again. It's the last onboarding step. */
@@ -143,7 +140,7 @@ object Onboarding {
         } else if (!p.getBoolean("notif_prompt_done", false) && !hasNotifications(context)) {
             showNotifPrompt.value = true
         } else {
-            showVoicePrompt.value = !p.getBoolean("voice_prompt_done", false) && !VelaPiper.isReady(context)
+            showVoicePrompt.value = false
         }
     }
 

@@ -53,34 +53,6 @@ internal fun SearchSettingsScreen(vm: MapViewModel, onBack: () -> Unit, onOpenQu
         Spacer(Modifier.height(4.dp))
         SettingsGroup {
         OtherLocationsRow()
-        // Contacts-in-search (issue #243): READ_CONTACTS is asked HERE, at the point of use —
-        // flipping the toggle on — never at install/onboarding. A denial leaves it off.
-        val scope = rememberCoroutineScope()
-        val contactsPermission = rememberLauncherForActivityResult(
-            ActivityResultContracts.RequestPermission(),
-        ) { granted ->
-            if (granted) {
-                app.vela.ui.ContactsSearch.set(context, true)
-                scope.launch(Dispatchers.IO) { app.vela.data.ContactAddresses.reload(context) }
-            }
-        }
-        ToggleRow(
-            label = stringResource(R.string.settings_contacts_search),
-            checked = app.vela.ui.ContactsSearch.enabled.value,
-            onCheckedChange = { on ->
-                when {
-                    !on -> app.vela.ui.ContactsSearch.set(context, false)
-                    app.vela.data.ContactAddresses.hasPermission(context) -> {
-                        app.vela.ui.ContactsSearch.set(context, true)
-                        scope.launch(Dispatchers.IO) { app.vela.data.ContactAddresses.reload(context) }
-                    }
-                    else -> contactsPermission.launch(android.Manifest.permission.READ_CONTACTS)
-                }
-            },
-            hint = stringResource(R.string.settings_contacts_search_hint),
-            switchModifier = topRow,
-        )
-        GroupDivider()
         QuickChipsRow(onOpenQuickChips)
         }
 

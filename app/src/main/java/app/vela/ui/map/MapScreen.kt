@@ -964,15 +964,7 @@ fun MapScreen(
         ActivityResultContracts.RequestPermission(),
     ) { vm.startNav() }
     fun proceedStartNav() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(
-                context, Manifest.permission.POST_NOTIFICATIONS,
-            ) != PackageManager.PERMISSION_GRANTED
-        ) {
-            notifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        } else {
-            vm.startNav()
-        }
+        vm.startNav() // no notification prompt: this build never asks for it
     }
     fun fineGranted() = ContextCompat.checkSelfPermission(
         context, Manifest.permission.ACCESS_FINE_LOCATION,

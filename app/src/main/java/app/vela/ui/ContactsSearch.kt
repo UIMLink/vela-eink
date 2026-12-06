@@ -15,7 +15,7 @@ object ContactsSearch {
     val enabled = mutableStateOf(false)
 
     fun init(context: Context) {
-        enabled.value = prefs(context).getBoolean(KEY, false)
+        enabled.value = false // no contacts access in this app
     }
 
     fun set(context: Context, on: Boolean) {
