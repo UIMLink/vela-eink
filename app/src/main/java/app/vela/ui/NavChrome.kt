@@ -71,11 +71,11 @@ object PuckStyle {
     }
 
     fun init(context: Context) {
-        val p = prefs(context)
-        size.value = p.getString(KEY_SIZE, SIZE_NORMAL) ?: SIZE_NORMAL
-        style.value = p.getString(KEY_STYLE, STYLE_BLUE) ?: STYLE_BLUE
-        shape.value = p.getString(KEY_SHAPE, SHAPE_ARROW) ?: SHAPE_ARROW
-        carColor.value = p.getString(KEY_CAR_COLOR, "red")?.takeIf { it in CAR_COLORS } ?: "red"
+        // One E-ink cursor: the arrow, normal size, white disc. Nothing an earlier build saved applies.
+        size.value = SIZE_NORMAL
+        style.value = STYLE_WHITE
+        shape.value = SHAPE_ARROW
+        carColor.value = "red"
         val dm = context.resources.displayMetrics
         screenFit = (minOf(dm.widthPixels, dm.heightPixels) / FIT_FULL_PX).coerceIn(FIT_MIN, 1f)
     }

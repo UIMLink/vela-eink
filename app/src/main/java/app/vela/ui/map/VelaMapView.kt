@@ -1594,7 +1594,10 @@ fun VelaMapView(
     // moved-4m/turned-2deg gate compares against the last fix it used, so a stationary driver
     // who panned away and tapped re-center matched "nothing changed" and the camera never came
     // back (user 2026-07-14). Nulling the baselines makes the next pass move unconditionally.
-    LaunchedEffect(navFollowing) {
+    // Keyed on navMode too: navFollowing is already true in the route preview, so Start flipped
+    // nothing and a second drive began with the last drive's baselines. A user standing still then
+    // matched "nothing changed" and the camera never left the route overview.
+    LaunchedEffect(navFollowing, navMode) {
         if (navFollowing) { lastNavTarget = null; lastNavBearing = null }
     }
     val routeCum = remember(routePolyline) { cumLengths(routePolyline) }
@@ -3522,6 +3525,7 @@ fun VelaMapView(
             navTiltCeiling[0] = Double.NaN // the next drive's padding may differ
             navStartCutMs[0] = 0L
             navStartTilting[0] = false
+            lastNavTarget = null; lastNavBearing = null // the next drive cuts to the car from scratch
             // Camera padding is STICKY MapLibre state: the nav view's puck-low offset (top padding,
             // set on every follow frame + the pre-engage case) would otherwise shift the browse
             // camera's center for the rest of the session. Bearing + tilt are sticky the same way.
@@ -4547,7 +4551,7 @@ fun VelaMapView(
                             else lastAppliedMe?.let { map.projection.toScreenLocation(MLLatLng(it.lat, it.lng)) }
                         val hitPx = maxOf(density.density * 28f, 101f * app.vela.ui.PuckStyle.phoneScale())
                         if (at != null && !at.x.isNaN() && kotlin.math.hypot(tp.x - at.x, tp.y - at.y) <= hitPx) {
-                            PuckPicker.open.value = true
+                            // no icon picker: one E-ink cursor
                             return@handleTap true
                         }
                     }
@@ -11741,33 +11745,17 @@ internal fun navPuckBitmap(
     val cx = 88f
     val cy = 88f
     val r = 65f
-    // Soft drop shadow, offset slightly down (blur needs a software canvas - this is one).
+    // E-ink: a white disc in a heavy black ring with a solid black chevron. No shadow, no color:
+    // it reads on white land and on the black route line alike.
+    canvas.drawCircle(cx, cy, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE })
     canvas.drawCircle(
-        cx, cy + 5f, r,
+        cx, cy, r - 4f,
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = android.graphics.Color.argb(70, 0, 0, 0)
-            maskFilter = android.graphics.BlurMaskFilter(10f, android.graphics.BlurMaskFilter.Blur.NORMAL)
+            color = android.graphics.Color.BLACK
+            style = Paint.Style.STROKE
+            strokeWidth = 8f
         },
     )
-    // The bright-navy disc - no white ring this time (user call). #1a46e5 = a vivid, deep blue.
-    // The "white disc" style (issue #344) inverts it: white disc, blue chevron, plus a hairline
-    // gray ring so the disc still has an edge over a light map.
-    val blue = android.graphics.Color.parseColor("#1a46e5")
-    canvas.drawCircle(
-        cx, cy, r,
-        Paint(Paint.ANTI_ALIAS_FLAG).apply { color = if (whiteDisc) android.graphics.Color.WHITE else blue },
-    )
-    if (whiteDisc) {
-        canvas.drawCircle(
-            cx, cy, r - 1f,
-            Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = android.graphics.Color.parseColor("#B9BDC2")
-                style = Paint.Style.STROKE
-                strokeWidth = 2f
-            },
-        )
-    }
-    // Chevron/arrow, centered, pointing up - scaled up with the bigger disc.
     val arrow = Path().apply {
         moveTo(cx, cy - 32f)          // tip
         lineTo(cx + 27f, cy + 26f)    // bottom-right
@@ -11775,13 +11763,7 @@ internal fun navPuckBitmap(
         lineTo(cx - 27f, cy + 26f)    // bottom-left
         close()
     }
-    canvas.drawPath(
-        arrow,
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = if (whiteDisc) blue else android.graphics.Color.WHITE
-            style = Paint.Style.FILL
-        },
-    )
+    canvas.drawPath(arrow, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.BLACK; style = Paint.Style.FILL })
     return bmp
 }
 
