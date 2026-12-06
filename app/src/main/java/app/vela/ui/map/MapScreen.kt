@@ -127,6 +127,8 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -1555,6 +1557,22 @@ fun MapScreen(
                 ) {
                     if (state.inNavOverview) Icon(Sym.ZoomInMap, contentDescription = stringResource(R.string.mapscreen_recenter))
                     else Icon(Sym.ZoomOutMap, contentDescription = stringResource(R.string.nav_overview))
+                }
+                // Top-down (2D) or tilted (3D) drive camera: the label is the view you are in; a tap
+                // switches it. Flat is the default in E-ink mode, where a tilted map is a smear.
+                run {
+                    val topDownCtx = androidx.compose.ui.platform.LocalContext.current
+                    val topDown = app.vela.ui.NavTopDown.on.value
+                    app.vela.ui.nav.NavFab(
+                        onClick = { app.vela.ui.NavTopDown.toggle(topDownCtx) },
+                        modifier = Modifier.dpadHighlight(CircleShape),
+                    ) {
+                        Text(
+                            if (topDown) "2D" else "3D",
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.semantics { contentDescription = topDownCtx.getString(if (topDown) R.string.nav_top_down_on else R.string.nav_top_down_off) },
+                        )
+                    }
                 }
                 // With pause in the bar, this slot is plain mute: one button, one meaning, no
                 // pop-out to reach past. Otherwise the two hold controls share one button here
@@ -4571,7 +4589,7 @@ private fun CategoryChips(onPick: (String) -> Unit, modifier: Modifier = Modifie
             ElevatedAssistChip(
                 onClick = { onPick(query) },
                 modifier = Modifier.dpadHighlight(RoundedCornerShape(8.dp)).then(
-                    if (i == 0) Modifier.onFocusChanged { if (it.isFocused) scope.launch { scroll.animateScrollTo(0) } } else Modifier,
+                    if (i == 0) Modifier.onFocusChanged { if (it.isFocused) scope.launch { scroll.scrollTo(0) } } else Modifier,
                 ),
                 label = { Text(stringResource(labelRes)) },
                 leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) },
@@ -4587,7 +4605,7 @@ private fun CategoryChips(onPick: (String) -> Unit, modifier: Modifier = Modifie
             )
         }
         // Every chip, hidden ones included, behind one More (issue #779).
-        Box(Modifier.onFocusChanged { if (it.hasFocus) scope.launch { scroll.animateScrollTo(scroll.maxValue) } }) {
+        Box(Modifier.onFocusChanged { if (it.hasFocus) scope.launch { scroll.scrollTo(scroll.maxValue) } }) {
             MoreCategoriesChip(onPick)
         }
     }
@@ -5539,7 +5557,7 @@ private fun InfoCard(
         LaunchedEffect(body, autoMs, held) {
             if (held) return@LaunchedEffect
             val remaining = (autoMs * left.value).toInt()
-            left.animateTo(0f, androidx.compose.animation.core.tween(remaining.coerceAtLeast(1), easing = androidx.compose.animation.core.LinearEasing))
+            left.animateTo(0f, app.vela.ui.einkTween(remaining.coerceAtLeast(1), easing = androidx.compose.animation.core.LinearEasing))
             dismiss.value()
         }
     }
@@ -5829,7 +5847,7 @@ private fun FasterRouteCard(
         val remaining = (autoMs * left.value).toInt()
         left.animateTo(
             0f,
-            androidx.compose.animation.core.tween(remaining.coerceAtLeast(1), easing = androidx.compose.animation.core.LinearEasing),
+            app.vela.ui.einkTween(remaining.coerceAtLeast(1), easing = androidx.compose.animation.core.LinearEasing),
         )
         act.value()
     }
@@ -6688,7 +6706,7 @@ private fun SpeedWidget(
     // a clean 0 instead of 1 mph jitter.
     val speedAnim = animateFloatAsState(
         targetValue = (speedMps ?: 0f).let { if (it < 0.4f) 0f else it },
-        animationSpec = tween(durationMillis = 600),
+        animationSpec = app.vela.ui.einkTween(durationMillis = 600),
         label = "speed",
     )
     // Read through the DISPLAYED number: the tween changes every frame for 600 ms of each second,

@@ -19,12 +19,14 @@ object EinkMode {
         val prefs = prefs(context)
         if (prefs.contains(KEY)) {
             on.value = prefs.getBoolean(KEY, false)
+            if (on.value) PageTransitions.enabled.value = false
             return
         }
         // First run: a Mudita phone is an E Ink phone, so start in the mode and the E-ink look.
         val mudita = "${Build.MANUFACTURER} ${Build.BRAND}".contains("mudita", ignoreCase = true)
         on.value = mudita
         prefs.edit().putBoolean(KEY, mudita).apply()
+        if (mudita) PageTransitions.enabled.value = false
         if (mudita) MapLook.set(context, MapStyle.EINK)
     }
 
@@ -32,6 +34,8 @@ object EinkMode {
     fun set(context: Context, value: Boolean) {
         on.value = value
         prefs(context).edit().putBoolean(KEY, value).apply()
+        // No page or sheet transitions on E Ink (not saved: turning the mode off restores the setting).
+        if (value) PageTransitions.enabled.value = false else PageTransitions.init(context)
         if (value) MapLook.set(context, MapStyle.EINK)
         else if (MapLook.style.value == MapStyle.EINK) MapLook.set(context, MapStyle.DEFAULT)
     }

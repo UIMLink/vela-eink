@@ -33,6 +33,8 @@
     <string name="settings_app_name_title">App name</string>
     <string name="settings_app_name_generic">Call it just “Maps”</string>
     <string name="settings_app_name_generic_hint">Shows the launcher icon as plain Maps instead of Vela Maps, for a stock look. You may need to re-add a home screen shortcut after switching.</string>
+    <string name="nav_top_down_on">Top-down view. Tap for 3D.</string>
+    <string name="nav_top_down_off">3D view. Tap for top-down.</string>
     <string name="settings_eink_mode">E-ink display mode</string>
     <string name="settings_eink_mode_hint">Black on white for an E Ink screen: no colors or grays in the app, the E-ink map look, and the map jumps instead of gliding.</string>
     <string name="settings_dynamic_color">Material You colors</string>

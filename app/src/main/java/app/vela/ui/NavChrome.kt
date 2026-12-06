@@ -225,3 +225,24 @@ object NavNorthUp {
     private fun prefs(c: Context) = c.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
     private const val KEY = "nav_north_up"
 }
+
+/** The drive's top-down view: a flat, 2D camera that still turns with the road (heading-up),
+ *  against Vela's tilted 3D drive camera. On by default in E-ink mode, where a tilted map is
+ *  a smear of thin lines; the nav button next to the overview one switches it (pref nav_top_down). */
+object NavTopDown {
+    val on = mutableStateOf(false)
+
+    /** After EinkMode.init: the first run follows the display mode, later runs the saved choice. */
+    fun init(context: Context) {
+        val p = prefs(context)
+        on.value = if (p.contains(KEY)) p.getBoolean(KEY, false) else app.vela.ui.EinkMode.on.value
+    }
+
+    fun toggle(context: Context) {
+        on.value = !on.value
+        prefs(context).edit().putBoolean(KEY, on.value).apply()
+    }
+
+    private fun prefs(c: Context) = c.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
+    private const val KEY = "nav_top_down"
+}

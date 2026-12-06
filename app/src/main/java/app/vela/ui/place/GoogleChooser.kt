@@ -272,7 +272,7 @@ fun GoogleStyleDirectionsPanel(
                 // Landscape: smaller circles, or they stand taller than the tab row and cross the divider.
                 RoundAction(Sym.Tune, stringResource(R.string.exp_chooser_options), dark, small = compact) {
                     collapsed.value = false
-                    scope.launch { bodyScroll.animateScrollTo(0) }
+                    scope.launch { bodyScroll.scrollTo(0) }
                 }
                 Spacer(Modifier.width(8.dp))
                 RoundAction(Sym.Share, stringResource(R.string.place_share), dark, small = compact, onClick = onShare)

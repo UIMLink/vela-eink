@@ -544,7 +544,7 @@ fun PlaceSheet(
     // line hiding behind the handle after minimizing a scrolled expanded sheet.
     LaunchedEffect(minimizedState.value) {
         if (minimizedState.value && !singleDetent && bodyScroll.value > 0) {
-            bodyScroll.animateScrollTo(0, tween(250))
+            bodyScroll.scrollTo(0)
         }
     }
     val dismissConn = remember(sheetKey) {
@@ -647,8 +647,8 @@ fun PlaceSheet(
         reviewsEngaged.value = true
         scope.launch {
             expandedState.value = true
-            bodyScroll.animateScrollTo(bodyScroll.maxValue)
-            bodyScroll.animateScrollTo(bodyScroll.maxValue)
+            bodyScroll.scrollTo(bodyScroll.maxValue)
+            bodyScroll.scrollTo(bodyScroll.maxValue)
         }
     }
     Card(
@@ -1397,8 +1397,8 @@ fun PlaceSheet(
             // Pinned copy of the tab row once the in-flow one scrolls under the top edge.
             androidx.compose.animation.AnimatedVisibility(
                 visible = extrasComposed && !minimizedState.value && !reviewsEngaged.value && tabKeys.size > 1 && tabRowY < bodyY,
-                enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(120)),
-                exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)),
+                enter = androidx.compose.animation.fadeIn(app.vela.ui.einkTween(120)),
+                exit = androidx.compose.animation.fadeOut(app.vela.ui.einkTween(120)),
             ) {
                 PlaceTabRow(
                     tabKeys, tabKeys.indexOf(placeTab).takeIf { it >= 0 } ?: 0, menuTabNameOf(place), ink,
@@ -3286,7 +3286,7 @@ internal fun BikeShareTripCards(ink: Color, dim: Color, dark: Boolean) {
     val trips = app.vela.ui.map.BikeShareTripsShown.trips.value
     val selected = app.vela.ui.map.BikeShareTripsShown.preview.value
     Column(
-        Modifier.fillMaxWidth().animateContentSize(),
+        (if (app.vela.ui.EinkMode.on.value) Modifier.fillMaxWidth() else Modifier.fillMaxWidth().animateContentSize()),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (trips.isNullOrEmpty()) {
@@ -3522,7 +3522,7 @@ private fun parseHexColor(hex: String?): Color? {
 private fun rememberReveal(key: String, skeleton: Boolean): Modifier {
     val a = remember(key) { Animatable(if (skeleton) 0f else 1f) }
     LaunchedEffect(key, skeleton) {
-        if (skeleton) a.snapTo(0f) else if (a.value < 1f) a.animateTo(1f, tween(280))
+        if (skeleton) a.snapTo(0f) else if (a.value < 1f) a.animateTo(1f, app.vela.ui.einkTween(280))
     }
     return Modifier.graphicsLayer {
         alpha = a.value
@@ -3542,8 +3542,8 @@ private fun SheetSkeleton(
     // Same pulse as the photo tiles, so the whole sheet breathes in step while it loads.
     val transition = rememberInfiniteTransition(label = "sheetSkeleton")
     val alpha by transition.animateFloat(
-        initialValue = 0.12f,
-        targetValue = 0.32f,
+        initialValue = if (app.vela.ui.EinkMode.on.value) 0.22f else 0.12f,
+        targetValue = if (app.vela.ui.EinkMode.on.value) 0.22f else 0.32f,
         animationSpec = infiniteRepeatable(tween(750), RepeatMode.Reverse),
         label = "sheetSkeletonAlpha",
     )
@@ -3566,8 +3566,8 @@ private fun SheetSkeleton(
 private fun PhotoShimmerTile(base: Color) {
     val transition = rememberInfiniteTransition(label = "photoShimmer")
     val alpha by transition.animateFloat(
-        initialValue = 0.12f,
-        targetValue = 0.32f,
+        initialValue = if (app.vela.ui.EinkMode.on.value) 0.22f else 0.12f,
+        targetValue = if (app.vela.ui.EinkMode.on.value) 0.22f else 0.32f,
         animationSpec = infiniteRepeatable(tween(750), RepeatMode.Reverse),
         label = "photoShimmerAlpha",
     )
@@ -3663,10 +3663,10 @@ private fun PhotoGalleryContent(urls: List<String>, dates: List<String?>, start:
                         !pageKey -> false
                         ev.type != KeyEventType.KeyUp -> true
                         ev.key == Key.DirectionRight -> {
-                            keyScope.launch { pager.animateScrollToPage(pager.currentPage + 1) }; true
+                            keyScope.launch { pager.scrollToPage(pager.currentPage + 1) }; true
                         }
                         else -> {
-                            keyScope.launch { pager.animateScrollToPage(pager.currentPage - 1) }; true
+                            keyScope.launch { pager.scrollToPage(pager.currentPage - 1) }; true
                         }
                     }
                 }
@@ -4982,7 +4982,7 @@ private fun DepartmentsSection(departments: List<app.vela.core.model.Department>
                     }
                 }
             }
-            AnimatedVisibility(expanded) {
+            AnimatedVisibility(expanded, enter = if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.EnterTransition.None else androidx.compose.animation.fadeIn() + androidx.compose.animation.expandVertically(), exit = if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.ExitTransition.None else androidx.compose.animation.fadeOut() + androidx.compose.animation.shrinkVertically()) {
                 Column(Modifier.padding(start = 40.dp, top = 2.dp, bottom = 2.dp)) {
                     days.forEachIndexed { i, dt ->
                         Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
@@ -5066,7 +5066,7 @@ private fun HoursSection(
                 tint = dim,
             )
         }
-        AnimatedVisibility(expanded) {
+        AnimatedVisibility(expanded, enter = if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.EnterTransition.None else androidx.compose.animation.fadeIn() + androidx.compose.animation.expandVertically(), exit = if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.ExitTransition.None else androidx.compose.animation.fadeOut() + androidx.compose.animation.shrinkVertically()) {
             Column {
                 Column(Modifier.padding(start = 26.dp, top = 2.dp, bottom = 2.dp)) {
                     days.forEachIndexed { i, dt ->

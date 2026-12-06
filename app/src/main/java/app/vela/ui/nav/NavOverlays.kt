@@ -193,6 +193,7 @@ fun ManeuverBanner(
         else -> NavBannerGreen
     }
     val content = if (material) (if (previewing) scheme.onSurfaceVariant else scheme.onPrimaryContainer)
+    else if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.Black
     else androidx.compose.ui.graphics.Color.White
     val thenContainer = when {
         material -> androidx.compose.ui.graphics.lerp(container, androidx.compose.ui.graphics.Color.Black, 0.15f)
@@ -301,8 +302,10 @@ fun ManeuverBanner(
                 if (previewing) Modifier.semantics { stateDescription = previewSaid }.clickable(onClick = onExitPreview) else Modifier.focusable(),
             ),
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomEnd = if (tabSpans) 0.dp else 24.dp, bottomStart = if (thenShown) 0.dp else 24.dp),
-        // No drop shadow on E Ink: it is a gray smear around the card.
+        // No drop shadow on E Ink: it is a gray smear around the card. A white card gets a black
+        // frame instead, so it reads as a window over the map.
         elevation = CardDefaults.cardElevation(defaultElevation = if (app.vela.ui.EinkMode.on.value) 0.dp else 6.dp),
+        border = if (app.vela.ui.EinkMode.on.value) BorderStroke(2.dp, androidx.compose.ui.graphics.Color.Black) else null,
         colors = CardDefaults.cardColors(containerColor = container, contentColor = content),
     ) {
         val noSignal = backToRoute != null && !previewing
@@ -369,7 +372,7 @@ fun ManeuverBanner(
                     } else if (rerouting) {
                         val spin = androidx.compose.animation.core.rememberInfiniteTransition(label = "reroute")
                         val angle by spin.animateFloat(
-                            initialValue = 0f, targetValue = 360f,
+                            initialValue = 0f, targetValue = if (app.vela.ui.EinkMode.on.value) 0f else 360f, // a held glyph on E Ink; the text says "Rerouting"
                             animationSpec = androidx.compose.animation.core.infiniteRepeatable(
                                 androidx.compose.animation.core.tween(1100, easing = androidx.compose.animation.core.LinearEasing),
                             ),
@@ -545,7 +548,7 @@ fun ManeuverBanner(
         if (laneOn) {
             Box(
                 // The per-lane diagram brings its own margins, Google's: the strip is 56 dp.
-                Modifier.fillMaxWidth().background(if (previewing && !material) NavPreviewStrip else Color.Black.copy(alpha = 0.22f))
+                Modifier.fillMaxWidth().background(if (app.vela.ui.EinkMode.on.value) NavPreviewStrip else if (previewing && !material) NavPreviewStrip else Color.Black.copy(alpha = 0.22f))
                     .padding(vertical = if (lanes.isNotEmpty()) 0.dp else 4.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -567,6 +570,7 @@ fun ManeuverBanner(
                 // As wide as its text needs, up to the whole card.
                 Modifier.fillMaxWidth().wrapContentWidth(Alignment.Start).onSizeChanged { tabW = it.width },
                 shape = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp),
+                border = if (app.vela.ui.EinkMode.on.value) BorderStroke(2.dp, androidx.compose.ui.graphics.Color.Black) else null,
                 colors = CardDefaults.cardColors(containerColor = thenContainer, contentColor = content),
             ) {
                 Row(
@@ -610,17 +614,17 @@ internal const val LANE_SHOW_M = 800.0
 internal fun bidiIsolate(text: String): String = "\u2068" + text + "\u2069"
 
 /** Google's nav-banner freeway green, pixel-sampled off the Maps app (#00654F). */
-internal val NavBannerGreen: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color(0xFF00654F)
+internal val NavBannerGreen: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color(0xFF00654F)
 
 /** Google's night teal for the live card, and the darker "Then" tab under each card: the night tab
  *  is sampled off Google Maps; the day tab is the day green darkened by the same ratio. */
-internal val NavBannerTeal: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color(0xFF015F61)
-internal val NavThenTeal: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color(0xFF005153)
-internal val NavThenGreen: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color(0xFF005643)
+internal val NavBannerTeal: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color(0xFF015F61)
+internal val NavThenTeal: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color(0xFF005153)
+internal val NavThenGreen: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color(0xFF005643)
 
 /** Google's card for a swiped-ahead step and the lane strip under it, sampled off Google Maps. */
-internal val NavPreviewGray: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color(0xFF444444) else androidx.compose.ui.graphics.Color(0xFF5F6368)
-internal val NavPreviewStrip: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color(0xFF333333) else androidx.compose.ui.graphics.Color(0xFF474747)
+internal val NavPreviewGray: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color(0xFFEEEEEE) else androidx.compose.ui.graphics.Color(0xFF5F6368)
+internal val NavPreviewStrip: androidx.compose.ui.graphics.Color get() = if (app.vela.ui.EinkMode.on.value) androidx.compose.ui.graphics.Color(0xFFDDDDDD) else androidx.compose.ui.graphics.Color(0xFF474747)
 // The nav bottom bar as a drag handle (see NavControls): how far it must be lifted to commit to
 // the step sheet, how far it may lift at all, and the upward fling speed that commits regardless.
 private const val NAV_BAR_LIFT_COMMIT_DP = 56
@@ -1321,8 +1325,8 @@ fun NavControls(
         // Google's bar is OLED BLACK in both themes (the bottom bar in the screenshots);
         // white figures sit on it, so it saves power and matches the map chrome.
         shape = navBarShape(),
-        border = if (amoled) BorderStroke(1.dp, SheetPalette.BorderAmoled) else null,
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+        border = if (app.vela.ui.EinkMode.on.value) BorderStroke(2.dp, androidx.compose.ui.graphics.Color.Black) else if (amoled) BorderStroke(1.dp, SheetPalette.BorderAmoled) else null,
+        elevation = CardDefaults.cardElevation(defaultElevation = if (app.vela.ui.EinkMode.on.value) 0.dp else 6.dp),
         colors = CardDefaults.cardColors(
             containerColor = navBarLook().bg,
             contentColor = navBarLook().ink,
@@ -1373,8 +1377,9 @@ fun NavControls(
 fun NavBarButton(onClick: () -> Unit, filled: Boolean = false, end: Boolean = false, content: @Composable () -> Unit) {
     androidx.compose.material3.OutlinedIconButton(
         onClick = onClick,
-        modifier = Modifier.size(60.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
-        border = BorderStroke(1.5.dp, navBarLook().ink.copy(alpha = if (filled) 0f else 0.5f)),
+        // E-ink: a slimmer bar at 800x480 - 40 dp buttons and a solid ring, not 60 dp and a faint one.
+        modifier = Modifier.size(if (app.vela.ui.EinkMode.on.value) 40.dp else 60.dp).dpadHighlight(androidx.compose.foundation.shape.CircleShape),
+        border = BorderStroke(if (app.vela.ui.EinkMode.on.value) 2.dp else 1.5.dp, navBarLook().ink.copy(alpha = if (filled) 0f else if (app.vela.ui.EinkMode.on.value) 1f else 0.5f)),
         colors = androidx.compose.material3.IconButtonDefaults.outlinedIconButtonColors(
             containerColor = if (filled) MaterialTheme.colorScheme.primary else Color.Transparent,
             contentColor = if (filled) MaterialTheme.colorScheme.onPrimary else navBarLook().ink,
@@ -1387,6 +1392,19 @@ fun NavBarButton(onClick: () -> Unit, filled: Boolean = false, end: Boolean = fa
 @Composable
 fun NavFab(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val themed = app.vela.ui.theme.wallpaperColorsInUse()
+    // E-ink: a 40 dp button in a solid black ring, no shadow (a 56 dp one with a gray halo is
+    // chunky at 800x480 and the halo smears).
+    val eink = app.vela.ui.EinkMode.on.value
+    if (eink) {
+        androidx.compose.material3.SmallFloatingActionButton(
+            onClick = onClick, modifier = modifier.size(40.dp), shape = androidx.compose.foundation.shape.CircleShape,
+            containerColor = navBarLook().bg, contentColor = navBarLook().ink,
+            elevation = androidx.compose.material3.FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+        ) {
+            Box(Modifier.fillMaxSize().border(2.dp, androidx.compose.ui.graphics.Color.Black, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) { content() }
+        }
+        return
+    }
     androidx.compose.material3.FloatingActionButton(
         onClick = onClick, modifier = modifier, shape = androidx.compose.foundation.shape.CircleShape,
         // Off wallpaper colors the buttons wear what the bar wears: white in the light theme, near black in the dark ones.
@@ -1484,7 +1502,7 @@ fun NavBarTop(
                 .padding(top = 4.dp)
                 // A fixed 20 dp cut the road name's descenders (issue #617): the row grows to the
                 // text when a name is shown.
-                .then(if (roadName.isNullOrBlank()) Modifier.height(20.dp) else Modifier.heightIn(min = 20.dp))
+                .then(if (roadName.isNullOrBlank()) Modifier.height(if (app.vela.ui.EinkMode.on.value) 12.dp else 20.dp) else Modifier.heightIn(min = if (app.vela.ui.EinkMode.on.value) 14.dp else 20.dp))
                 .dpadHighlight(RoundedCornerShape(10.dp))
                 .clickable(onClick = onSteps),
             contentAlignment = Alignment.Center,
@@ -1520,7 +1538,7 @@ fun NavBarTop(
             }
         }
         Row(
-            Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 0.dp, bottom = 10.dp),
+            Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 0.dp, bottom = if (app.vela.ui.EinkMode.on.value) 4.dp else 10.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -1528,7 +1546,7 @@ fun NavBarTop(
             // control here that throws the drive away, and an unlabeled X must not look like just
             // another button. The label survives as its accessibility name.
             NavBarButton(onClick = onStop, end = true) {
-                Icon(Sym.Close, contentDescription = stringResource(R.string.nav_end), modifier = Modifier.size(30.dp))
+                Icon(Sym.Close, contentDescription = stringResource(R.string.nav_end), modifier = Modifier.size(if (app.vela.ui.EinkMode.on.value) 22.dp else 30.dp))
             }
             Spacer(Modifier.width(8.dp))
             // With a stop still ahead the main figures are the stop's, a line under them names it,
@@ -1555,7 +1573,7 @@ fun NavBarTop(
                 // Both lines SHRINK to fit rather than wrap or ellipsize: the 54dp buttons (and
                 // any Interface-size scale) squeezed the column and "1 hr 25 min" wrapped rough,
                 // while ellipsis on the second line cut off the arrival TIME (user 2026-07-11).
-                FitDuration(formatDuration(shownSeconds), style = MaterialTheme.typography.headlineSmall, color = etaColor)
+                FitDuration(formatDuration(shownSeconds), style = if (app.vela.ui.EinkMode.on.value) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall, color = etaColor)
                 // While PAUSED nothing updates the nav state, so nothing would recompose this and
                 // the arrival clock would sit frozen at whatever minute the stop began - the one
                 // figure that should keep moving while you stand still, because it is what the stop
@@ -1573,7 +1591,7 @@ fun NavBarTop(
                             else -> ""
                         },
                     // A size up and nearly white: this line is read at a glance too.
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = if (app.vela.ui.EinkMode.on.value) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
                     color = if (paused) MaterialTheme.colorScheme.primary else if (look.onDark) androidx.compose.ui.graphics.Color(0xFFDADCE0) else barDim,
                 )
                 // Which stop the figures above are for; a long name is cut, never the figures.
@@ -1599,7 +1617,7 @@ fun NavBarTop(
             // than a silent choice between them; the figures column shrinks to fit (FitText).
             if (showListButton) {
                 NavBarButton(onClick = onSteps) {
-                    Icon(Sym.List, contentDescription = stringResource(R.string.nav_steps), modifier = Modifier.size(26.dp))
+                    Icon(Sym.List, contentDescription = stringResource(R.string.nav_steps), modifier = Modifier.size(if (app.vela.ui.EinkMode.on.value) 20.dp else 26.dp))
                 }
             }
             if (showListButton && onPause != null) Spacer(Modifier.width(6.dp))
@@ -1610,7 +1628,7 @@ fun NavBarTop(
                     Icon(
                         if (paused) Sym.PlayArrow else Sym.Pause,
                         contentDescription = stringResource(if (paused) R.string.nav_resume else R.string.nav_pause),
-                        modifier = Modifier.size(26.dp),
+                        modifier = Modifier.size(if (app.vela.ui.EinkMode.on.value) 20.dp else 26.dp),
                     )
                 }
             }
@@ -1769,7 +1787,7 @@ fun NavStopOffer(
         left.snapTo(1f)
         left.animateTo(
             0f,
-            androidx.compose.animation.core.tween(
+            app.vela.ui.einkTween(
                 autoDismissMs.toInt(),
                 easing = androidx.compose.animation.core.LinearEasing,
             ),
@@ -2018,9 +2036,9 @@ private fun VoiceSlideOut(
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { VoiceSlideOutOpen.value = false } }
     androidx.compose.animation.AnimatedVisibility(
         visible = open,
-        enter = androidx.compose.animation.expandHorizontally(expandFrom = Alignment.End) +
+        enter = if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.EnterTransition.None else androidx.compose.animation.expandHorizontally(expandFrom = Alignment.End) +
             androidx.compose.animation.fadeIn(),
-        exit = androidx.compose.animation.shrinkHorizontally(shrinkTowards = Alignment.End) +
+        exit = if (app.vela.ui.EinkMode.on.value) androidx.compose.animation.ExitTransition.None else androidx.compose.animation.shrinkHorizontally(shrinkTowards = Alignment.End) +
             androidx.compose.animation.fadeOut(),
     ) {
         Surface(

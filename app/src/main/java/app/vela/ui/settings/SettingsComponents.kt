@@ -61,7 +61,7 @@ internal fun Modifier.settingsAnchor(label: String, glow: Boolean = true): Modif
         kotlinx.coroutines.delay(250)
         glow.snapTo(1f)
         kotlinx.coroutines.delay(1400)
-        glow.animateTo(0f, androidx.compose.animation.core.tween(900))
+        glow.animateTo(0f, app.vela.ui.einkTween(900))
     }
     val tint = MaterialTheme.colorScheme.primary
     return this

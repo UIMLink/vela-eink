@@ -1169,7 +1169,7 @@ fun VelaMapView(
     val northLockHolder = rememberUpdatedState(northLock)
     val navNorthUpOn = navNorthUp || northLock
     val navNorthUpHolder = rememberUpdatedState(navNorthUpOn)
-    val navTiltEase = remember { doubleArrayOf(55.0) } // eased so the compass toggle glides, not snaps
+    val navTiltEase = remember { doubleArrayOf(if (app.vela.ui.NavTopDown.on.value) 0.0 else 55.0) } // eased so the compass toggle glides, not snaps
     val navTiltCeiling = remember { doubleArrayOf(Double.NaN) } // the pitch MapLibre holds the drive camera under, once seen (SPEC 4.7, Tilt)
     // The drive's first camera move is a CUT to the car, flat, and the tilt then eases in over
     // NAV_START_TILT_TAU_S (SPEC 4.7a). navStartCutMs = when it happened, 0 = not yet.
@@ -1184,7 +1184,7 @@ fun VelaMapView(
     fun cutReveal() {
         cutScope.launch {
             cutFade.snapTo(CUT_VEIL_ALPHA)
-            cutFade.animateTo(0f, androidx.compose.animation.core.tween(CUT_FADE_MS))
+            cutFade.animateTo(0f, app.vela.ui.einkTween(CUT_FADE_MS))
         }
     }
     val navPadEase = remember { doubleArrayOf(0.0) } // puck-low top padding as a height fraction, eased on (re)attach
@@ -3509,7 +3509,7 @@ fun VelaMapView(
             wasNavRef[0] = false
             navPuck.kalman.reset() // nav ended — don't carry a stale speed into the next trip
             navUserTilt[0] = Double.NaN // shove-set tilt is a per-drive override
-            navTiltEase[0] = 55.0 // next drive starts at the default pitch, not wherever this one ended
+            navTiltEase[0] = if (app.vela.ui.NavTopDown.on.value) 0.0 else 55.0 // next drive starts at the default pitch, not wherever this one ended
             navTiltCeiling[0] = Double.NaN // the next drive's padding may differ
             navStartCutMs[0] = 0L
             navStartTilting[0] = false
@@ -3883,6 +3883,7 @@ fun VelaMapView(
                     // Tilt: north-up = flat; else a shove-set override wins over the 55 default.
                     val tiltWanted = when {
                         navNorthUpHolder.value -> 0.0
+                        app.vela.ui.NavTopDown.on.value -> 0.0 // top-down: flat, still turning with the road
                         !navUserTilt[0].isNaN() -> navUserTilt[0]
                         else -> 55.0
                     }
@@ -5801,6 +5802,12 @@ fun VelaMapView(
                     }.onFailure { android.util.Log.w("VelaBasemap", "re-attach failed", it) }
                 }
                 ensureLayers(style, painted)
+                if (app.vela.ui.EinkMode.on.value) {
+                    // E Ink: labels appear and go at once (no cross-fade), and a fling or pinch stops
+                    // with the finger instead of coasting on as a run of frames.
+                    style.transition = org.maplibre.android.style.layers.TransitionOptions(0, 0, false)
+                    map.uiSettings.setAllVelocityAnimationsEnabled(false)
+                }
                 lastAppliedMarkers = null // fresh style = empty sources; force applyData to repopulate
                 lastOsmPoiVis = null; lastOsmParkVis = null; lastPreviewTransitHidden = null
                 lastPoiFuelOnly = null
@@ -6027,10 +6034,10 @@ fun VelaMapView(
                         val zoom = when {
                             !navUserZoom[0].isNaN() -> navUserZoom[0]
                             app.vela.ui.ZoomToTurn.on.value && !navNorthUpOn ->
-                                NavFraming.withTurn(speedZoom, navPuck.framer.turnZoom(context, map.height.toInt(), loc, if (navTiltCeiling[0].isNaN()) 55.0 else minOf(55.0, navTiltCeiling[0])), NavFraming.turnFloor())
+                                NavFraming.withTurn(speedZoom, navPuck.framer.turnZoom(context, map.height.toInt(), loc, if (app.vela.ui.NavTopDown.on.value) 0.0 else if (navTiltCeiling[0].isNaN()) 55.0 else minOf(55.0, navTiltCeiling[0])), NavFraming.turnFloor())
                             else -> speedZoom
                         }
-                        val preTilt = NavFraming.tiltAt(zoom, 55.0) // flatter when that zoom is far out
+                        val preTilt = if (app.vela.ui.NavTopDown.on.value) 0.0 else NavFraming.tiltAt(zoom, 55.0) // flatter when that zoom is far out
                         val now = android.os.SystemClock.uptimeMillis()
                         if (navStartCutMs[0] == 0L) {
                             // Google's start: cut straight to the car at street zoom, flat, then

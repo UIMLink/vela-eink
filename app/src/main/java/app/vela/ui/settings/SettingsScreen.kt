@@ -64,16 +64,16 @@ fun SettingsScreen(vm: MapViewModel, navController: androidx.navigation.NavHostC
         startDestination = MAP_ROUTE,
         modifier = androidx.compose.ui.Modifier.fillMaxSize(),
         enterTransition = {
-            if (animated) slideInHorizontally(tween(250)) { direction * it } else EnterTransition.None
+            if (animated) slideInHorizontally(app.vela.ui.einkTween(250)) { direction * it } else EnterTransition.None
         },
         exitTransition = {
-            if (animated) slideOutHorizontally(tween(250)) { -direction * it / 4 } else ExitTransition.None
+            if (animated) slideOutHorizontally(app.vela.ui.einkTween(250)) { -direction * it / 4 } else ExitTransition.None
         },
         popEnterTransition = {
-            if (animated) slideInHorizontally(tween(250)) { -direction * it / 4 } else EnterTransition.None
+            if (animated) slideInHorizontally(app.vela.ui.einkTween(250)) { -direction * it / 4 } else EnterTransition.None
         },
         popExitTransition = {
-            if (animated) slideOutHorizontally(tween(250)) { direction * it } else ExitTransition.None
+            if (animated) slideOutHorizontally(app.vela.ui.einkTween(250)) { direction * it } else ExitTransition.None
         },
     ) {
         composable(MAP_ROUTE) { /* The persistent map is underneath this transparent destination. */ }

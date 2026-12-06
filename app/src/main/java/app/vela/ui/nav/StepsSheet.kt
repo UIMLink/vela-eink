@@ -172,11 +172,11 @@ fun StepsSheet(
     val navForm = header != null
     LaunchedEffect(Unit) {
         if (!navForm) {
-            enter.animateTo(0f, animationSpec = tween(if (motion) 260 else 0))
+            enter.animateTo(0f, animationSpec = app.vela.ui.einkTween(if (motion) 260 else 0))
         } else {
             val natural = snapshotFlow { listNaturalPx }.first { it > 0 }
             enterPx.snapTo((natural - enterFromPx).coerceAtLeast(0f))
-            enterPx.animateTo(0f, animationSpec = tween(if (motion) 240 else 0))
+            enterPx.animateTo(0f, animationSpec = app.vela.ui.einkTween(if (motion) 240 else 0))
         }
     }
     val density = LocalDensity.current
@@ -189,7 +189,7 @@ fun StepsSheet(
             closing = true
             scope.launch {
                 val target = if (navForm) listNaturalPx.toFloat() else sheetHeightPx.toFloat()
-                drag.animateTo(target, animationSpec = tween(if (motion) 220 else 0))
+                drag.animateTo(target, animationSpec = app.vela.ui.einkTween(if (motion) 220 else 0))
                 latestClose()
             }
         }
@@ -230,7 +230,7 @@ fun StepsSheet(
             listState.firstVisibleItemIndex == was && listState.firstVisibleItemScrollOffset == 0
         ) {
             androidx.compose.runtime.withFrameNanos { }
-            listState.animateScrollToItem(landIndex)
+            listState.scrollToItem(landIndex)
         }
     }
     val dismissConn = remember(listState) {

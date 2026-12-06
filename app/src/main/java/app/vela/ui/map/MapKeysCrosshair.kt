@@ -63,7 +63,7 @@ internal fun BoxScope.MapKeysCrosshair(state: MapUiState) {
         awake = false
     }
     val show = MapKeys.crosshair.value && awake && state.pickOnMap == null && !following
-    val alpha by animateFloatAsState(if (show) 1f else 0f, tween(if (show) 120 else 500), label = "keysCrosshair")
+    val alpha by animateFloatAsState(if (show) 1f else 0f, app.vela.ui.einkTween(if (show) 120 else 500), label = "keysCrosshair")
     SideEffect { MapKeys.crosshairShowing.value = show }
     DisposableEffect(Unit) { onDispose { MapKeys.crosshairShowing.value = false } }
     if (alpha == 0f) return

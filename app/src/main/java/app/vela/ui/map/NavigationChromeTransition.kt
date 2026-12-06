@@ -28,8 +28,8 @@ internal fun NavigationChromeTransition(state: MapUiState, content: @Composable 
         contentKey = { it.navigating },
         modifier = Modifier.fillMaxSize(),
         transitionSpec = {
-            val enter = if (motion) fadeIn(tween(220)) + slideInVertically(tween(220)) { -it / 12 } else EnterTransition.None
-            val exit = if (motion) fadeOut(tween(160)) + slideOutVertically(tween(160)) { -it / 12 } else ExitTransition.None
+            val enter = if (motion) fadeIn(app.vela.ui.einkTween(220)) + slideInVertically(app.vela.ui.einkTween(220)) { -it / 12 } else EnterTransition.None
+            val exit = if (motion) fadeOut(app.vela.ui.einkTween(160)) + slideOutVertically(app.vela.ui.einkTween(160)) { -it / 12 } else ExitTransition.None
             (enter togetherWith exit).using(sizeTransform = null)
         },
         label = "navigation chrome",

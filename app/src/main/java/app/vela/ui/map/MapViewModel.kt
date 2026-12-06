@@ -1863,6 +1863,9 @@ class MapViewModel @Inject constructor(
      *  NB called from init{}, which runs BEFORE the later-declared `settingsPrefs` field
      *  initializer — resolve the prefs locally or this NPEs on launch (it did). */
     private fun maybeCheckForUpdate() {
+        // This fork is updated from its own GitHub releases (Obtainium), not by the app: no check.
+        return
+        @Suppress("UNREACHABLE_CODE")
         val prefs = appContext.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
         if (!prefs.getBoolean("self_update_check", true)) return
         val now = System.currentTimeMillis()
@@ -1879,6 +1882,9 @@ class MapViewModel @Inject constructor(
     /** Settings "Check for updates" button — unthrottled, reports back via [onResult]
      *  (true = an update was found and the card is up; false = already current / check failed). */
     fun checkForUpdateNow(onResult: (Boolean) -> Unit) {
+        onResult(false) // no in-app updater in this fork
+        return
+        @Suppress("UNREACHABLE_CODE")
         val channel = app.vela.update.SelfUpdater.channel(settingsPrefs)
         viewModelScope.launch {
             val info = selfUpdater.check(app.vela.BuildConfig.VERSION_CODE, channel)

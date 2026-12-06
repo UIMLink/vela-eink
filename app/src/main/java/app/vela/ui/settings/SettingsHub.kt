@@ -213,13 +213,6 @@ internal fun SettingsHub(
             modifier = rowModifier(SettingsSection.PERFORMANCE, first = false),
             onClick = { onOpen(SettingsSection.PERFORMANCE, null) },
         )
-        HubRow(
-            icon = SymOutlined.BugReport,
-            title = stringResource(R.string.settings_diagnostics),
-            subtitle = stringResource(R.string.settings_hub_diagnostics_sub),
-            modifier = rowModifier(SettingsSection.DIAGNOSTICS, first = false),
-            onClick = { onOpen(SettingsSection.DIAGNOSTICS, null) },
-        )
         // Its own row (#972): someone moving to a new phone looks for it here, not under Diagnostics.
         HubRow(
             icon = SymOutlined.SwapVert,
@@ -407,9 +400,6 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     R.string.settings_limit_drop_alert to SettingsSection.NAVIGATION,
     R.string.settings_puck_size to SettingsSection.NAVIGATION,
     R.string.settings_puck_style to SettingsSection.NAVIGATION,
-    R.string.settings_demo_drive to SettingsSection.DIAGNOSTICS,
-    R.string.settings_trip_auto_clear to SettingsSection.DIAGNOSTICS,
-    R.string.settings_sim_location to SettingsSection.DIAGNOSTICS,
     R.string.settings_parking_history to SettingsSection.SAVED_PLACES,
     R.string.settings_saved_routes to SettingsSection.SAVED_PLACES,
     R.string.settings_backup_title to SettingsSection.BACKUP,
@@ -426,7 +416,6 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     R.string.settings_contacts_search to SettingsSection.SEARCH,
     R.string.settings_quick_chips to SettingsSection.SEARCH,
     R.string.settings_other_locations_auto to SettingsSection.SEARCH,
-    R.string.whatsnew_show_after_updates to SettingsSection.ABOUT,
     R.string.settings_asr_engines_title to SettingsSection.SEARCH,
     R.string.settings_voice_search_engine_title to SettingsSection.SEARCH,
     // Offline
@@ -457,24 +446,13 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsSection>> = listOf(
     R.string.settings_google_usage to SettingsSection.PRIVACY,
     R.string.settings_clear_history to SettingsSection.PRIVACY,
     // Diagnostics
-    R.string.settings_share_diagnostics to SettingsSection.DIAGNOSTICS,
-    R.string.settings_diag_redact to SettingsSection.DIAGNOSTICS,
-    R.string.settings_name_trips to SettingsSection.DIAGNOSTICS,
     R.string.settings_texture_render to SettingsSection.PERFORMANCE,
     R.string.settings_speech_preload to SettingsSection.PERFORMANCE,
     R.string.settings_full_place_load to SettingsSection.PERFORMANCE,
     R.string.settings_performance to SettingsSection.PERFORMANCE,
-    R.string.settings_save_trips to SettingsSection.DIAGNOSTICS,
-    R.string.settings_building_debug to SettingsSection.DIAGNOSTICS,
-    R.string.settings_nav_trace to SettingsSection.DIAGNOSTICS,
-    R.string.settings_gyro_turn to SettingsSection.DIAGNOSTICS,
     R.string.settings_places_source to SettingsSection.PLACES,
     R.string.settings_cameras_group to SettingsSection.NAVIGATION,
     R.string.voice_capture_examples_title to SettingsSection.SEARCH,
     // About
-    R.string.settings_support to SettingsSection.ABOUT,
     R.string.settings_version to SettingsSection.ABOUT,
-    R.string.settings_update_auto to SettingsSection.ABOUT,
-    R.string.settings_update_channel to SettingsSection.ABOUT,
-    R.string.settings_update_check_now to SettingsSection.ABOUT,
 )

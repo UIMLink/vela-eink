@@ -263,7 +263,7 @@ fun StreetViewScreen(
             val arrowsUp = pano != null && bitmap != null && !loading && !walking
             // In after a step lands; gone at once when one starts (a fade-out drew the next pano's
             // arrows over the old picture).
-            val fadeIn by androidx.compose.animation.core.animateFloatAsState(if (arrowsUp) 1f else 0f, androidx.compose.animation.core.tween(if (arrowsUp) 220 else 0), label = "svArrows")
+            val fadeIn by androidx.compose.animation.core.animateFloatAsState(if (arrowsUp) 1f else 0f, app.vela.ui.einkTween(if (arrowsUp) 220 else 0), label = "svArrows")
             val arrowAlpha = if (arrowsUp) fadeIn else 0f
             if (pano != null && arrowAlpha > 0f) {
                 val scale = (wPx / hPx).coerceIn(0.6f, 1.4f).toDouble() * 0.8

@@ -71,12 +71,12 @@ fun VoiceCaptureDialog(
                 // smoothed the pulse into near-stillness; 2x travel so speech visibly moves it.
                 val ring by animateFloatAsState(
                     1f + level.coerceIn(0f, 1f) * 2.0f,
-                    animationSpec = tween(70),
+                    animationSpec = app.vela.ui.einkTween(70),
                     label = "voiceLevel",
                 )
                 val pulse by animateFloatAsState(
                     1f + level.coerceIn(0f, 1f) * 0.28f,
-                    animationSpec = tween(70),
+                    animationSpec = app.vela.ui.einkTween(70),
                     label = "voicePulse",
                 )
                 Box(contentAlignment = Alignment.Center) {

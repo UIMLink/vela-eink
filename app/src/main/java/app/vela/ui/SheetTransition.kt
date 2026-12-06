@@ -58,10 +58,10 @@ internal fun <T> SheetTransition(
             val to = this.targetState
             val animate = enabled && animateChange(from.content, to.content)
             val enter = if (animate && animateContent(to.content)) {
-                slideInVertically(tween(250)) { it }
+                slideInVertically(app.vela.ui.einkTween(250)) { it }
             } else EnterTransition.None
             val exit = if (animate && !from.gesture.committed && animateContent(from.content)) {
-                slideOutVertically(tween(200)) { it }
+                slideOutVertically(app.vela.ui.einkTween(200)) { it }
             } else ExitTransition.None
             (enter togetherWith exit).using(sizeTransform = null)
         },
@@ -93,7 +93,7 @@ internal fun <T> SheetTransition(
             progress = events.map { it.progress },
             update = { if (enabled) gesture.fraction.snapTo(it) },
             commit = {
-                if (enabled) gesture.fraction.animateTo(1f, tween(160))
+                if (enabled) gesture.fraction.animateTo(1f, app.vela.ui.einkTween(160))
                 // An external navigation event may have replaced the sheet during the gesture.
                 val close = latestBack
                 if (latestKey == key && close != null) {
@@ -104,7 +104,7 @@ internal fun <T> SheetTransition(
                 }
             },
             cancel = {
-                gesture.resetJob = scope.launch { gesture.fraction.animateTo(0f, tween(180)) }
+                gesture.resetJob = scope.launch { gesture.fraction.animateTo(0f, app.vela.ui.einkTween(180)) }
             },
         )
     }
