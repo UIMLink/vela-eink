@@ -676,7 +676,7 @@ fun PlaceSheet(
                 layout(p.width, p.height) { p.place(0, 0) }
             },
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         colors = CardDefaults.cardColors(containerColor = if (dark) SheetDark else SheetLight),
     ) {
         // Card background fills to the screen bottom; pad the content up off the nav bar.
@@ -1739,7 +1739,7 @@ fun DirectionsPanel(
     Card(
         modifier.coversMap().fillMaxWidth(),
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         colors = CardDefaults.cardColors(containerColor = if (dark) SheetDark else SheetLight),
     ) {
         Column(
@@ -2486,7 +2486,7 @@ fun TransitNavSheet(
     Surface(
         modifier.coversMap().fillMaxWidth().fillMaxHeight(0.48f),
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
-        shadowElevation = 4.dp,
+        shadowElevation = 0.dp,
         color = if (dark) SheetDark else SheetLight,
     ) {
         Column(Modifier.fillMaxSize().navigationBarsPadding().padding(16.dp)) {

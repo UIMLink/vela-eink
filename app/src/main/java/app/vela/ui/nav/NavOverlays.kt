@@ -1799,7 +1799,7 @@ fun NavStopOffer(
         shape = RoundedCornerShape(22.dp),
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 3.dp,
-        shadowElevation = 6.dp,
+        shadowElevation = 0.dp,
     ) {
         Row(
             Modifier.padding(start = 18.dp, end = 10.dp, top = 12.dp, bottom = 12.dp),
@@ -1904,7 +1904,7 @@ fun NavHoldControls(
             shape = RoundedCornerShape(16.dp),
             color = if (paused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
             contentColor = if (paused) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimaryContainer,
-            shadowElevation = 6.dp,
+            shadowElevation = 0.dp,
         ) {
             Box(
                 Modifier
@@ -2011,7 +2011,7 @@ private fun VoiceSlideOut(
             shape = RoundedCornerShape(16.dp),
             color = color,
             contentColor = contentColor,
-            shadowElevation = 6.dp,
+            shadowElevation = 0.dp,
             modifier = Modifier.padding(end = 8.dp),
         ) {
             val alertsOnly = app.vela.ui.VoiceAlertsOnly.on.value

@@ -95,7 +95,7 @@ private fun BoxScope.StreetViewThumb(state: MapUiState, vm: MapViewModel, sheetT
     Surface(
         shape = shape,
         border = BorderStroke(2.dp, Color.White),
-        shadowElevation = 4.dp,
+        shadowElevation = 0.dp,
         modifier = (
             if (landscape) Modifier.align(Alignment.BottomStart)
                 .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Start))

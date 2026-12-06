@@ -13,8 +13,9 @@ object MapLook {
     val style = mutableStateOf(MapStyle.DEFAULT)
 
     fun init(context: Context) {
-        // One look: E-ink. The others were removed; a look saved by an earlier build does not apply.
-        style.value = MapStyle.EINK
+        // Two looks: E-ink (default) and Standard, the plain white fallback. Any other saved look
+        // from an earlier build does not apply.
+        style.value = if (prefs(context).getString(KEY, null) == MapStyle.LIBERTY.key) MapStyle.LIBERTY else MapStyle.EINK
     }
 
     fun set(context: Context, look: MapStyle) {

@@ -66,7 +66,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Divider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ElevatedAssistChip
+import app.vela.ui.ew.ElevatedAssistChip
 import app.vela.ui.ew.ElevatedButton
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
@@ -1211,7 +1211,7 @@ fun MapScreen(
                     shape = CircleShape,
                     border = if (amoled) BorderStroke(1.dp, SheetPalette.BorderAmoled) else null,
                     color = if (amoled) SheetPalette.Amoled else MaterialTheme.colorScheme.surface,
-                    shadowElevation = 3.dp,
+                    shadowElevation = 0.dp,
                     modifier = if (abovePill) Modifier
                         .align(if (landscapeChrome) Alignment.BottomStart else Alignment.BottomCenter)
                         // Landscape: beside the left column, past the speed box, on the bottom edge.
@@ -1468,7 +1468,7 @@ fun MapScreen(
                             onClick = vm::recheckConnectivity,
                             color = SheetPalette.bg(darkTheme).copy(alpha = 0.82f),
                             shape = CircleShape,
-                            shadowElevation = 2.dp,
+                            shadowElevation = 0.dp,
                             modifier = Modifier.padding(top = 8.dp, start = 2.dp).size(34.dp).dpadHighlight(CircleShape),
                         ) {
                             Icon(
@@ -1563,7 +1563,7 @@ fun MapScreen(
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.errorContainer,
                 contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                shadowElevation = 4.dp,
+                shadowElevation = 0.dp,
                 // Pinned ABOVE the arrow (user 2026-09-18). The dot is the thing that has gone
                 // gray, so the message belongs on it rather than in a band at the bottom of the
                 // screen, where the mute pop-out and the speed widget were already sitting. The
@@ -2109,7 +2109,7 @@ fun MapScreen(
                     shape = RoundedCornerShape(28.dp),
                     color = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    shadowElevation = 6.dp,
+                    shadowElevation = 0.dp,
                     border = androidx.compose.foundation.BorderStroke(2.dp, Color.Black),
                     modifier = Modifier
                         .align(Alignment.TopCenter)
@@ -2206,7 +2206,7 @@ fun MapScreen(
                 shape = RoundedCornerShape(12.dp),
                 color = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                shadowElevation = 6.dp,
+                shadowElevation = 0.dp,
                 border = androidx.compose.foundation.BorderStroke(2.dp, Color.Black),
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
@@ -2277,7 +2277,7 @@ fun MapScreen(
                 onClick = onRecenter,
                 shape = mapButtonShape,
                 containerColor = mapButtonColor(darkTheme), contentColor = mapButtonInk(darkTheme),
-                elevation = androidx.compose.material3.FloatingActionButtonDefaults.elevation(defaultElevation = 10.dp),
+                elevation = androidx.compose.material3.FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
                 modifier = Modifier
                     .dpadHighlight(mapButtonShape)
                     .align(Alignment.BottomEnd)
@@ -2347,7 +2347,7 @@ fun MapScreen(
                     onClick = onRecenter,
                     shape = mapButtonShape,
                     containerColor = mapButtonColor(darkTheme), contentColor = mapButtonInk(darkTheme),
-                elevation = androidx.compose.material3.FloatingActionButtonDefaults.elevation(defaultElevation = 10.dp),
+                elevation = androidx.compose.material3.FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp),
                     modifier = Modifier
                         .dpadHighlight(mapButtonShape)
                         .align(Alignment.TopEnd)
@@ -2716,20 +2716,13 @@ private fun BoxScope.NavCorner(
 /** The buttons that float over the browse map (locate, parking, layers): one surface for all,
  *  and the wallpaper's colors when that setting is on (Settings > Appearance), like the drive's. */
 @Composable
-internal fun mapButtonColor(dark: Boolean) =
-    if (app.vela.ui.theme.wallpaperColorsInUse()) MaterialTheme.colorScheme.primaryContainer
-    // True black: the near-black the search bar and chips sit on, with the ring doing the work
-    // of setting the button off (issue #769); the gray read as a different theme.
-    else if (dark && isAppInAmoled()) MaterialTheme.colorScheme.surfaceContainerHigh
-    else if (dark) Color(0xFF3C4043) else Color.White // a gray lighter than the dark map: the fill is what sets the button off
+internal fun mapButtonColor(@Suppress("UNUSED_PARAMETER") dark: Boolean) = Color.White // E-ink: white face, black ring
 
 /** The glyph on one of those buttons: white on the dark button (a dark gray on the white one in
  *  light theme), the container's own ink with wallpaper colors. [accent] is for a button that
  *  carries state, like a saved parking spot. */
 @Composable
-private fun mapButtonInk(dark: Boolean, accent: Color? = null) =
-    if (app.vela.ui.theme.wallpaperColorsInUse()) MaterialTheme.colorScheme.onPrimaryContainer
-    else accent ?: if (dark) Color.White else Color(0xFF3C4043)
+private fun mapButtonInk(@Suppress("UNUSED_PARAMETER") dark: Boolean, @Suppress("UNUSED_PARAMETER") accent: Color? = null) = Color.Black
 
 /** The locate button's shape (issue #797), read where `CircleShape` was: a getter for a getter, so
  *  `MapScreen` grows no bytecode (see the size notes). */
@@ -2745,16 +2738,14 @@ private fun LocateGlyph(dark: Boolean) {
         contentAlignment = Alignment.Center,
     ) {
         // Blue, as the dot it sends you back to is: the one place on these buttons blue means "you".
-        Icon(Sym.MyLocation, contentDescription = stringResource(R.string.mapscreen_center_on_my_location), tint = if (app.vela.ui.theme.wallpaperColorsInUse()) androidx.compose.material3.LocalContentColor.current else if (dark) Color(0xFF8AB4F8) else Color(0xFF1A73E8))
+        Icon(Sym.MyLocation, contentDescription = stringResource(R.string.mapscreen_center_on_my_location), tint = Color.Black)
     }
 }
 
 /** A faint edge on those buttons: the fill sets them off the map, this only keeps the circle
  *  crisp over a pale road or a white label. None with wallpaper colors. */
 @Composable
-internal fun mapButtonRing(dark: Boolean): BorderStroke? =
-    if (app.vela.ui.theme.wallpaperColorsInUse()) null
-    else BorderStroke(1.dp, if (dark) Color.White.copy(alpha = if (isAppInAmoled()) 0.22f else 0.14f) else Color(0xFFDADCE0))
+internal fun mapButtonRing(@Suppress("UNUSED_PARAMETER") dark: Boolean): BorderStroke? = BorderStroke(2.dp, Color.Black)
 
 /** How many leading search results the map frames (the list holds the rest). */
 private const val SEARCH_FIT_LEAD = 12
@@ -2963,7 +2954,7 @@ private fun SearchResults(
         Modifier.statusBarsPadding().padding(top = 8.dp).coversMap().fillMaxWidth(),
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
         colors = CardDefaults.cardColors(containerColor = SheetPalette.bg(dark), contentColor = SheetPalette.ink(dark)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(Modifier.navigationBarsPadding()) {
             // Handle, the place sheet's exact grammar for a bottom sheet: TAP steps one
@@ -6385,7 +6376,7 @@ private fun BoxScope.ParkingControl(state: MapUiState, vm: MapViewModel, darkThe
             color = mapButtonColor(darkTheme),
             contentColor = mapButtonInk(darkTheme, accent = if (parkingSet) Color(0xFF8AB4F8) else null),
             border = mapButtonRing(darkTheme),
-            shadowElevation = 6.dp,
+            shadowElevation = 0.dp,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .navigationBarsPadding()
@@ -7086,7 +7077,7 @@ private fun BoxScope.ShapesOnlySaveBar(title: String, vm: MapViewModel) {
     Surface(
         shape = RoundedCornerShape(28.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shadowElevation = 6.dp,
+        shadowElevation = 0.dp,
         // Clear of the scale bar below it and the button column on the right edge.
         modifier = Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(start = 16.dp, end = 88.dp, bottom = 72.dp).fillMaxWidth(),
     ) {

@@ -187,6 +187,7 @@ fun isMapDark(): Boolean {
     // A look Vela does not paint is as dark as it comes: Vela's layers over it follow the look.
     val look = app.vela.ui.MapLook.style.value
     if (!look.painted) return look.darkLook
+    if (app.vela.ui.EinkMode.on.value) return false // black on white, whatever the hour or the map setting says
     val driveDayNight = (AppTheme.navigating.value || app.vela.ui.DrivingMode.on.value) && AppTheme.navDayNight.value
     return mapDarkOwn(AppTheme.mapMode.value, driveDayNight) { AppTheme.night.value } ?: isAppInDarkTheme()
 }

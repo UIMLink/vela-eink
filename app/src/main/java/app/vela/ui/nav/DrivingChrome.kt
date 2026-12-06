@@ -140,7 +140,7 @@ internal fun BoxScope.DrivingChrome(state: MapUiState, vm: MapViewModel) {
     Card(
         shape = navBarShape(),
         border = if (amoled) BorderStroke(1.dp, SheetPalette.BorderAmoled) else null,
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         colors = CardDefaults.cardColors(containerColor = look.bg, contentColor = look.ink),
         modifier = Modifier
             .align(if (landscape) Alignment.BottomStart else Alignment.BottomCenter)

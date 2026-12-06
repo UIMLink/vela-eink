@@ -61,7 +61,7 @@ fun BoxScope.ReplayControls(state: MapUiState, vm: MapViewModel) {
     Surface(
         shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shadowElevation = 6.dp,
+        shadowElevation = 0.dp,
         modifier = Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(bottom = 150.dp, start = 12.dp, end = 88.dp).fillMaxWidth()
             .offset { IntOffset(0, movedPx.roundToInt()) },
     ) {

@@ -126,8 +126,8 @@ fun SearchBar(
         modifier.coversMap(withOthersOnly = true).fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(containerColor = if (dark) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surfaceContainerLowest),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (dark) 0.dp else 6.dp),
-        border = if (dark) null else androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        border = androidx.compose.foundation.BorderStroke(3.dp, androidx.compose.ui.graphics.Color.Black), // bold ink outline on E Ink
     ) {
         Row(
             Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 6.dp),

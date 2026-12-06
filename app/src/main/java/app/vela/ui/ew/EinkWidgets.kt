@@ -164,3 +164,23 @@ fun ElevatedFilterChip(
     selected, onClick, label, modifier, enabled, leadingIcon, trailingIcon, shape, colors,
     FilterChipDefaults.filterChipElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp, 0.dp), border, interactionSource,
 )
+
+@Composable
+fun ElevatedAssistChip(
+    onClick: () -> Unit,
+    label: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    trailingIcon: (@Composable () -> Unit)? = null,
+    shape: Shape = androidx.compose.material3.AssistChipDefaults.shape,
+    colors: androidx.compose.material3.ChipColors = androidx.compose.material3.AssistChipDefaults.assistChipColors(
+        containerColor = Paper, labelColor = Ink, leadingIconContentColor = Ink, trailingIconContentColor = Ink,
+        disabledContainerColor = Paper, disabledLabelColor = Dim,
+    ),
+    border: BorderStroke? = rim(enabled),
+    interactionSource: MutableInteractionSource? = null,
+) = androidx.compose.material3.ElevatedAssistChip(
+    onClick, label, modifier, enabled, leadingIcon, trailingIcon, shape, colors,
+    androidx.compose.material3.AssistChipDefaults.assistChipElevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp, 0.dp), border, interactionSource,
+)

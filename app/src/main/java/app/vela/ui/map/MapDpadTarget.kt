@@ -158,7 +158,7 @@ internal fun BoxScope.MapDpadTarget(
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                shadowElevation = 4.dp,
+                shadowElevation = 0.dp,
                 border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
                 modifier = if (keysCrosshair) Modifier.offset(y = CROSSHAIR_CLEAR_DP) else Modifier,
             ) {

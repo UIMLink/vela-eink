@@ -37,7 +37,7 @@ internal fun BoxScope.ResumeNavCard(label: String, vm: MapViewModel) {
         shape = RoundedCornerShape(16.dp),
         color = SheetPalette.bg(dark),
         contentColor = SheetPalette.ink(dark),
-        shadowElevation = 6.dp,
+        shadowElevation = 0.dp,
         modifier = Modifier
             .align(Alignment.BottomCenter)
             .navigationBarsPadding()

@@ -97,7 +97,7 @@ internal fun BoxScope.LayersCorner(vm: MapViewModel, landscapeChrome: Boolean, d
             color = mapButtonColor(darkTheme),
             shape = CircleShape,
             border = mapButtonRing(darkTheme),
-            shadowElevation = 3.dp,
+            shadowElevation = 0.dp,
             modifier = Modifier.size(42.dp).dpadHighlight(CircleShape),
         ) {
             IconButton(onClick = { open = true }) {
@@ -137,7 +137,6 @@ private class Tile(
 private fun LayersPanel(vm: MapViewModel, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val firstTile = rememberDpadAutoFocus()
-    val satellite = SatelliteLayer.on.value
     val look = MapLook.style.value
     val placesSource = MapPoiPrefs.placesSource.value
     Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
@@ -145,28 +144,16 @@ private fun LayersPanel(vm: MapViewModel, onClose: () -> Unit) {
         // on turns satellite off, which is what choosing a map type means; the satellite tile
         // itself toggles, so a second press returns to the look.
         GroupTitle(stringResource(R.string.map_layers_type))
+        // Map type: the E-ink look, or a plain standard (white, Google-like) map as the fallback.
         TileRows(
-            MapStyle.entries.filter { it == MapStyle.EINK }.mapIndexed { i, s ->
+            listOf(MapStyle.EINK, MapStyle.LIBERTY).mapIndexed { i, s ->
                 Tile(
-                    label = stringResource(lookLabel(s)),
-                    on = !satellite && look == s,
+                    label = if (s == MapStyle.LIBERTY) "Standard" else stringResource(lookLabel(s)),
+                    on = look == s,
                     focus = firstTile.takeIf { i == 0 },
-                    onClick = {
-                        if (look != s) MapLook.set(ctx, s)
-                        if (satellite) {
-                            SatelliteLayer.set(ctx, false)
-                            vm.onSatelliteToggled()
-                        }
-                    },
+                    onClick = { if (look != s) MapLook.set(ctx, s) },
                 ) { LookSwatch(s) }
-            } + Tile(
-                label = stringResource(R.string.map_layers_satellite),
-                on = satellite,
-                onClick = {
-                    SatelliteLayer.set(ctx, !satellite)
-                    vm.onSatelliteToggled()
-                },
-            ) { SatelliteSwatch() },
+            },
         )
         GroupTitle(stringResource(R.string.map_layers_details))
         TileRows(
