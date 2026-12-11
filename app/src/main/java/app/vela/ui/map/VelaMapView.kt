@@ -90,9 +90,12 @@ private fun routeWidth(): Expression =
     else realWidthCurve(ROUTE_BASE_STOPS, ROUTE_REAL_M, ROUTE_CAP_DP)
 // E-ink: a slim black stripe, like Atlas draws it, not Google's fat one - on a 217 ppi panel that
 // is the width of the road itself, and a stripe that thick blots out the map under it.
-private val EINK_ROUTE_STOPS = floatArrayOf(10f, 3f, 14f, 4f, 15f, 4.5f, 16f, 4.5f, 17.5f, 6f, 18.5f, 7f)
-private const val EINK_ROUTE_REAL_M = 3.5
-private const val EINK_ROUTE_CAP_DP = 9.0
+private val EINK_ROUTE_STOPS = floatArrayOf(10f, 3.75f, 14f, 5f, 15f, 5.6f, 16f, 5.6f, 17.5f, 7.5f, 18.5f, 8.75f)
+/** The drive view is zoomed out a quarter (2026-12-11, "not zoomed too close to the cursor"): a scale
+ *  of 0.75 is log2(1 / 0.75) = 0.415 of a zoom level, taken off the speed zoom at every speed. */
+private const val NAV_ZOOM_OUT = 0.415
+private const val EINK_ROUTE_REAL_M = 4.4
+private const val EINK_ROUTE_CAP_DP = 11.25
 private val ROUTE_BASE_STOPS = floatArrayOf(10f, 7f, 14f, 11.2f, 15f, 11.5f, 16f, 11f, 17.5f, 17f, 18.5f, 20.4f)
 // The stripe in meters from street zoom in (2026-10-03, "the blue line is thinner than the road"):
 // at the old pixel curve it was half a real-width arterial at nav zoom. 8.5 m (10 m until the owner
@@ -3899,7 +3902,7 @@ fun VelaMapView(
                         !navUserTilt[0].isNaN() -> navUserTilt[0]
                         else -> 55.0
                     }
-                    val speedZoom = NavFraming.zoom(18.5 - (navZoomSpeed[0] / 30f) * (18.5 - 15.8), navPuck.framer.zoomOffset) // even closer default (user 2026-07-15, was 18.0-15.5); speed still zooms out
+                    val speedZoom = NavFraming.zoom(18.5 - NAV_ZOOM_OUT - (navZoomSpeed[0] / 30f) * (18.5 - 15.8), navPuck.framer.zoomOffset) // even closer default (user 2026-07-15, was 18.0-15.5); speed still zooms out
                     // MapLibre holds the pitch under a ceiling set by the top padding (SPEC 4.7, Tilt):
                     // the camera then sits below the eased target. The turn framing takes the tilt
                     // the camera really holds, or it zooms in for ground the rows never reach.
@@ -6040,7 +6043,7 @@ fun VelaMapView(
                         lastNavBearing = brg
                         val rawSp = (mySpeed ?: 0f).coerceIn(0f, 30f)
                         navZoomSpeed[0] += (rawSp - navZoomSpeed[0]) * 0.3f
-                        val speedZoom = NavFraming.zoom(18.5 - (navZoomSpeed[0] / 30f) * (18.5 - 15.8), navPuck.framer.zoomOffset) // even closer default (user 2026-07-15, was 18.0-15.5); speed still zooms out
+                        val speedZoom = NavFraming.zoom(18.5 - NAV_ZOOM_OUT - (navZoomSpeed[0] / 30f) * (18.5 - 15.8), navPuck.framer.zoomOffset) // even closer default (user 2026-07-15, was 18.0-15.5); speed still zooms out
                         // The same zoom to the next turn as the ticker's, so a reroute does not
                         // zoom in while the car is off the line and back out when it is on the new one.
                         val zoom = when {
@@ -8357,8 +8360,8 @@ private const val TURN_ARROW_HEAD_IMG = "vela-turn-arrow-head-fill"
 // a fixed 10 to 24 dp curve ran wider than the stripe from about z15 to z17.
 // E-ink: the route is a slim stripe, so an arrow cut from it as a fraction (0.72 / 0.54) read as a thin
 // line. Here the arrow is drawn wider than the stripe, so shaft and head look like an ordinary arrow.
-private val TURN_ARROW_CASING_OF_ROUTE: Double get() = if (app.vela.ui.EinkMode.on.value) 1.9 else 0.72
-private val TURN_ARROW_BODY_OF_ROUTE: Double get() = if (app.vela.ui.EinkMode.on.value) 1.15 else 0.54
+private val TURN_ARROW_CASING_OF_ROUTE: Double get() = if (app.vela.ui.EinkMode.on.value) 1.55 else 0.72
+private val TURN_ARROW_BODY_OF_ROUTE: Double get() = if (app.vela.ui.EinkMode.on.value) 0.95 else 0.54
 private const val TURN_ARROW_EDGE = "#1A1470" // Google's dark indigo edge, on any route color
 // The head at icon size 1, in dp, against a [TURN_ARROW_REF_DP] shaft (its dark edge's width): a
 // plain triangle 1.45 shafts wide with a 74 degree tip and rounded corners, no swept-back barbs.

@@ -40,6 +40,9 @@ LANE = {
     "service_track": [(14, 0.9), (16, 2.2), (18, 4.2), (20, 7)],
     "link": [(12, 0.8), (14, 2.2), (16, 4.6), (18, 8), (20, 13)],
 }
+# 2026-12-11: "the thin lines just don't cut it". Every lane is a quarter wider and the black edge is
+# thicker (see edge()), so a road reads as a bold outlined road on the 217 ppi panel.
+LANE = {k: [(z, round(w * 1.25, 2)) for z, w in v] for k, v in LANE.items()}
 # Glyphs: the Noto Sans stacks Vela serves with Roboto over the Latin range (MapFonts.kt). The bundled
 # Liberty names a Roboto stack on a host that no longer serves glyphs.
 GLYPHS = "https://pimpinpumpkin.github.io/Vela/fonts/{fontstack}/{range}.pbf"
@@ -57,8 +60,9 @@ def interp(stops):
 
 
 def edge(w):
-    # Half the black line on each side of the lane: thin lanes get a thin edge.
-    return min(1.6, max(0.8, 0.4 * w))
+    # Half the black line on each side of the lane. Up to 1.5 dp a side on a wide lane, 0.5 on a thin one
+    # (it was 0.8 at most: about one pixel, which the 16 grays turned lopsided).
+    return min(3.0, max(1.0, 0.5 * w))
 
 
 def casing(stops):
@@ -176,11 +180,11 @@ def build(src):
                         hide(layer)
                     elif "rail" in lid:
                         paint["line-color"] = INK
-                        paint["line-width"] = interp([(13, 0.8), (16, 1.4), (20, 2.4)])
+                        paint["line-width"] = interp([(13, 1.2), (16, 2.0), (20, 3.2)])
                         paint["line-dasharray"] = [3, 3]
                     else:
                         paint["line-color"] = INK
-                        paint["line-width"] = interp([(14, 1.0), (18, 2.0), (20, 3.0)])
+                        paint["line-width"] = interp([(14, 1.4), (18, 3.0), (20, 4.0)])
                         paint["line-dasharray"] = [1, 1.6]
                 else:
                     paint_road(layer)
